@@ -1,264 +1,149 @@
-import { useMemo, useState } from 'react';
-import { Database, Keyboard, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Layers, Sparkles } from 'lucide-react';
+import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import {
   ALGORITHM_CATEGORIES,
   ALGORITHM_REGISTRY,
-  searchAlgorithms,
+  getAlgorithmsByCategory,
 } from '@/algorithms/registry';
-import { CodeInspector } from '@/components/studio/CodeInspector';
-import { InputWorkbench } from '@/components/studio/InputWorkbench';
-import { PlaybackDock } from '@/components/studio/PlaybackDock';
-import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
+import { StudioShell } from '@/components/layout/StudioShell';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { useSoundSynth } from '@/engine/soundSynth';
-import { usePlayback } from '@/engine/usePlayback';
-import { useTheme } from '@/providers/ThemeProvider';
+import { Button } from '@/components/ui/button';
+import { VisualizerPage } from '@/pages/VisualizerPage';
 import type { AlgorithmCategoryId } from '@/types/visualization';
 
-type FilterTab = AlgorithmCategoryId | 'all';
-
-export function App() {
-  const { theme, themeLabel } = useTheme();
-  const [categoryFilter, setCategoryFilter] = useState<FilterTab>('all');
-  const [query, setQuery] = useState('');
-  const [selectedSlug, setSelectedSlug] = useState<string>('bubble-sort');
-
-  const filteredAlgorithms = useMemo(
-    () => searchAlgorithms(query, categoryFilter),
-    [query, categoryFilter]
-  );
-
-  const selectedAlgorithm = useMemo(
-    () =>
-      filteredAlgorithms.find((item) => item.slug === selectedSlug) ??
-      filteredAlgorithms[0] ??
-      ALGORITHM_REGISTRY[0]!,
-    [filteredAlgorithms, selectedSlug]
-  );
-
-  const { soundEnabled, toggleSound, playStepSound } = useSoundSynth();
-
-  const playback = usePlayback({
-    algorithm: selectedAlgorithm,
-    onStepChange: (step) => {
-      if (step.soundEvent) {
-        playStepSound(step.soundEvent);
-      }
-    },
-  });
-
-  const previousStep =
-    playback.currentIndex > 0 ? playback.steps[playback.currentIndex - 1] : undefined;
-
+function DirectoryOverviewPage() {
   const repoCount = ALGORITHM_REGISTRY.filter((item) => item.source === 'repo').length;
   const addedCount = ALGORITHM_REGISTRY.length - repoCount;
 
   return (
-    <main className="min-h-screen bg-canvas studio-dot-grid text-primary px-5 pt-8 pb-36 transition-colors duration-200 ease-out">
-      <div className="mx-auto w-full max-w-6xl space-y-6">
-        <header className="studio-card p-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-3 py-1 border border-hairline">
-              <Sparkles className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              <span className="font-mono-tabular text-[11px] font-medium tracking-wider uppercase text-accent">
-                Step 08 · Floating Playback Dock, Input Workbench &amp; Telemetry Ticker
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-primary">
-              AlgoStudio Playback Engine
-            </h1>
-            <p className="text-sm text-secondary leading-relaxed">
-              <span className="font-semibold text-primary">{themeLabel}</span>{' '}
-              <span className="font-mono-tabular text-xs text-muted">({theme})</span> ·{' '}
-              <span className="font-mono-tabular text-viz-found">{repoCount} repo</span> +{' '}
-              <span className="font-mono-tabular text-viz-active">{addedCount} added</span> algorithms ·
-              Docked timeline controls &amp; live delta telemetry.
-            </p>
-          </div>
-          <ThemeToggle />
-        </header>
+    <div className="mx-auto max-w-6xl px-5 py-8 space-y-6">
+      <section className="studio-card p-6 sm:p-8 space-y-4">
+        <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-3 py-1 border border-hairline">
+          <Sparkles className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+          <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-wider text-accent">
+            Step 09 · Studio Router &amp; Categorized Workspace
+          </span>
+        </div>
 
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-5 studio-card p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setCategoryFilter('all')}
-                  className={[
-                    'rounded-pill px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer',
-                    categoryFilter === 'all'
-                      ? 'bg-accent text-white dark:text-[#090A0D] border-transparent'
-                      : 'bg-inset text-secondary border-hairline hover:text-primary',
-                  ].join(' ')}
-                >
-                  All ({ALGORITHM_REGISTRY.length})
-                </button>
-                {ALGORITHM_CATEGORIES.map((cat) => {
-                  const count = ALGORITHM_REGISTRY.filter((a) => a.category === cat.id).length;
-                  const active = categoryFilter === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setCategoryFilter(cat.id)}
-                      className={[
-                        'rounded-pill px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer',
-                        active
-                          ? 'bg-accent text-white dark:text-[#090A0D] border-transparent'
-                          : 'bg-inset text-secondary border-hairline hover:text-primary',
-                      ].join(' ')}
-                    >
-                      {cat.shortTitle} ({count})
-                    </button>
-                  );
-                })}
-              </div>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-primary">
+          AlgoStudio — Algorithm &amp; Data Structure Visualizer
+        </h1>
+        <p className="text-sm text-secondary max-w-3xl leading-relaxed">
+          Select any algorithm from the collapsible sidebar or press{' '}
+          <kbd className="font-mono-tabular rounded-sm bg-inset px-1.5 py-0.5 text-xs border border-hairline text-primary">
+            ⌘K
+          </kbd>{' '}
+          / <kbd className="font-mono-tabular rounded-sm bg-inset px-1.5 py-0.5 text-xs border border-hairline text-primary">Ctrl+K</kbd>{' '}
+          to jump instantly across{' '}
+          <span className="font-mono-tabular text-viz-found">{repoCount} repository</span> and{' '}
+          <span className="font-mono-tabular text-viz-active">{addedCount} curriculum</span> visualizers.
+        </p>
 
-              <div className="relative w-full">
-                <Search
-                  className="size-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Filter name, ID, path..."
-                  aria-label="Filter algorithms"
-                  className="pl-8 h-8 text-xs"
-                />
-              </div>
-            </div>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Button asChild variant="primary">
+            <Link to="/visualize/bubble-sort">
+              Launch Bubble Sort Studio
+              <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/visualize/dijkstra">Jump to Dijkstra&apos;s Algorithm</Link>
+          </Button>
+        </div>
+      </section>
 
-            <div className="max-h-[540px] overflow-y-auto divide-y divide-hairline rounded-md border border-hairline bg-inset">
-              {filteredAlgorithms.length === 0 ? (
-                <div className="p-6 text-center text-xs text-muted">
-                  No algorithms match &ldquo;{query}&rdquo;.
-                </div>
-              ) : (
-                filteredAlgorithms.map((algo) => {
-                  const isSelected = selectedAlgorithm.slug === algo.slug;
-                  return (
-                    <button
-                      key={algo.id}
-                      type="button"
-                      onClick={() => setSelectedSlug(algo.slug)}
-                      className={[
-                        'w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer',
-                        isSelected ? 'bg-surface' : 'hover:bg-elevated/70',
-                      ].join(' ')}
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono-tabular text-[11px] font-semibold text-accent">
-                            {algo.id}
-                          </span>
-                          <span className="text-sm font-medium text-primary truncate">
-                            {algo.name}
-                          </span>
-                        </div>
-                        <div className="font-mono-tabular text-[11px] text-muted truncate mt-0.5">
-                          {algo.repoPath ?? algo.subcategory}
-                        </div>
-                      </div>
-                      <Badge variant="mono" className="shrink-0">
-                        {algo.complexity.timeAverage}
-                      </Badge>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          <aside className="lg:col-span-7 studio-card p-5 space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-3.5">
-              <div>
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {ALGORITHM_CATEGORIES.map((category) => {
+          const items = getAlgorithmsByCategory(category.id);
+          const categoryRepoCount = items.filter((i) => i.source === 'repo').length;
+          return (
+            <Link
+              key={category.id}
+              to={`/category/${category.id}`}
+              className="studio-card p-5 space-y-3 hover:border-strong transition-colors block"
+            >
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Badge variant="accent">{selectedAlgorithm.id}</Badge>
-                  <Badge variant="mono">{selectedAlgorithm.stageType}</Badge>
-                  <Badge variant="mono">{selectedAlgorithm.complexity.timeAverage}</Badge>
+                  <Layers className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                  <h2 className="text-base font-semibold text-primary">{category.title}</h2>
                 </div>
-                <h2 className="text-lg font-semibold text-primary mt-2">
-                  {selectedAlgorithm.name}
-                </h2>
+                <Badge variant="mono">{items.length} total</Badge>
               </div>
-
-              <div className="font-mono-tabular text-xs text-secondary bg-inset border border-hairline rounded-md px-3 py-1.5">
-                Space: {selectedAlgorithm.complexity.space}
+              <p className="text-xs text-secondary leading-relaxed">{category.description}</p>
+              <div className="flex items-center justify-between pt-2 border-t border-hairline font-mono-tabular text-[11px] text-muted">
+                <span>{categoryRepoCount} repo · {items.length - categoryRepoCount} added</span>
+                <span className="text-accent inline-flex items-center gap-1">
+                  Explore <ArrowRight className="size-3" strokeWidth={1.75} />
+                </span>
               </div>
-            </div>
+            </Link>
+          );
+        })}
+      </section>
+    </div>
+  );
+}
 
-            <InputWorkbench
-              algorithmName={selectedAlgorithm.name}
-              presets={selectedAlgorithm.presets}
-              activePresetId={playback.activePresetId}
-              onSelectPreset={playback.selectPreset}
-              onRandomize={playback.randomizeInput}
-              onApplyCustomInput={playback.applyCustomInput}
-              customInputError={playback.customInputError}
-              hasRandomGenerator={Boolean(selectedAlgorithm.createRandomInput)}
-              hasCustomParser={Boolean(selectedAlgorithm.parseCustomInput)}
-            />
+function CategoryDirectoryView() {
+  const { categoryId } = useParams<{ categoryId: string }>();
+  const meta = ALGORITHM_CATEGORIES.find((item) => item.id === categoryId);
 
-            <TelemetryTicker
-              metrics={playback.currentStep.metrics}
-              previousMetrics={previousStep?.metrics}
-              stepIndex={playback.currentIndex}
-              totalSteps={playback.totalSteps}
-              status={playback.status}
-            />
+  if (!meta) {
+    return <Navigate to="/" replace />;
+  }
 
-            <CodeInspector
-              code={selectedAlgorithm.code}
-              activeLines={playback.currentStep.activeLines}
-              explanation={playback.currentStep.explanation}
-              stepIndex={playback.currentIndex}
-              totalSteps={playback.totalSteps}
-              pointers={playback.currentStep.pointers}
-              repoPath={selectedAlgorithm.repoPath}
-              algorithmName={selectedAlgorithm.name}
-            />
+  const algorithms = getAlgorithmsByCategory(meta.id as AlgorithmCategoryId);
 
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-8 space-y-6">
+      <header className="studio-card p-6 space-y-2">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <Badge variant="accent">{meta.shortTitle}</Badge>
+          <Badge variant="mono">{algorithms.length} Visualizers</Badge>
+        </div>
+        <h1 className="text-2xl font-bold tracking-[-0.025em] text-primary">{meta.title}</h1>
+        <p className="text-sm text-secondary">{meta.description}</p>
+      </header>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {algorithms.map((algo) => (
+          <Link
+            key={algo.id}
+            to={`/visualize/${algo.slug}`}
+            className="studio-card p-4 space-y-2.5 hover:border-strong transition-colors flex flex-col justify-between"
+          >
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-muted uppercase tracking-wider">
-                <Database className="size-3.5" strokeWidth={1.75} />
-                <span>Current Frame Snapshot</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-tabular text-xs font-semibold text-accent">{algo.id}</span>
+                <Badge variant={algo.source === 'repo' ? 'found' : 'active'}>
+                  {algo.source === 'repo' ? 'Repo' : 'Added'}
+                </Badge>
               </div>
-              <pre className="max-h-36 overflow-auto rounded-md bg-inset border border-hairline p-2.5 font-mono-tabular text-[11px] text-primary">
-                {JSON.stringify(
-                  {
-                    stepId: playback.currentStep.id,
-                    highlights: playback.currentStep.highlights,
-                    pointers: playback.currentStep.pointers,
-                    payload: playback.currentStep.payload,
-                  },
-                  null,
-                  2
-                )}
-              </pre>
+              <h2 className="text-sm font-semibold text-primary">{algo.name}</h2>
+              <p className="text-xs text-secondary line-clamp-2 leading-relaxed">{algo.summary}</p>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-hairline text-[11px] text-muted">
-              <Keyboard className="size-3.5 text-accent" strokeWidth={1.75} />
-              <span>Shortcuts:</span>
-              <Badge variant="mono">Space · Play/Pause</Badge>
-              <Badge variant="mono">← / → · Step</Badge>
-              <Badge variant="mono">Home / End · Jump</Badge>
-              <Badge variant="mono">R · Reset</Badge>
+            <div className="flex items-center justify-between pt-2 border-t border-hairline font-mono-tabular text-[11px] text-muted">
+              <span>{algo.stageType}</span>
+              <span>{algo.complexity.timeAverage}</span>
             </div>
-          </aside>
-        </section>
+          </Link>
+        ))}
       </div>
+    </div>
+  );
+}
 
-      <PlaybackDock
-        playback={playback}
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
-      />
-    </main>
+export function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<StudioShell />}>
+          <Route index element={<DirectoryOverviewPage />} />
+          <Route path="/category/:categoryId" element={<CategoryDirectoryView />} />
+          <Route path="/visualize/:slug" element={<VisualizerPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
