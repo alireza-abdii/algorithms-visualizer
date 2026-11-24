@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AlgoStudio — Interactive Algorithm &amp; Data Structure Visualizer</title>
+    <script>
+      (() => {
+        try {
+          const key = 'algostudio-theme';
+          const stored = localStorage.getItem(key);
+          const theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          const root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+        } catch {
+          // Fallback to default dark class on documentElement
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
