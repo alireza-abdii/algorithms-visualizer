@@ -17,15 +17,20 @@ export const DOCK_SPRING: Transition = {
   mass: 0.9,
 };
 
+/** Emil Kowalski custom cubic-bezier curves. */
+export const EASE_OUT_STRONG = [0.23, 1, 0.32, 1] as const;
+export const EASE_IN_OUT_STRONG = [0.77, 0, 0.175, 1] as const;
+export const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
+
 /** Responsive ease-out curve for opacity/color/scale micro-transitions. */
 export const EASE_OUT_CRISP: Transition = {
   duration: 0.18,
-  ease: [0.16, 1, 0.3, 1],
+  ease: EASE_OUT_STRONG,
 };
 
 /** Minimal cross-fade when the user prefers reduced motion. */
 export const REDUCED_TRANSITION: Transition = {
-  duration: 0.06,
+  duration: 0.08,
   ease: 'linear',
 };
 
@@ -45,7 +50,7 @@ export function getPlaybackStepTransition(
   if (speed >= 2.5) {
     return {
       duration: clamp(0.14 / (speed / 2), 0.05, 0.14),
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE_OUT_STRONG,
     };
   }
 

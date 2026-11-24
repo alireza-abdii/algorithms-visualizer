@@ -40,7 +40,8 @@ export const SelectContent = React.forwardRef<
       sideOffset={4}
       className={cn(
         'z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-md bg-elevated text-primary',
-        'border border-strong shadow-lg',
+        'border border-strong shadow-lg origin-(--radix-select-content-transform-origin)',
+        'transition-[transform,opacity] duration-150 ease-[var(--ease-out)]',
         className
       )}
       {...props}

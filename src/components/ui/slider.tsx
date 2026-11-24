@@ -21,7 +21,7 @@ export const Slider = React.forwardRef<
     <SliderPrimitive.Thumb
       className={cn(
         'block size-4 rounded-pill border border-strong bg-surface shadow-sm',
-        'transition-transform duration-150 ease-out hover:scale-110 active:scale-95',
+        'transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:hover:scale-110 active:scale-95',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
       )}
     />

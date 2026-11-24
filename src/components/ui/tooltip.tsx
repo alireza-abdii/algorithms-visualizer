@@ -21,8 +21,8 @@ export const TooltipContent = React.forwardRef<
       sideOffset={sideOffset}
       className={cn(
         'z-50 inline-flex items-center gap-2 rounded-sm bg-elevated px-2.5 py-1.5 text-xs text-primary',
-        'border border-strong shadow-md select-none',
-        'animate-in fade-in-0 zoom-in-95 duration-150',
+        'border border-strong shadow-md select-none origin-(--radix-tooltip-content-transform-origin)',
+        'transition-[transform,opacity] duration-150 ease-[var(--ease-out)]',
         className
       )}
       {...props}

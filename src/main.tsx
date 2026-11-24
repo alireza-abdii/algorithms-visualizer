@@ -15,7 +15,7 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider>
-      <TooltipProvider delayDuration={180}>
+      <TooltipProvider delayDuration={180} skipDelayDuration={300}>
         <App />
         <StudioToaster />
       </TooltipProvider>
