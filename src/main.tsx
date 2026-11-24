@@ -1,5 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { StudioToaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { App } from './App';
 import './styles/globals.css';
@@ -13,7 +15,10 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider>
-      <App />
+      <TooltipProvider delayDuration={180}>
+        <App />
+        <StudioToaster />
+      </TooltipProvider>
     </ThemeProvider>
   </StrictMode>
 );
