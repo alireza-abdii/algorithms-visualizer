@@ -13,6 +13,8 @@ import {
   SkipBack,
   SkipForward,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -32,9 +34,10 @@ import {
 } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { soundSynth, useSoundSynth } from '@/engine/soundSynth';
 import { PLAYBACK_SPEED_OPTIONS, usePlayback } from '@/engine/usePlayback';
 import { useTheme } from '@/providers/ThemeProvider';
-import type { AlgorithmCategoryId } from '@/types/visualization';
+import type { AlgorithmCategoryId, SoundEvent } from '@/types/visualization';
 
 type FilterTab = AlgorithmCategoryId | 'all';
 
@@ -58,9 +61,23 @@ export function App() {
     [filteredAlgorithms, selectedSlug]
   );
 
+  const { soundEnabled, toggleSound, playStepSound } = useSoundSynth();
+
   const playback = usePlayback({
     algorithm: selectedAlgorithm,
+    onStepChange: (step) => {
+      if (step.soundEvent) {
+        playStepSound(step.soundEvent);
+      }
+    },
   });
+
+  const handlePreviewTone = (type: SoundEvent['type'], valueNorm: number) => {
+    if (!soundEnabled) {
+      soundSynth.setEnabled(true);
+    }
+    soundSynth.playEvent({ type, valueNorm }, true);
+  };
 
   const repoCount = ALGORITHM_REGISTRY.filter((item) => item.source === 'repo').length;
   const addedCount = ALGORITHM_REGISTRY.length - repoCount;
@@ -286,6 +303,25 @@ export function App() {
                     <RotateCcw className="size-3.5" strokeWidth={1.75} />
                     Reset
                   </Button>
+                  <Button
+                    variant={soundEnabled ? 'elevated' : 'ghost'}
+                    size="sm"
+                    onClick={toggleSound}
+                    aria-pressed={soundEnabled}
+                    aria-label={soundEnabled ? 'Mute step audio' : 'Enable step audio'}
+                  >
+                    {soundEnabled ? (
+                      <>
+                        <Volume2 className="size-3.5 text-viz-found" strokeWidth={1.75} />
+                        Sound On
+                      </>
+                    ) : (
+                      <>
+                        <VolumeX className="size-3.5 text-muted" strokeWidth={1.75} />
+                        Muted
+                      </>
+                    )}
+                  </Button>
                 </div>
 
                 <div className="flex items-center gap-1 flex-wrap">
@@ -464,13 +500,30 @@ export function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-hairline text-[11px] text-muted">
-              <Keyboard className="size-3.5 text-accent" strokeWidth={1.75} />
-              <span>Shortcuts:</span>
-              <Badge variant="mono">Space · Play/Pause</Badge>
-              <Badge variant="mono">← / → · Step</Badge>
-              <Badge variant="mono">Home / End · Jump</Badge>
-              <Badge variant="mono">R · Reset</Badge>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-hairline text-[11px] text-muted">
+              <div className="flex flex-wrap items-center gap-2">
+                <Keyboard className="size-3.5 text-accent" strokeWidth={1.75} />
+                <span>Shortcuts:</span>
+                <Badge variant="mono">Space · Play/Pause</Badge>
+                <Badge variant="mono">← / → · Step</Badge>
+                <Badge variant="mono">Home / End · Jump</Badge>
+                <Badge variant="mono">R · Reset</Badge>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] text-muted">Test Audio:</span>
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-[11px]" onClick={() => handlePreviewTone('compare', 0.35)}>
+                  Compare
+                </Button>
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-[11px]" onClick={() => handlePreviewTone('swap', 0.7)}>
+                  Swap
+                </Button>
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-[11px]" onClick={() => handlePreviewTone('found', 0.85)}>
+                  Found
+                </Button>
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-[11px]" onClick={() => handlePreviewTone('complete', 1)}>
+                  Complete
+                </Button>
+              </div>
             </div>
           </aside>
         </section>
