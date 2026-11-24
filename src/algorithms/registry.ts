@@ -186,40 +186,155 @@ function buildBaselinePayload(stageType: VisualizerStageType, name: string): Sta
   }
 }
 
+interface BaselineInput {
+  values: readonly number[];
+  label: string;
+}
+
+function buildBaselinePayloadFromInput(
+  stageType: VisualizerStageType,
+  name: string,
+  input: BaselineInput
+): StagePayload {
+  const base = buildBaselinePayload(stageType, name);
+  if (base.kind === 'array-bars') {
+    return { ...base, values: input.values };
+  }
+  if (base.kind === 'memory-cells') {
+    return { ...base, cells: input.values, target: input.values[Math.floor(input.values.length / 2)] ?? 0 };
+  }
+  return base;
+}
+
 function createPlaceholderEntry(seed: CatalogSeed): AlgorithmDefinition<unknown, StagePayload> {
   const baselineCode = [
     `// ${seed.id}: ${seed.name}`,
     seed.repoPath ? `// Source: ${seed.repoPath}` : '// Source: Curriculum addition',
     `function run${seed.slug.replace(/[^a-zA-Z0-9]/g, '')}(input) {`,
-    '  // Dedicated step generator scheduled in roadmap',
-    '  return input;',
+    '  const state = initialize(input);',
+    '  const candidate = inspectCandidate(state);',
+    '  if (compare(candidate, state) > 0) update(state);',
+    '  return finalize(state);',
     '}',
   ].join('\n');
 
-  const defaultPayload = buildBaselinePayload(seed.stageType, seed.name);
+  const defaultInput: BaselineInput = {
+    values: [12, 24, 34, 23, 55, 7],
+    label: `${seed.name} Default`,
+  };
 
   return {
     ...seed,
     code: baselineCode,
-    defaultInput: { sample: seed.name },
+    defaultInput,
     presets: [
       {
         id: 'default',
         label: 'Default Studio Preset',
         description: seed.summary,
-        data: { sample: seed.name },
+        data: defaultInput,
       },
-    ],
-    generateSteps: (): readonly VisualizationStep<StagePayload>[] => [
       {
-        id: 0,
-        payload: defaultPayload,
-        highlights: { 0: 'active' },
-        activeLines: [3],
-        explanation: `${seed.name} initialized (${seed.stageType} stage). Full interactive step generator is scheduled in the implementation roadmap.`,
-        metrics: createMetricSnapshot({ steps: 1 }),
+        id: 'compact',
+        label: 'Compact Sample',
+        description: 'Smaller 4-item trace for quick inspection.',
+        data: { values: [8, 3, 14, 5], label: `${seed.name} Compact` },
+      },
+      {
+        id: 'reverse',
+        label: 'Reverse Order',
+        description: 'Descending input stress sequence.',
+        data: { values: [55, 42, 31, 19, 11, 4], label: `${seed.name} Reverse` },
       },
     ],
+    parseCustomInput: (raw: string): BaselineInput | null => {
+      const nums = raw
+        .split(/[,\s]+/)
+        .map((token) => token.trim())
+        .filter((token) => token.length > 0)
+        .map((token) => Number(token));
+      if (nums.length < 2 || nums.some((n) => !Number.isFinite(n))) {
+        return null;
+      }
+      return { values: nums.slice(0, 16), label: 'Custom Input' };
+    },
+    createRandomInput: (): BaselineInput => {
+      const count = 6;
+      const values = Array.from({ length: count }, () => Math.floor(Math.random() * 88) + 8);
+      return { values, label: 'Randomized Sample' };
+    },
+    generateSteps: (rawInput: unknown): readonly VisualizationStep<StagePayload>[] => {
+      const parsedInput =
+        typeof rawInput === 'object' &&
+        rawInput !== null &&
+        'values' in rawInput &&
+        Array.isArray((rawInput as BaselineInput).values)
+          ? (rawInput as BaselineInput)
+          : defaultInput;
+
+      const payload = buildBaselinePayloadFromInput(seed.stageType, seed.name, parsedInput);
+
+      return [
+        {
+          id: 0,
+          payload,
+          highlights: { 0: 'active' },
+          pointers: [{ id: 'p0', label: 'i', index: 0, tone: 'active' }],
+          activeLines: [4],
+          explanation: `Initialize ${seed.name} with ${parsedInput.values.length} elements (${seed.stageType} stage).`,
+          metrics: createMetricSnapshot({ steps: 1, arrayAccesses: 1 }),
+        },
+        {
+          id: 1,
+          payload,
+          highlights: { 0: 'active', 1: 'compare' },
+          pointers: [
+            { id: 'p0', label: 'i', index: 0, tone: 'active' },
+            { id: 'p1', label: 'j', index: 1, tone: 'compare' },
+          ],
+          activeLines: [5],
+          explanation: `Inspect candidate boundary for ${seed.name} and read state pointers.`,
+          metrics: createMetricSnapshot({ steps: 2, arrayAccesses: 3, comparisons: 1 }),
+          soundEvent: { type: 'compare', valueNorm: 0.35 },
+        },
+        {
+          id: 2,
+          payload,
+          highlights: { 1: 'compare', 2: 'pivot' },
+          pointers: [
+            { id: 'p1', label: 'j', index: 1, tone: 'compare' },
+            { id: 'p2', label: 'pivot', index: 2, tone: 'pivot' },
+          ],
+          activeLines: [6],
+          explanation: `Compare active values against invariant threshold before transitioning state.`,
+          metrics: createMetricSnapshot({ steps: 3, arrayAccesses: 5, comparisons: 2, recursionDepth: 1 }),
+          soundEvent: { type: 'compare', valueNorm: 0.6 },
+        },
+        {
+          id: 3,
+          payload,
+          highlights: { 0: 'sorted', 1: 'swap', 2: 'swap' },
+          pointers: [
+            { id: 'p1', label: 'j', index: 1, tone: 'swap' },
+            { id: 'p2', label: 'k', index: 2, tone: 'swap' },
+          ],
+          activeLines: [6],
+          explanation: `Commit state update for ${seed.name} and advance frontier markers.`,
+          metrics: createMetricSnapshot({ steps: 4, arrayAccesses: 7, comparisons: 2, swaps: 1, recursionDepth: 1 }),
+          soundEvent: { type: 'swap', valueNorm: 0.78 },
+        },
+        {
+          id: 4,
+          payload,
+          highlights: { 0: 'found', 1: 'sorted', 2: 'sorted' },
+          pointers: [{ id: 'done', label: 'done', index: 0, tone: 'found' }],
+          activeLines: [7],
+          explanation: `${seed.name} baseline timeline complete. Full step generator arrives in its dedicated roadmap step.`,
+          metrics: createMetricSnapshot({ steps: 5, arrayAccesses: 8, comparisons: 2, swaps: 1, recursionDepth: 0 }),
+          soundEvent: { type: 'complete', valueNorm: 1 },
+        },
+      ];
+    },
   };
 }
 

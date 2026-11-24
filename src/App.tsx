@@ -1,13 +1,38 @@
 import { useMemo, useState } from 'react';
-import { Code2, Database, GitBranch, Search, Sparkles } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Database,
+  Keyboard,
+  Pause,
+  Play,
+  RotateCcw,
+  Search,
+  Shuffle,
+  SkipBack,
+  SkipForward,
+  Sparkles,
+} from 'lucide-react';
+import { toast } from 'sonner';
 import {
   ALGORITHM_CATEGORIES,
   ALGORITHM_REGISTRY,
   searchAlgorithms,
 } from '@/algorithms/registry';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Slider } from '@/components/ui/slider';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { PLAYBACK_SPEED_OPTIONS, usePlayback } from '@/engine/usePlayback';
 import { useTheme } from '@/providers/ThemeProvider';
 import type { AlgorithmCategoryId } from '@/types/visualization';
 
@@ -18,6 +43,7 @@ export function App() {
   const [categoryFilter, setCategoryFilter] = useState<FilterTab>('all');
   const [query, setQuery] = useState('');
   const [selectedSlug, setSelectedSlug] = useState<string>('bubble-sort');
+  const [customDraft, setCustomDraft] = useState('12, 24, 34, 23, 55, 7');
 
   const filteredAlgorithms = useMemo(
     () => searchAlgorithms(query, categoryFilter),
@@ -28,18 +54,29 @@ export function App() {
     () =>
       filteredAlgorithms.find((item) => item.slug === selectedSlug) ??
       filteredAlgorithms[0] ??
-      ALGORITHM_REGISTRY[0],
+      ALGORITHM_REGISTRY[0]!,
     [filteredAlgorithms, selectedSlug]
   );
 
-  const sampleStep = useMemo(() => {
-    if (!selectedAlgorithm) return null;
-    const steps = selectedAlgorithm.generateSteps(selectedAlgorithm.defaultInput);
-    return steps[0] ?? null;
-  }, [selectedAlgorithm]);
+  const playback = usePlayback({
+    algorithm: selectedAlgorithm,
+  });
 
   const repoCount = ALGORITHM_REGISTRY.filter((item) => item.source === 'repo').length;
   const addedCount = ALGORITHM_REGISTRY.length - repoCount;
+
+  const handleApplyCustom = () => {
+    const ok = playback.applyCustomInput(customDraft);
+    if (ok) {
+      toast.success('Custom input applied', {
+        description: `Generated ${playback.totalSteps} timeline frames for ${selectedAlgorithm.name}.`,
+      });
+    } else {
+      toast.error('Invalid custom input', {
+        description: 'Enter at least 2 comma-separated numbers (e.g., 14, 7, 29, 3).',
+      });
+    }
+  };
 
   return (
     <main className="min-h-screen bg-canvas studio-dot-grid text-primary px-5 py-8 transition-colors duration-200 ease-out">
@@ -49,36 +86,32 @@ export function App() {
             <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-3 py-1 border border-hairline">
               <Sparkles className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
               <span className="font-mono-tabular text-[11px] font-medium tracking-wider uppercase text-accent">
-                Step 04 · VisualizationStep Schema &amp; Registry ({ALGORITHM_REGISTRY.length} Total)
+                Step 05 · Universal Playback Controller (usePlayback)
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-primary">
-              AlgoStudio Engine Registry
+              AlgoStudio Playback Engine
             </h1>
             <p className="text-sm text-secondary leading-relaxed">
               <span className="font-semibold text-primary">{themeLabel}</span>{' '}
               <span className="font-mono-tabular text-xs text-muted">({theme})</span> ·{' '}
               <span className="font-mono-tabular text-viz-found">{repoCount} repo</span> +{' '}
-              <span className="font-mono-tabular text-viz-active">{addedCount} added</span> algorithms
-              registered with strict discriminated-union{' '}
-              <code className="font-mono-tabular text-xs bg-elevated px-1.5 py-0.5 rounded-sm border border-hairline">
-                StagePayload
-              </code>{' '}
-              contracts.
+              <span className="font-mono-tabular text-viz-active">{addedCount} added</span> algorithms ·
+              Keyboard shortcuts enabled globally outside inputs.
             </p>
           </div>
           <ThemeToggle />
         </header>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 studio-card p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="lg:col-span-5 studio-card p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('all')}
                   className={[
-                    'rounded-pill px-3 py-1 text-xs font-medium border transition-colors cursor-pointer',
+                    'rounded-pill px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer',
                     categoryFilter === 'all'
                       ? 'bg-accent text-white dark:text-[#090A0D] border-transparent'
                       : 'bg-inset text-secondary border-hairline hover:text-primary',
@@ -95,7 +128,7 @@ export function App() {
                       type="button"
                       onClick={() => setCategoryFilter(cat.id)}
                       className={[
-                        'rounded-pill px-3 py-1 text-xs font-medium border transition-colors cursor-pointer',
+                        'rounded-pill px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer',
                         active
                           ? 'bg-accent text-white dark:text-[#090A0D] border-transparent'
                           : 'bg-inset text-secondary border-hairline hover:text-primary',
@@ -107,7 +140,7 @@ export function App() {
                 })}
               </div>
 
-              <div className="relative w-full sm:w-56">
+              <div className="relative w-full">
                 <Search
                   className="size-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                   strokeWidth={1.75}
@@ -123,21 +156,21 @@ export function App() {
               </div>
             </div>
 
-            <div className="max-h-[460px] overflow-y-auto divide-y divide-hairline rounded-md border border-hairline bg-inset">
+            <div className="max-h-[540px] overflow-y-auto divide-y divide-hairline rounded-md border border-hairline bg-inset">
               {filteredAlgorithms.length === 0 ? (
                 <div className="p-6 text-center text-xs text-muted">
                   No algorithms match &ldquo;{query}&rdquo;.
                 </div>
               ) : (
                 filteredAlgorithms.map((algo) => {
-                  const isSelected = selectedAlgorithm?.slug === algo.slug;
+                  const isSelected = selectedAlgorithm.slug === algo.slug;
                   return (
                     <button
                       key={algo.id}
                       type="button"
                       onClick={() => setSelectedSlug(algo.slug)}
                       className={[
-                        'w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer',
+                        'w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer',
                         isSelected ? 'bg-surface' : 'hover:bg-elevated/70',
                       ].join(' ')}
                     >
@@ -151,16 +184,12 @@ export function App() {
                           </span>
                         </div>
                         <div className="font-mono-tabular text-[11px] text-muted truncate mt-0.5">
-                          {algo.repoPath ?? algo.subcategory} · stage: {algo.stageType}
+                          {algo.repoPath ?? algo.subcategory}
                         </div>
                       </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <Badge variant={algo.source === 'repo' ? 'found' : 'active'}>
-                          {algo.source === 'repo' ? 'Repo' : 'Added'}
-                        </Badge>
-                        <Badge variant="mono">{algo.complexity.timeAverage}</Badge>
-                      </div>
+                      <Badge variant="mono" className="shrink-0">
+                        {algo.complexity.timeAverage}
+                      </Badge>
                     </button>
                   );
                 })
@@ -168,67 +197,281 @@ export function App() {
             </div>
           </div>
 
-          <aside className="lg:col-span-5 studio-card p-5 space-y-4">
-            {selectedAlgorithm ? (
-              <>
-                <div className="flex items-start justify-between gap-3 border-b border-hairline pb-3.5">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="accent">{selectedAlgorithm.id}</Badge>
-                      <Badge variant="mono">{selectedAlgorithm.stageType}</Badge>
-                    </div>
-                    <h2 className="text-lg font-semibold text-primary mt-2">
-                      {selectedAlgorithm.name}
-                    </h2>
-                    <p className="text-xs text-secondary mt-1 leading-relaxed">
-                      {selectedAlgorithm.summary}
-                    </p>
-                  </div>
+          <aside className="lg:col-span-7 studio-card p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-3.5">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Badge variant="accent">{selectedAlgorithm.id}</Badge>
+                  <Badge variant="mono">{selectedAlgorithm.stageType}</Badge>
+                  <Badge
+                    variant={
+                      playback.status === 'playing'
+                        ? 'active'
+                        : playback.status === 'completed'
+                          ? 'found'
+                          : 'default'
+                    }
+                  >
+                    {playback.status}
+                  </Badge>
+                </div>
+                <h2 className="text-lg font-semibold text-primary mt-2">
+                  {selectedAlgorithm.name}
+                </h2>
+              </div>
+
+              <div className="font-mono-tabular text-xs text-secondary bg-inset border border-hairline rounded-md px-3 py-1.5">
+                Step {playback.currentIndex + 1} / {playback.totalSteps} ({playback.progress}%)
+              </div>
+            </div>
+
+            <div className="rounded-md bg-elevated border border-hairline p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Jump to start"
+                    onClick={playback.jumpToStart}
+                    disabled={!playback.canStepBackward && playback.currentIndex === 0}
+                  >
+                    <SkipBack className="size-4" strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Step backward"
+                    onClick={playback.stepBackward}
+                    disabled={!playback.canStepBackward}
+                  >
+                    <ChevronLeft className="size-4" strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={playback.togglePlay}
+                    aria-label={playback.isPlaying ? 'Pause playback' : 'Play timeline'}
+                  >
+                    {playback.isPlaying ? (
+                      <>
+                        <Pause className="size-4" strokeWidth={1.75} />
+                        Pause
+                      </>
+                    ) : (
+                      <>
+                        <Play className="size-4" strokeWidth={1.75} />
+                        {playback.isCompleted ? 'Replay' : 'Play'}
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Step forward"
+                    onClick={playback.stepForward}
+                    disabled={!playback.canStepForward}
+                  >
+                    <ChevronRight className="size-4" strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Jump to end"
+                    onClick={playback.jumpToEnd}
+                    disabled={!playback.canStepForward}
+                  >
+                    <SkipForward className="size-4" strokeWidth={1.75} />
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={playback.reset} aria-label="Reset timeline">
+                    <RotateCcw className="size-3.5" strokeWidth={1.75} />
+                    Reset
+                  </Button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-md bg-inset p-2.5 border border-hairline">
-                    <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
-                      Time (Best / Avg / Worst)
-                    </div>
-                    <div className="font-mono-tabular text-xs text-primary mt-1">
-                      {selectedAlgorithm.complexity.timeBest} /{' '}
-                      {selectedAlgorithm.complexity.timeAverage} /{' '}
-                      {selectedAlgorithm.complexity.timeWorst}
-                    </div>
-                  </div>
-                  <div className="rounded-md bg-inset p-2.5 border border-hairline">
-                    <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
-                      Space &amp; Source
-                    </div>
-                    <div className="font-mono-tabular text-xs text-primary mt-1 flex items-center gap-1.5">
-                      <GitBranch className="size-3 text-viz-found" strokeWidth={1.75} />
-                      {selectedAlgorithm.complexity.space} · {selectedAlgorithm.source}
-                    </div>
-                  </div>
+                <div className="flex items-center gap-1 flex-wrap">
+                  {PLAYBACK_SPEED_OPTIONS.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => playback.setSpeed(opt)}
+                      className={[
+                        'font-mono-tabular rounded-pill px-2 py-0.5 text-[11px] border transition-colors cursor-pointer',
+                        playback.speed === opt
+                          ? 'bg-accent text-white dark:text-[#090A0D] border-transparent font-semibold'
+                          : 'bg-inset text-muted border-hairline hover:text-primary',
+                      ].join(' ')}
+                    >
+                      {opt}x
+                    </button>
+                  ))}
                 </div>
+              </div>
 
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted uppercase tracking-wider">
-                    <Code2 className="size-3.5" strokeWidth={1.75} />
-                    <span>Baseline Source Contract</span>
-                  </div>
-                  <pre className="rounded-md bg-inset border border-hairline p-3 font-mono-tabular text-[11px] text-secondary overflow-x-auto">
-                    {selectedAlgorithm.code}
-                  </pre>
-                </div>
+              <Slider
+                aria-label="Timeline scrubber"
+                min={0}
+                max={Math.max(0, playback.totalSteps - 1)}
+                step={1}
+                value={[playback.currentIndex]}
+                onValueChange={(vals) => {
+                  const idx = vals[0];
+                  if (typeof idx === 'number') {
+                    playback.seekTo(idx);
+                  }
+                }}
+              />
 
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted uppercase tracking-wider">
-                    <Database className="size-3.5" strokeWidth={1.75} />
-                    <span>Immutable VisualizationStep[0]</span>
-                  </div>
-                  <pre className="max-h-52 overflow-auto rounded-md bg-inset border border-hairline p-3 font-mono-tabular text-[11px] text-primary">
-                    {JSON.stringify(sampleStep, null, 2)}
-                  </pre>
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1">
+                <div className="sm:col-span-4">
+                  <Select
+                    value={playback.activePresetId}
+                    onValueChange={(val) => {
+                      if (val !== 'custom' && val !== 'random') {
+                        playback.selectPreset(val);
+                      }
+                    }}
+                  >
+                    <SelectTrigger aria-label="Input preset">
+                      <SelectValue placeholder="Choose preset" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {selectedAlgorithm.presets.map((preset) => (
+                        <SelectItem key={preset.id} value={preset.id}>
+                          {preset.label}
+                        </SelectItem>
+                      ))}
+                      {playback.activePresetId === 'custom' ? (
+                        <SelectItem value="custom">Custom Input</SelectItem>
+                      ) : null}
+                      {playback.activePresetId === 'random' ? (
+                        <SelectItem value="random">Randomized Input</SelectItem>
+                      ) : null}
+                    </SelectContent>
+                  </Select>
                 </div>
-              </>
-            ) : null}
+                <div className="sm:col-span-5 flex gap-1.5">
+                  <Input
+                    mono
+                    aria-label="Custom comma-separated numbers"
+                    value={customDraft}
+                    onChange={(e) => setCustomDraft(e.target.value)}
+                    className="h-9 text-xs"
+                  />
+                  <Button variant="elevated" size="sm" onClick={handleApplyCustom}>
+                    Apply
+                  </Button>
+                </div>
+                <div className="sm:col-span-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full h-9"
+                    onClick={playback.randomizeInput}
+                  >
+                    <Shuffle className="size-3.5" strokeWidth={1.75} />
+                    Randomize
+                  </Button>
+                </div>
+              </div>
+              {playback.customInputError ? (
+                <p className="text-xs text-viz-swap">{playback.customInputError}</p>
+              ) : null}
+            </div>
+
+            <div className="rounded-md bg-surface border border-hairline p-3.5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Current Step Narration
+                </span>
+                <span className="font-mono-tabular text-xs text-accent">
+                  activeLines: [{playback.currentStep.activeLines.join(', ')}]
+                </span>
+              </div>
+              <p className="text-sm text-primary leading-relaxed">
+                {playback.currentStep.explanation}
+              </p>
+              <div className="grid grid-cols-4 gap-2 pt-1">
+                <div className="rounded-sm bg-inset px-2.5 py-1.5 border border-hairline">
+                  <div className="text-[10px] text-muted uppercase">Comparisons</div>
+                  <div className="font-mono-tabular text-sm font-semibold text-primary">
+                    {playback.currentStep.metrics.comparisons}
+                  </div>
+                </div>
+                <div className="rounded-sm bg-inset px-2.5 py-1.5 border border-hairline">
+                  <div className="text-[10px] text-muted uppercase">Swaps</div>
+                  <div className="font-mono-tabular text-sm font-semibold text-primary">
+                    {playback.currentStep.metrics.swaps}
+                  </div>
+                </div>
+                <div className="rounded-sm bg-inset px-2.5 py-1.5 border border-hairline">
+                  <div className="text-[10px] text-muted uppercase">Accesses</div>
+                  <div className="font-mono-tabular text-sm font-semibold text-primary">
+                    {playback.currentStep.metrics.arrayAccesses}
+                  </div>
+                </div>
+                <div className="rounded-sm bg-inset px-2.5 py-1.5 border border-hairline">
+                  <div className="text-[10px] text-muted uppercase">Depth</div>
+                  <div className="font-mono-tabular text-sm font-semibold text-primary">
+                    {playback.currentStep.metrics.recursionDepth}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-muted uppercase tracking-wider">
+                  <Code2 className="size-3.5" strokeWidth={1.75} />
+                  <span>Line-Synced Source</span>
+                </div>
+                <div className="rounded-md bg-inset border border-hairline p-2.5 font-mono-tabular text-[11px] space-y-0.5 overflow-x-auto">
+                  {selectedAlgorithm.code.split('\n').map((line, index) => {
+                    const lineNumber = index + 1;
+                    const isActiveLine = playback.currentStep.activeLines.includes(lineNumber);
+                    return (
+                      <div
+                        key={lineNumber}
+                        className={[
+                          'flex gap-2 px-1.5 py-0.5 rounded-xs',
+                          isActiveLine ? 'bg-accent/15 text-primary font-semibold' : 'text-secondary',
+                        ].join(' ')}
+                      >
+                        <span className="text-muted select-none w-4 text-right">{lineNumber}</span>
+                        <span className="whitespace-pre">{line}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-muted uppercase tracking-wider">
+                  <Database className="size-3.5" strokeWidth={1.75} />
+                  <span>Current Frame Snapshot</span>
+                </div>
+                <pre className="max-h-44 overflow-auto rounded-md bg-inset border border-hairline p-2.5 font-mono-tabular text-[11px] text-primary">
+                  {JSON.stringify(
+                    {
+                      stepId: playback.currentStep.id,
+                      highlights: playback.currentStep.highlights,
+                      pointers: playback.currentStep.pointers,
+                      payload: playback.currentStep.payload,
+                    },
+                    null,
+                    2
+                  )}
+                </pre>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-hairline text-[11px] text-muted">
+              <Keyboard className="size-3.5 text-accent" strokeWidth={1.75} />
+              <span>Shortcuts:</span>
+              <Badge variant="mono">Space · Play/Pause</Badge>
+              <Badge variant="mono">← / → · Step</Badge>
+              <Badge variant="mono">Home / End · Jump</Badge>
+              <Badge variant="mono">R · Reset</Badge>
+            </div>
           </aside>
         </section>
       </div>
