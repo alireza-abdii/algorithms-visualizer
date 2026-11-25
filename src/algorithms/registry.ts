@@ -1,3 +1,4 @@
+import { linearSearchDefinition } from '@/algorithms/searching/linearSearch';
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
 import { countingSortDefinition } from '@/algorithms/sorting/countingSort';
 import { heapSortDefinition } from '@/algorithms/sorting/heapSort';
@@ -1267,6 +1268,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'counting-sort': countingSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'radix-sort': radixSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'shell-sort': shellSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'linear-search': linearSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
