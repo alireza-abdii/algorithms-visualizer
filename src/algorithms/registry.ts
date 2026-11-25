@@ -1,3 +1,4 @@
+import { avlTreeDefinition } from '@/algorithms/data-structures/avlTree';
 import { binaryHeapDefinition } from '@/algorithms/data-structures/binaryHeap';
 import { bstDefinition } from '@/algorithms/data-structures/bst';
 import { doublyLinkedListDefinition } from '@/algorithms/data-structures/doublyLinkedList';
@@ -1309,6 +1310,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'singly-linked-list': singlyLinkedListDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'doubly-linked-list': doublyLinkedListDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'binary-search-tree': bstDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'avl-tree': avlTreeDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
