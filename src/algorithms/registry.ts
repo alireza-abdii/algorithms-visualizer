@@ -1,4 +1,5 @@
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
+import { countingSortDefinition } from '@/algorithms/sorting/countingSort';
 import { heapSortDefinition } from '@/algorithms/sorting/heapSort';
 import { insertionSortDefinition } from '@/algorithms/sorting/insertionSort';
 import { mergeSortDefinition } from '@/algorithms/sorting/mergeSort';
@@ -1261,6 +1262,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'merge-sort': mergeSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'quick-sort': quickSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'heap-sort': heapSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'counting-sort': countingSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
