@@ -1,6 +1,7 @@
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
+import { boyerMooreDefinition } from '@/algorithms/searching/boyerMoore';
 import { dfsRecursiveDefinition } from '@/algorithms/searching/dfsRecursive';
 import { dfsStackDefinition } from '@/algorithms/searching/dfsStack';
 import { exponentialSearchDefinition } from '@/algorithms/searching/exponentialSearch';
@@ -9,7 +10,9 @@ import { jumpSearchDefinition } from '@/algorithms/searching/jumpSearch';
 import { kmpDefinition } from '@/algorithms/searching/kmp';
 import { linearSearchDefinition } from '@/algorithms/searching/linearSearch';
 import { rabinKarpDefinition } from '@/algorithms/searching/rabinKarp';
+import { suffixAndLcpDefinition } from '@/algorithms/searching/suffixAndLcpArray';
 import { ternarySearchDefinition } from '@/algorithms/searching/ternarySearch';
+import { zAlgorithmDefinition } from '@/algorithms/searching/zAlgorithm';
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
 import { countingSortDefinition } from '@/algorithms/sorting/countingSort';
 import { heapSortDefinition } from '@/algorithms/sorting/heapSort';
@@ -633,7 +636,7 @@ const CATALOG_SEEDS: readonly CatalogSeed[] = [
     subcategory: 'String & Pattern Search',
     source: 'repo',
     repoPath: 'Search-Algorithms/Suffix-Array-and-LCP-Array.js',
-    stageType: 'string-pattern',
+    stageType: 'matrix-grid',
     summary: 'Sorts all string suffixes lexicographically and runs Kasai’s linear pass to measure shared LCP lengths.',
     complexity: { timeBest: 'O(n log n)', timeAverage: 'O(n log² n)', timeWorst: 'O(n² log n)', space: 'O(n)' },
   },
@@ -1291,6 +1294,9 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'a-star-search': aStarSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'knuth-morris-pratt': kmpDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'rabin-karp': rabinKarpDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'z-algorithm': zAlgorithmDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'suffix-array-lcp': suffixAndLcpDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'boyer-moore': boyerMooreDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
