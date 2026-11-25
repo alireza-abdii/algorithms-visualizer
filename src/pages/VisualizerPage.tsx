@@ -7,6 +7,9 @@ import { InputWorkbench } from '@/components/studio/InputWorkbench';
 import { PlaybackDock } from '@/components/studio/PlaybackDock';
 import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
 import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
+import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
+import { GraphTreeCanvas } from '@/components/visualizers/GraphTreeCanvas';
+import { MatrixGridStage } from '@/components/visualizers/MatrixGridStage';
 import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -267,6 +270,30 @@ function StageRendererSwitch({
         playbackSpeed={playbackSpeed}
       />
     );
+  }
+
+  if (payload.kind === 'graph-tree') {
+    return (
+      <GraphTreeCanvas
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'matrix-grid') {
+    return (
+      <MatrixGridStage
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'call-stack') {
+    return <CallStackPanel payload={payload} playbackSpeed={playbackSpeed} />;
   }
 
   return (
