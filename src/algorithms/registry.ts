@@ -1,4 +1,7 @@
+import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
+import { dfsRecursiveDefinition } from '@/algorithms/searching/dfsRecursive';
+import { dfsStackDefinition } from '@/algorithms/searching/dfsStack';
 import { exponentialSearchDefinition } from '@/algorithms/searching/exponentialSearch';
 import { interpolationSearchDefinition } from '@/algorithms/searching/interpolationSearch';
 import { jumpSearchDefinition } from '@/algorithms/searching/jumpSearch';
@@ -1279,6 +1282,9 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'interpolation-search': interpolationSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'exponential-search': exponentialSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'ternary-search': ternarySearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'breadth-first-search': bfsDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'depth-first-search-recursive': dfsRecursiveDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'depth-first-search-stack': dfsStackDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
