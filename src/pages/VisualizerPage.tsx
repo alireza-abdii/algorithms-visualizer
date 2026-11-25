@@ -11,6 +11,8 @@ import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
 import { GraphTreeCanvas } from '@/components/visualizers/GraphTreeCanvas';
 import { MatrixGridStage } from '@/components/visualizers/MatrixGridStage';
 import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
+import { PathfindingGridStage } from '@/components/visualizers/PathfindingGridStage';
+import { StringPatternStage } from '@/components/visualizers/StringPatternStage';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useSoundSynth } from '@/engine/soundSynth';
@@ -294,6 +296,27 @@ function StageRendererSwitch({
 
   if (payload.kind === 'call-stack') {
     return <CallStackPanel payload={payload} playbackSpeed={playbackSpeed} />;
+  }
+
+  if (payload.kind === 'pathfinding-grid') {
+    return (
+      <PathfindingGridStage
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'string-pattern') {
+    return (
+      <StringPatternStage
+        payload={payload}
+        highlights={highlights}
+        pointers={pointers}
+        playbackSpeed={playbackSpeed}
+      />
+    );
   }
 
   return (
