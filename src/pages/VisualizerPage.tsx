@@ -10,6 +10,7 @@ import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
 import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
 import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
 import { GraphTreeCanvas } from '@/components/visualizers/GraphTreeCanvas';
+import { HashBucketStage } from '@/components/visualizers/HashBucketStage';
 import { LinearStructureStage } from '@/components/visualizers/LinearStructureStage';
 import { MatrixGridStage } from '@/components/visualizers/MatrixGridStage';
 import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
@@ -332,6 +333,16 @@ function StageRendererSwitch({
   if (payload.kind === 'linear-structure') {
     return (
       <LinearStructureStage
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'hash-bucket') {
+    return (
+      <HashBucketStage
         payload={payload}
         highlights={highlights}
         playbackSpeed={playbackSpeed}
