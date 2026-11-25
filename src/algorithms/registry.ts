@@ -1,5 +1,6 @@
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
 import { insertionSortDefinition } from '@/algorithms/sorting/insertionSort';
+import { mergeSortDefinition } from '@/algorithms/sorting/mergeSort';
 import { selectionSortDefinition } from '@/algorithms/sorting/selectionSort';
 import type {
   AlgorithmCategoryId,
@@ -1255,6 +1256,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'bubble-sort': bubbleSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'insertion-sort': insertionSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'selection-sort': selectionSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'merge-sort': mergeSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
