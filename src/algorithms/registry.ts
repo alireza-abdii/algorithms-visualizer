@@ -1,4 +1,5 @@
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
+import { insertionSortDefinition } from '@/algorithms/sorting/insertionSort';
 import type {
   AlgorithmCategoryId,
   AlgorithmComplexity,
@@ -1251,6 +1252,7 @@ const CATALOG_SEEDS: readonly CatalogSeed[] = [
 
 const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StagePayload>> = {
   'bubble-sort': bubbleSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'insertion-sort': insertionSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
