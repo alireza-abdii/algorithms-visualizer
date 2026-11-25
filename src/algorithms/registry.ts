@@ -1,4 +1,5 @@
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
+import { jumpSearchDefinition } from '@/algorithms/searching/jumpSearch';
 import { linearSearchDefinition } from '@/algorithms/searching/linearSearch';
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
 import { countingSortDefinition } from '@/algorithms/sorting/countingSort';
@@ -1271,6 +1272,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'shell-sort': shellSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'linear-search': linearSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'binary-search': binarySearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'jump-search': jumpSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
