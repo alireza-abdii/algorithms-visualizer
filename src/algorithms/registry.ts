@@ -1,6 +1,9 @@
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
+import { exponentialSearchDefinition } from '@/algorithms/searching/exponentialSearch';
+import { interpolationSearchDefinition } from '@/algorithms/searching/interpolationSearch';
 import { jumpSearchDefinition } from '@/algorithms/searching/jumpSearch';
 import { linearSearchDefinition } from '@/algorithms/searching/linearSearch';
+import { ternarySearchDefinition } from '@/algorithms/searching/ternarySearch';
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
 import { countingSortDefinition } from '@/algorithms/sorting/countingSort';
 import { heapSortDefinition } from '@/algorithms/sorting/heapSort';
@@ -1273,6 +1276,9 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'linear-search': linearSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'binary-search': binarySearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'jump-search': jumpSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'interpolation-search': interpolationSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'exponential-search': exponentialSearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'ternary-search': ternarySearchDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
