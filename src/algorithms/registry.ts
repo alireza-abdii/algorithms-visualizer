@@ -1,4 +1,5 @@
 import { bubbleSortDefinition } from '@/algorithms/sorting/bubbleSort';
+import { heapSortDefinition } from '@/algorithms/sorting/heapSort';
 import { insertionSortDefinition } from '@/algorithms/sorting/insertionSort';
 import { mergeSortDefinition } from '@/algorithms/sorting/mergeSort';
 import { quickSortDefinition } from '@/algorithms/sorting/quickSort';
@@ -413,7 +414,7 @@ const CATALOG_SEEDS: readonly CatalogSeed[] = [
     category: 'sorting',
     subcategory: 'Tree-Based Sorts',
     source: 'added',
-    stageType: 'array-bars',
+    stageType: 'graph-tree',
     summary: 'Builds a binary max-heap and repeatedly extracts the root maximum into the sorted tail.',
     complexity: { timeBest: 'O(n log n)', timeAverage: 'O(n log n)', timeWorst: 'O(n log n)', space: 'O(1)' },
   },
@@ -1259,6 +1260,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'selection-sort': selectionSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'merge-sort': mergeSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'quick-sort': quickSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'heap-sort': heapSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
