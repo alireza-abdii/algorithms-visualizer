@@ -7,6 +7,7 @@ import { queueDefinition } from '@/algorithms/data-structures/queue';
 import { singlyLinkedListDefinition } from '@/algorithms/data-structures/singlyLinkedList';
 import { stackDefinition } from '@/algorithms/data-structures/stack';
 import { trieDefinition } from '@/algorithms/data-structures/trie';
+import { unionFindDefinition } from '@/algorithms/data-structures/unionFind';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
@@ -1315,6 +1316,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'avl-tree': avlTreeDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'hash-table': hashTableDefinition as AlgorithmDefinition<unknown, StagePayload>,
   trie: trieDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'union-find': unionFindDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
