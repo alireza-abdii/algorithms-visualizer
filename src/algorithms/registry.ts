@@ -6,6 +6,7 @@ import { mergeSortDefinition } from '@/algorithms/sorting/mergeSort';
 import { quickSortDefinition } from '@/algorithms/sorting/quickSort';
 import { radixSortDefinition } from '@/algorithms/sorting/radixSort';
 import { selectionSortDefinition } from '@/algorithms/sorting/selectionSort';
+import { shellSortDefinition } from '@/algorithms/sorting/shellSort';
 import type {
   AlgorithmCategoryId,
   AlgorithmComplexity,
@@ -1265,6 +1266,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'heap-sort': heapSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'counting-sort': countingSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'radix-sort': radixSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'shell-sort': shellSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
