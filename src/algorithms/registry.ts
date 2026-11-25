@@ -4,6 +4,7 @@ import { heapSortDefinition } from '@/algorithms/sorting/heapSort';
 import { insertionSortDefinition } from '@/algorithms/sorting/insertionSort';
 import { mergeSortDefinition } from '@/algorithms/sorting/mergeSort';
 import { quickSortDefinition } from '@/algorithms/sorting/quickSort';
+import { radixSortDefinition } from '@/algorithms/sorting/radixSort';
 import { selectionSortDefinition } from '@/algorithms/sorting/selectionSort';
 import type {
   AlgorithmCategoryId,
@@ -1263,6 +1264,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'quick-sort': quickSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'heap-sort': heapSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'counting-sort': countingSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'radix-sort': radixSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
