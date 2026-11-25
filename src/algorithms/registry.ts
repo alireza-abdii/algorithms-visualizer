@@ -1,3 +1,4 @@
+import { queueDefinition } from '@/algorithms/data-structures/queue';
 import { stackDefinition } from '@/algorithms/data-structures/stack';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
@@ -1299,6 +1300,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'suffix-array-lcp': suffixAndLcpDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'boyer-moore': boyerMooreDefinition as AlgorithmDefinition<unknown, StagePayload>,
   stack: stackDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  queue: queueDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
