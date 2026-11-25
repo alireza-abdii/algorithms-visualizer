@@ -6,6 +6,8 @@ import { CodeInspector } from '@/components/studio/CodeInspector';
 import { InputWorkbench } from '@/components/studio/InputWorkbench';
 import { PlaybackDock } from '@/components/studio/PlaybackDock';
 import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
+import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
+import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useSoundSynth } from '@/engine/soundSynth';
@@ -195,7 +197,7 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
             <Badge variant="mono">Frame #{playback.currentStep.id}</Badge>
           </div>
 
-          <StagePreviewScaffold step={playback.currentStep} />
+          <StageRendererSwitch step={playback.currentStep} playbackSpeed={playback.speed} />
 
           <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-hairline text-[11px] text-muted">
             <span className="font-medium">Semantic Legend:</span>
@@ -236,64 +238,40 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
   );
 }
 
-function StagePreviewScaffold({
+function StageRendererSwitch({
   step,
+  playbackSpeed,
 }: {
   step: ReturnType<typeof usePlayback>['currentStep'];
+  playbackSpeed: number;
 }) {
-  const { payload, highlights } = step;
+  const { payload, highlights, pointers } = step;
 
   if (payload.kind === 'array-bars') {
-    const maxVal = Math.max(1, ...payload.values);
     return (
-      <div className="h-56 rounded-md bg-inset border border-hairline px-4 pt-6 pb-3 flex items-end gap-2">
-        {payload.values.map((val, idx) => {
-          const state = highlights[idx] ?? 'default';
-          const heightPct = Math.max(14, Math.round((val / maxVal) * 100));
-          return (
-            <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <span className="font-mono-tabular text-[11px] text-secondary">{val}</span>
-              <div
-                style={{ height: `${heightPct}%` }}
-                className={cn(
-                  'w-full rounded-t-sm border transition-colors duration-150',
-                  STATE_COLOR_CLASSES[state]
-                )}
-              />
-              <span className="font-mono-tabular text-[10px] text-muted">{idx}</span>
-            </div>
-          );
-        })}
-      </div>
+      <ArrayBarStage
+        payload={payload}
+        highlights={highlights}
+        pointers={pointers}
+        playbackSpeed={playbackSpeed}
+      />
     );
   }
 
   if (payload.kind === 'memory-cells') {
     return (
-      <div className="py-10 px-4 rounded-md bg-inset border border-hairline flex flex-wrap items-center justify-center gap-2">
-        {payload.cells.map((cell, idx) => {
-          const state = highlights[idx] ?? 'default';
-          return (
-            <div key={idx} className="flex flex-col items-center gap-1">
-              <div
-                className={cn(
-                  'min-w-11 h-11 px-2.5 rounded-sm border flex items-center justify-center font-mono-tabular text-sm font-semibold',
-                  STATE_COLOR_CLASSES[state]
-                )}
-              >
-                {cell}
-              </div>
-              <span className="font-mono-tabular text-[10px] text-muted">[{idx}]</span>
-            </div>
-          );
-        })}
-      </div>
+      <MemoryCellStage
+        payload={payload}
+        highlights={highlights}
+        pointers={pointers}
+        playbackSpeed={playbackSpeed}
+      />
     );
   }
 
   return (
     <pre className="max-h-64 overflow-auto rounded-md bg-inset border border-hairline p-4 font-mono-tabular text-xs text-primary">
-      {JSON.stringify({ payload, highlights, pointers: step.pointers }, null, 2)}
+      {JSON.stringify({ payload, highlights, pointers }, null, 2)}
     </pre>
   );
 }

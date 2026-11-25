@@ -29,7 +29,6 @@ dist-ssr
 # Documentation & planning artifacts
 *.md
 
-
 # Local workspace agent skills cache
 .agents/
 
