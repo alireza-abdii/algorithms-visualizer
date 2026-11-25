@@ -52,6 +52,7 @@ export interface PlaybackController<
   selectPreset: (presetId: string) => void;
   randomizeInput: () => void;
   applyCustomInput: (raw: string) => boolean;
+  applyLiveInput: (nextInput: TInput, options?: { jumpToEnd?: boolean; targetIndex?: number }) => void;
 }
 
 const FALLBACK_STEP: VisualizationStep<StagePayload> = {
@@ -282,6 +283,25 @@ export function usePlayback<
     [algorithm]
   );
 
+  const applyLiveInput = useCallback(
+    (nextInput: TInput, options?: { jumpToEnd?: boolean; targetIndex?: number }) => {
+      const generated = algorithm.generateSteps(nextInput);
+      const maxIdx = Math.max(0, generated.length - 1);
+      const nextIdx =
+        options?.targetIndex !== undefined
+          ? clamp(options.targetIndex, 0, maxIdx)
+          : options?.jumpToEnd
+            ? maxIdx
+            : 0;
+      setInput(nextInput);
+      setActivePresetId('custom');
+      setCustomInputError(null);
+      setCurrentIndex(nextIdx);
+      setStatus(nextIdx >= maxIdx ? 'completed' : nextIdx === 0 ? 'idle' : 'paused');
+    },
+    [algorithm]
+  );
+
   useEffect(() => {
     if (!enableKeyboardShortcuts) {
       return;
@@ -362,5 +382,6 @@ export function usePlayback<
     selectPreset,
     randomizeInput,
     applyCustomInput,
+    applyLiveInput,
   };
 }

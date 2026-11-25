@@ -304,6 +304,16 @@ export interface InputPreset<TInput = unknown> {
   data: TInput;
 }
 
+export interface InteractiveOpSpec<TInput = unknown> {
+  id: string;
+  label: string;
+  variant?: 'primary' | 'outline' | 'destructive';
+  requiresValue?: boolean;
+  valuePlaceholder?: string;
+  defaultValue?: string;
+  apply: (current: TInput, rawValue: string) => TInput | null;
+}
+
 export interface AlgorithmDefinition<
   TInput = unknown,
   TPayload extends StagePayload = StagePayload,
@@ -324,6 +334,7 @@ export interface AlgorithmDefinition<
   generateSteps: (input: TInput) => readonly VisualizationStep<TPayload>[];
   parseCustomInput?: (raw: string) => TInput | null;
   createRandomInput?: () => TInput;
+  interactiveOps?: readonly InteractiveOpSpec<TInput>[];
 }
 
 export interface CategoryMeta {

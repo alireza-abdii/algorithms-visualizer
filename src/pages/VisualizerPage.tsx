@@ -4,11 +4,13 @@ import { Link, useParams } from 'react-router-dom';
 import { ALGORITHM_REGISTRY, getAlgorithmBySlug } from '@/algorithms/registry';
 import { CodeInspector } from '@/components/studio/CodeInspector';
 import { InputWorkbench } from '@/components/studio/InputWorkbench';
+import { OperationConsole } from '@/components/studio/OperationConsole';
 import { PlaybackDock } from '@/components/studio/PlaybackDock';
 import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
 import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
 import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
 import { GraphTreeCanvas } from '@/components/visualizers/GraphTreeCanvas';
+import { LinearStructureStage } from '@/components/visualizers/LinearStructureStage';
 import { MatrixGridStage } from '@/components/visualizers/MatrixGridStage';
 import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
 import { PathfindingGridStage } from '@/components/visualizers/PathfindingGridStage';
@@ -181,6 +183,14 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
         hasCustomParser={Boolean(algorithm.parseCustomInput)}
       />
 
+      {algorithm.interactiveOps && algorithm.interactiveOps.length > 0 ? (
+        <OperationConsole
+          ops={algorithm.interactiveOps}
+          currentInput={playback.input}
+          onExecute={(nextInput) => playback.applyLiveInput(nextInput, { jumpToEnd: true })}
+        />
+      ) : null}
+
       <TelemetryTicker
         metrics={playback.currentStep.metrics}
         previousMetrics={previousStep?.metrics}
@@ -314,6 +324,16 @@ function StageRendererSwitch({
         payload={payload}
         highlights={highlights}
         pointers={pointers}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'linear-structure') {
+    return (
+      <LinearStructureStage
+        payload={payload}
+        highlights={highlights}
         playbackSpeed={playbackSpeed}
       />
     );

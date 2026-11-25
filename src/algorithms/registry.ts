@@ -1,3 +1,4 @@
+import { stackDefinition } from '@/algorithms/data-structures/stack';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
@@ -1297,6 +1298,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'z-algorithm': zAlgorithmDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'suffix-array-lcp': suffixAndLcpDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'boyer-moore': boyerMooreDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  stack: stackDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
