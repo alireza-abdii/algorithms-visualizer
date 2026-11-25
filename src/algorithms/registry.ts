@@ -1,5 +1,6 @@
 import { binaryHeapDefinition } from '@/algorithms/data-structures/binaryHeap';
 import { queueDefinition } from '@/algorithms/data-structures/queue';
+import { singlyLinkedListDefinition } from '@/algorithms/data-structures/singlyLinkedList';
 import { stackDefinition } from '@/algorithms/data-structures/stack';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
@@ -1303,6 +1304,7 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   stack: stackDefinition as AlgorithmDefinition<unknown, StagePayload>,
   queue: queueDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'binary-min-heap': binaryHeapDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'singly-linked-list': singlyLinkedListDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
