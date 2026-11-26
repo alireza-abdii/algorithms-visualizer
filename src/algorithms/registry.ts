@@ -29,6 +29,7 @@ import { greatestCommonDivisorDefinition } from '@/algorithms/problems/greatestC
 import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
 import { huffmanDefinition } from '@/algorithms/problems/huffman';
 import { isPalindromeDefinition } from '@/algorithms/problems/isPalindrome';
+import { isPrimeDefinition } from '@/algorithms/problems/isPrime';
 import { knapsackDefinition } from '@/algorithms/problems/knapsack';
 import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
@@ -37,11 +38,13 @@ import { longestIncreasingSubsequenceDefinition } from '@/algorithms/problems/lo
 import { longestUniqueSubstringDefinition } from '@/algorithms/problems/longestUniqueSubstring';
 import { matrixChainOrderDefinition } from '@/algorithms/problems/matrixChainOrder';
 import { matrixMultiplyDefinition } from '@/algorithms/problems/matrixMultiply';
+import { nQueensDefinition } from '@/algorithms/problems/nQueens';
 import { optimalBstDefinition } from '@/algorithms/problems/optimalBst';
 import { primDefinition } from '@/algorithms/problems/prim';
 import { removeDuplicatesInStringDefinition } from '@/algorithms/problems/removeDuplicatesInString';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
 import { rodCuttingRecursiveDefinition } from '@/algorithms/problems/rodCuttingRecursive';
+import { sieveOfEratosthenesDefinition } from '@/algorithms/problems/sieveOfEratosthenes';
 import { squareMatrixMultiplyDefinition } from '@/algorithms/problems/squareMatrixMultiply';
 import { squareMatrixMultiplyRecursiveDefinition } from '@/algorithms/problems/squareMatrixMultiplyRecursive';
 import { strassenDefinition } from '@/algorithms/problems/strassen';
@@ -1514,6 +1517,12 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
     StagePayload
   >,
   'extended-euclid': extendedEuclidDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'is-prime': isPrimeDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'sieve-of-eratosthenes': sieveOfEratosthenesDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'n-queens': nQueensDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {
