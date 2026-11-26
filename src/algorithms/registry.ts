@@ -11,14 +11,18 @@ import { unionFindDefinition } from '@/algorithms/data-structures/unionFind';
 import { bellmanFordDefinition } from '@/algorithms/problems/bellmanFord';
 import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
+import { epsilonGreedyDefinition } from '@/algorithms/problems/epsilonGreedy';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
+import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
+import { huffmanDefinition } from '@/algorithms/problems/huffman';
 import { knapsackDefinition } from '@/algorithms/problems/knapsack';
 import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
 import { lcsLengthDefinition } from '@/algorithms/problems/lcsLength';
 import { longestIncreasingSubsequenceDefinition } from '@/algorithms/problems/longestIncreasingSubsequence';
 import { matrixChainOrderDefinition } from '@/algorithms/problems/matrixChainOrder';
+import { optimalBstDefinition } from '@/algorithms/problems/optimalBst';
 import { primDefinition } from '@/algorithms/problems/prim';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
 import { rodCuttingRecursiveDefinition } from '@/algorithms/problems/rodCuttingRecursive';
@@ -1350,6 +1354,13 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
     StagePayload
   >,
   'matrix-chain-order': matrixChainOrderDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'optimal-bst': optimalBstDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'greedy-activity-selector': greedyActivitySelectorDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'huffman-coding': huffmanDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'epsilon-greedy': epsilonGreedyDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =

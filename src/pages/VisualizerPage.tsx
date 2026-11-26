@@ -8,9 +8,11 @@ import { OperationConsole } from '@/components/studio/OperationConsole';
 import { PlaybackDock } from '@/components/studio/PlaybackDock';
 import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
 import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
+import { BanditStage } from '@/components/visualizers/BanditStage';
 import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
 import { GraphTreeCanvas } from '@/components/visualizers/GraphTreeCanvas';
 import { HashBucketStage } from '@/components/visualizers/HashBucketStage';
+import { IntervalTimelineStage } from '@/components/visualizers/IntervalTimelineStage';
 import { LinearStructureStage } from '@/components/visualizers/LinearStructureStage';
 import { MatrixGridStage } from '@/components/visualizers/MatrixGridStage';
 import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
@@ -343,6 +345,26 @@ function StageRendererSwitch({
   if (payload.kind === 'hash-bucket') {
     return (
       <HashBucketStage
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'interval-timeline') {
+    return (
+      <IntervalTimelineStage
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'bandit') {
+    return (
+      <BanditStage
         payload={payload}
         highlights={highlights}
         playbackSpeed={playbackSpeed}
