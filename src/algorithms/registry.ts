@@ -16,6 +16,9 @@ import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
 import { knapsackDefinition } from '@/algorithms/problems/knapsack';
 import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
+import { lcsLengthDefinition } from '@/algorithms/problems/lcsLength';
+import { longestIncreasingSubsequenceDefinition } from '@/algorithms/problems/longestIncreasingSubsequence';
+import { matrixChainOrderDefinition } from '@/algorithms/problems/matrixChainOrder';
 import { primDefinition } from '@/algorithms/problems/prim';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
 import { rodCuttingRecursiveDefinition } from '@/algorithms/problems/rodCuttingRecursive';
@@ -1341,6 +1344,12 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'rod-cutting-dp': rodCuttingDpDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'rod-cutting-recursive': rodCuttingRecursiveDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'knapsack-01': knapsackDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'lcs-length': lcsLengthDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'longest-increasing-subsequence': longestIncreasingSubsequenceDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'matrix-chain-order': matrixChainOrderDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
