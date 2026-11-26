@@ -14,6 +14,8 @@ import { closestPairOfPointsDefinition } from '@/algorithms/problems/closestPair
 import { containerWithMostWaterDefinition } from '@/algorithms/problems/containerWithMostWater';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
 import { epsilonGreedyDefinition } from '@/algorithms/problems/epsilonGreedy';
+import { extendedEuclidDefinition } from '@/algorithms/problems/extendedEuclid';
+import { factorialDefinition } from '@/algorithms/problems/factorial';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
 import { findDuplicatesInArrayDefinition } from '@/algorithms/problems/findDuplicatesInArray';
 import { findMaximumSubarrayDefinition } from '@/algorithms/problems/findMaximumSubarray';
@@ -23,6 +25,7 @@ import { findMostRepeatedWordDefinition } from '@/algorithms/problems/findMostRe
 import { findPairsDefinition } from '@/algorithms/problems/findPairs';
 import { firstNonRepeatedCharDefinition } from '@/algorithms/problems/firstNonRepeatedChar';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
+import { greatestCommonDivisorDefinition } from '@/algorithms/problems/greatestCommonDivisor';
 import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
 import { huffmanDefinition } from '@/algorithms/problems/huffman';
 import { isPalindromeDefinition } from '@/algorithms/problems/isPalindrome';
@@ -1505,6 +1508,12 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
     StagePayload
   >,
   'valid-parentheses': validParenthesesDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  factorial: factorialDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'greatest-common-divisor': greatestCommonDivisorDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'extended-euclid': extendedEuclidDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {
