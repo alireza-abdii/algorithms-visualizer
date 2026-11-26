@@ -10,9 +10,11 @@ import { trieDefinition } from '@/algorithms/data-structures/trie';
 import { unionFindDefinition } from '@/algorithms/data-structures/unionFind';
 import { bellmanFordDefinition } from '@/algorithms/problems/bellmanFord';
 import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath';
+import { closestPairOfPointsDefinition } from '@/algorithms/problems/closestPairOfPoints';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
 import { epsilonGreedyDefinition } from '@/algorithms/problems/epsilonGreedy';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
+import { findMaximumSubarrayDefinition } from '@/algorithms/problems/findMaximumSubarray';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
 import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
 import { huffmanDefinition } from '@/algorithms/problems/huffman';
@@ -22,6 +24,7 @@ import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting
 import { lcsLengthDefinition } from '@/algorithms/problems/lcsLength';
 import { longestIncreasingSubsequenceDefinition } from '@/algorithms/problems/longestIncreasingSubsequence';
 import { matrixChainOrderDefinition } from '@/algorithms/problems/matrixChainOrder';
+import { matrixMultiplyDefinition } from '@/algorithms/problems/matrixMultiply';
 import { optimalBstDefinition } from '@/algorithms/problems/optimalBst';
 import { primDefinition } from '@/algorithms/problems/prim';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
@@ -1446,6 +1449,12 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   >,
   'huffman-coding': huffmanDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'epsilon-greedy': epsilonGreedyDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'closest-pair-of-points': closestPairOfPointsDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'maximum-subarray': findMaximumSubarrayDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'matrix-multiply': matrixMultiplyDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {

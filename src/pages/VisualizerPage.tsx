@@ -10,6 +10,7 @@ import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
 import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
 import { BanditStage } from '@/components/visualizers/BanditStage';
 import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
+import { GeometryPlaneStage } from '@/components/visualizers/GeometryPlaneStage';
 import { GraphTreeCanvas } from '@/components/visualizers/GraphTreeCanvas';
 import { HashBucketStage } from '@/components/visualizers/HashBucketStage';
 import { IntervalTimelineStage } from '@/components/visualizers/IntervalTimelineStage';
@@ -366,6 +367,16 @@ function StageRendererSwitch({
   if (payload.kind === 'bandit') {
     return (
       <BanditStage
+        payload={payload}
+        highlights={highlights}
+        playbackSpeed={playbackSpeed}
+      />
+    );
+  }
+
+  if (payload.kind === 'geometry-plane') {
+    return (
+      <GeometryPlaneStage
         payload={payload}
         highlights={highlights}
         playbackSpeed={playbackSpeed}
