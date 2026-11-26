@@ -11,10 +11,13 @@ import { unionFindDefinition } from '@/algorithms/data-structures/unionFind';
 import { bellmanFordDefinition } from '@/algorithms/problems/bellmanFord';
 import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
+import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
 import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
 import { primDefinition } from '@/algorithms/problems/prim';
+import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
+import { topologicalSortDefinition } from '@/algorithms/problems/topologicalSort';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
@@ -1331,6 +1334,9 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'floyd-warshall': floydWarshallDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'kruskal-mst': kruskalDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'prim-mst': primDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'topological-sort': topologicalSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'fibonacci-dp': fibonacciDpDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'rod-cutting-dp': rodCuttingDpDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
