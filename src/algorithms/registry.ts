@@ -16,6 +16,10 @@ import { epsilonGreedyDefinition } from '@/algorithms/problems/epsilonGreedy';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
 import { findDuplicatesInArrayDefinition } from '@/algorithms/problems/findDuplicatesInArray';
 import { findMaximumSubarrayDefinition } from '@/algorithms/problems/findMaximumSubarray';
+import { findMinAndMaxDefinition } from '@/algorithms/problems/findMinAndMax';
+import { findMissingNumberDefinition } from '@/algorithms/problems/findMissingNumber';
+import { findMostRepeatedWordDefinition } from '@/algorithms/problems/findMostRepeatedWord';
+import { findPairsDefinition } from '@/algorithms/problems/findPairs';
 import { firstNonRepeatedCharDefinition } from '@/algorithms/problems/firstNonRepeatedChar';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
 import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
@@ -1480,6 +1484,13 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
     unknown,
     StagePayload
   >,
+  'find-min-and-max': findMinAndMaxDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'find-missing-number': findMissingNumberDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'find-most-repeated-word': findMostRepeatedWordDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'find-pairs': findPairsDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {
