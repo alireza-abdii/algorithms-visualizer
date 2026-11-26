@@ -344,7 +344,7 @@ export const kmpDefinition: AlgorithmDefinition<StringSearchInput, StringPattern
   id: 'T01',
   slug: 'knuth-morris-pratt',
   name: 'Knuth-Morris-Pratt (KMP)',
-  category: 'searching',
+  category: 'strings',
   subcategory: 'String & Pattern Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Knuth-Morris-Pratt.js',

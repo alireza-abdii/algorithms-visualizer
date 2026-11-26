@@ -368,7 +368,7 @@ export const topologicalSortDefinition: AlgorithmDefinition<DagInput, GraphTreeP
   id: 'P08',
   slug: 'topological-sort',
   name: "Topological Sort (Kahn's DAG)",
-  category: 'problems',
+  category: 'graphs',
   subcategory: 'Graph Shortest Paths & MST',
   source: 'added',
   stageType: 'graph-tree',

@@ -201,7 +201,7 @@ export const dfsRecursiveDefinition: AlgorithmDefinition<GraphSearchInput, Graph
   id: 'G02',
   slug: 'depth-first-search-recursive',
   name: 'Depth-First Search (Recursive)',
-  category: 'searching',
+  category: 'graphs',
   subcategory: 'Graph & Heuristic Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Depth-First-Search-Recursive.js',

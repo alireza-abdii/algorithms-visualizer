@@ -199,7 +199,7 @@ export const dfsStackDefinition: AlgorithmDefinition<GraphSearchInput, GraphTree
   id: 'G03',
   slug: 'depth-first-search-stack',
   name: 'Depth-First Search (Iterative Stack)',
-  category: 'searching',
+  category: 'graphs',
   subcategory: 'Graph & Heuristic Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Depth-First-Search-Stack.js',

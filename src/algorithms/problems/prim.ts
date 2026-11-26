@@ -279,7 +279,7 @@ export const primDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTreePa
   id: 'P07',
   slug: 'prim-mst',
   name: "Prim's MST",
-  category: 'problems',
+  category: 'graphs',
   subcategory: 'Graph Shortest Paths & MST',
   source: 'repo',
   repoPath: 'Problems/Prim.js',

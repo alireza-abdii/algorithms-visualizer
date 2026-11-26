@@ -268,7 +268,7 @@ export const lcsLengthDefinition: AlgorithmDefinition<LcsInput, MatrixGridPayloa
   id: 'P13',
   slug: 'lcs-length',
   name: 'Longest Common Subsequence (LCS)',
-  category: 'problems',
+  category: 'dynamic-programming',
   subcategory: 'Dynamic Programming',
   source: 'repo',
   repoPath: 'Problems/LCS-Length.js',

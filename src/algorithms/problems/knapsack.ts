@@ -285,7 +285,7 @@ export const knapsackDefinition: AlgorithmDefinition<KnapsackInput, MatrixGridPa
   id: 'P12',
   slug: 'knapsack-01',
   name: '0/1 Knapsack',
-  category: 'problems',
+  category: 'dynamic-programming',
   subcategory: 'Dynamic Programming',
   source: 'repo',
   repoPath: 'Problems/Knapsack.js',

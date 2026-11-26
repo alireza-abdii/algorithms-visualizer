@@ -343,7 +343,7 @@ export const aStarSearchDefinition: AlgorithmDefinition<AStarGridInput, Pathfind
   id: 'G04',
   slug: 'a-star-search',
   name: 'A* Heuristic Search',
-  category: 'searching',
+  category: 'graphs',
   subcategory: 'Graph & Heuristic Search',
   source: 'added',
   stageType: 'pathfinding-grid',

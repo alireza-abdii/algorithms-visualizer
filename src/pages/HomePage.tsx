@@ -5,16 +5,23 @@ import {
   Binary,
   Boxes,
   Compass,
-  GitFork,
+  Cpu,
+  Grid3X3,
+  Network,
+  ScanText,
   Search,
+  Sigma,
   Sparkles,
+  Split,
   Terminal,
+  Zap,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import {
   ALGORITHM_CATEGORIES,
   ALGORITHM_REGISTRY,
+  CURRICULUM_TRACKS,
   getAlgorithmsByCategory,
 } from '@/algorithms/registry';
 import { AmbientDotCanvas } from '@/components/hub/AmbientDotCanvas';
@@ -24,10 +31,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EASE_OUT_STRONG } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import type { AlgorithmCategoryId, AlgorithmDefinition, StagePayload } from '@/types/visualization';
+import type {
+  AlgorithmCategoryId,
+  AlgorithmDefinition,
+  AlgorithmParadigm,
+  StagePayload,
+} from '@/types/visualization';
 
 type OriginFilter = 'all' | 'repo' | 'added';
 type ComplexityFilter = 'all' | 'sublinear' | 'linear' | 'nlogn' | 'poly' | 'graph-dp';
+type ParadigmFilter = 'all' | AlgorithmParadigm;
 
 const COMPLEXITY_FILTERS: readonly { id: ComplexityFilter; label: string }[] = [
   { id: 'all', label: 'All Complexities' },
@@ -36,6 +49,23 @@ const COMPLEXITY_FILTERS: readonly { id: ComplexityFilter; label: string }[] = [
   { id: 'nlogn', label: 'O(n log n)' },
   { id: 'poly', label: 'O(n²) / O(n³)' },
   { id: 'graph-dp', label: 'Graph / DP / Matrix' },
+];
+
+const PARADIGM_FILTER_OPTIONS: readonly ParadigmFilter[] = [
+  'all',
+  'Data Structure',
+  'Comparison / Scan',
+  'Divide & Conquer',
+  'Dynamic Programming',
+  'Greedy',
+  'Graph Traversal',
+  'Shortest Path / MST',
+  'Two-Pointers',
+  'Sliding Window',
+  'Hashing & Sets',
+  'Interval Probe',
+  'String Automata',
+  'Backtracking & Math',
 ];
 
 function matchesComplexityTier(
@@ -48,9 +78,15 @@ function matchesComplexityTier(
   const avg = algo.complexity.timeAverage.toLowerCase();
   switch (tier) {
     case 'sublinear':
-      return avg === 'o(1)' || avg.includes('log n') && !avg.includes('n log');
+      return avg === 'o(1)' || (avg.includes('log') && !avg.includes('n log')) || avg.includes('α');
     case 'linear':
-      return avg === 'o(n)' || avg.includes('o(n +') || avg.includes('o(d(n') || avg.includes('o(l)');
+      return (
+        avg === 'o(n)' ||
+        avg.includes('o(n +') ||
+        avg.includes('o(d(n') ||
+        avg.includes('o(l)') ||
+        avg.includes('o(n / m)')
+      );
     case 'nlogn':
       return avg.includes('n log');
     case 'poly':
@@ -61,138 +97,87 @@ function matchesComplexityTier(
 }
 
 const FEATURED_SLUGS: Record<AlgorithmCategoryId, readonly { slug: string; label: string }[]> = {
+  'data-structures': [
+    { slug: 'avl-tree', label: 'AVL Tree' },
+    { slug: 'binary-min-heap', label: 'Min-Heap' },
+    { slug: 'hash-table', label: 'Hash Table' },
+    { slug: 'union-find', label: 'Union-Find' },
+  ],
   sorting: [
-    { slug: 'bubble-sort', label: 'Bubble Sort' },
     { slug: 'quick-sort', label: 'Quick Sort' },
     { slug: 'merge-sort', label: 'Merge Sort' },
+    { slug: 'heap-sort', label: 'Heap Sort' },
     { slug: 'radix-sort', label: 'Radix Sort' },
   ],
   searching: [
     { slug: 'binary-search', label: 'Binary Search' },
+    { slug: 'interpolation-search', label: 'Interpolation' },
+    { slug: 'exponential-search', label: 'Exponential' },
+    { slug: 'ternary-search', label: 'Ternary' },
+  ],
+  'arrays-hashing': [
+    { slug: 'find-pairs', label: 'Two-Sum' },
+    { slug: 'longest-unique-substring', label: 'Sliding Window' },
+    { slug: 'container-with-most-water', label: 'Most Water' },
+    { slug: 'valid-parentheses', label: 'Parentheses' },
+  ],
+  strings: [
     { slug: 'knuth-morris-pratt', label: 'KMP' },
+    { slug: 'rabin-karp', label: 'Rabin-Karp' },
     { slug: 'z-algorithm', label: 'Z-Algorithm' },
-    { slug: 'a-star-search', label: 'A* Search' },
+    { slug: 'boyer-moore', label: 'Boyer-Moore' },
   ],
-  'data-structures': [
-    { slug: 'binary-min-heap', label: 'Min-Heap' },
-    { slug: 'avl-tree', label: 'AVL Tree' },
-    { slug: 'trie', label: 'Trie' },
-    { slug: 'union-find', label: 'Union-Find' },
-  ],
-  problems: [
+  graphs: [
     { slug: 'dijkstra', label: 'Dijkstra' },
+    { slug: 'a-star-search', label: 'A* Search' },
+    { slug: 'bellman-ford', label: 'Bellman-Ford' },
+    { slug: 'kruskal-mst', label: 'Kruskal MST' },
+  ],
+  'dynamic-programming': [
     { slug: 'knapsack-01', label: '0/1 Knapsack' },
+    { slug: 'lcs-length', label: 'LCS' },
+    { slug: 'longest-increasing-subsequence', label: 'Dual LIS' },
+    { slug: 'matrix-chain-order', label: 'Matrix Chain' },
+  ],
+  greedy: [
+    { slug: 'greedy-activity-selector', label: 'Activity Selector' },
+    { slug: 'huffman-coding', label: 'Huffman Tree' },
+    { slug: 'epsilon-greedy', label: 'ε-Bandit' },
+  ],
+  'divide-and-conquer': [
+    { slug: 'closest-pair-of-points', label: 'Closest Pair' },
+    { slug: 'maximum-subarray', label: 'Max Subarray' },
     { slug: 'strassen-multiply', label: 'Strassen' },
+  ],
+  'math-backtracking': [
     { slug: 'n-queens', label: 'N-Queens' },
+    { slug: 'sieve-of-eratosthenes', label: 'Prime Sieve' },
+    { slug: 'extended-euclid', label: 'Extended Euclid' },
   ],
 };
 
-function DomainVisualGlyph({ categoryId }: { categoryId: AlgorithmCategoryId }) {
-  switch (categoryId) {
-    case 'sorting':
-      return (
-        <div className="h-20 rounded-md bg-inset border border-hairline px-3 pb-2.5 pt-3 flex items-end gap-1.5">
-          {[
-            { h: '36%', tone: 'bg-viz-sorted' },
-            { h: '52%', tone: 'bg-viz-sorted' },
-            { h: '88%', tone: 'bg-viz-compare' },
-            { h: '64%', tone: 'bg-viz-swap' },
-            { h: '44%', tone: 'bg-viz-default' },
-            { h: '96%', tone: 'bg-viz-active' },
-            { h: '72%', tone: 'bg-viz-default' },
-          ].map((bar, idx) => (
-            <span
-              key={idx}
-              style={{ height: bar.h }}
-              className={cn('flex-1 rounded-t-[3px]', bar.tone)}
-            />
-          ))}
-        </div>
-      );
-    case 'searching':
-      return (
-        <div className="h-20 rounded-md bg-inset border border-hairline px-3 flex items-center justify-center gap-1.5">
-          {[3, 7, 11, 15, 19, 23].map((val, idx) => (
-            <span
-              key={val}
-              className={cn(
-                'font-mono-tabular flex-1 h-9 rounded-sm border text-[11px] font-semibold flex items-center justify-center',
-                idx < 2
-                  ? 'bg-viz-eliminated border-hairline text-muted opacity-45'
-                  : idx === 3
-                    ? 'bg-viz-found/18 border-viz-found text-viz-found'
-                    : idx === 2 || idx === 5
-                      ? 'bg-viz-active/15 border-viz-active/45 text-viz-active'
-                      : 'bg-surface border-hairline text-secondary'
-              )}
-            >
-              {val}
-            </span>
-          ))}
-        </div>
-      );
-    case 'data-structures':
-      return (
-        <div className="h-20 rounded-md bg-inset border border-hairline px-3 flex items-center justify-center">
-          <svg viewBox="0 0 220 64" className="w-full h-16" aria-hidden="true">
-            <line x1="110" y1="16" x2="64" y2="46" stroke="currentColor" className="text-strong" strokeWidth="1.5" />
-            <line x1="110" y1="16" x2="156" y2="46" stroke="currentColor" className="text-strong" strokeWidth="1.5" />
-            <line x1="64" y1="46" x2="36" y2="56" stroke="currentColor" className="text-hairline" strokeWidth="1.5" />
-            <circle cx="110" cy="16" r="10" className="fill-viz-pivot/20 stroke-viz-pivot" strokeWidth="1.5" />
-            <circle cx="64" cy="46" r="9" className="fill-viz-active/20 stroke-viz-active" strokeWidth="1.5" />
-            <circle cx="156" cy="46" r="9" className="fill-viz-found/20 stroke-viz-found" strokeWidth="1.5" />
-            <circle cx="36" cy="56" r="5" className="fill-surface stroke-strong" strokeWidth="1.2" />
-            <text x="110" y="19" textAnchor="middle" className="fill-primary font-mono text-[8px] font-semibold">1</text>
-            <text x="64" y="49" textAnchor="middle" className="fill-primary font-mono text-[8px] font-semibold">5</text>
-            <text x="156" y="49" textAnchor="middle" className="fill-primary font-mono text-[8px] font-semibold">6</text>
-          </svg>
-        </div>
-      );
-    case 'problems':
-      return (
-        <div className="h-20 rounded-md bg-inset border border-hairline p-2.5 grid grid-cols-2 gap-2.5">
-          <div className="grid grid-cols-4 gap-1">
-            {[0, 1, 2, 3, 1, 2, 3, 4, 1, 2, 4, 5].map((cell, idx) => (
-              <span
-                key={idx}
-                className={cn(
-                  'font-mono-tabular rounded-[3px] text-[9px] flex items-center justify-center border',
-                  idx === 11
-                    ? 'bg-viz-found/18 border-viz-found text-viz-found font-semibold'
-                    : idx === 6 || idx === 10
-                      ? 'bg-viz-compare/15 border-viz-compare/45 text-viz-compare'
-                      : 'bg-surface border-hairline text-muted'
-                )}
-              >
-                {cell}
-              </span>
-            ))}
-          </div>
-          <svg viewBox="0 0 110 56" className="w-full h-full" aria-hidden="true">
-            <line x1="18" y1="28" x2="54" y2="12" stroke="currentColor" className="text-viz-found" strokeWidth="2" />
-            <line x1="54" y1="12" x2="92" y2="28" stroke="currentColor" className="text-viz-found" strokeWidth="2" />
-            <line x1="18" y1="28" x2="54" y2="44" stroke="currentColor" className="text-strong" strokeWidth="1.2" />
-            <line x1="54" y1="44" x2="92" y2="28" stroke="currentColor" className="text-strong" strokeWidth="1.2" />
-            <circle cx="18" cy="28" r="7" className="fill-viz-active/20 stroke-viz-active" strokeWidth="1.5" />
-            <circle cx="54" cy="12" r="7" className="fill-viz-found/20 stroke-viz-found" strokeWidth="1.5" />
-            <circle cx="54" cy="44" r="6" className="fill-surface stroke-strong" strokeWidth="1.2" />
-            <circle cx="92" cy="28" r="7" className="fill-viz-found/20 stroke-viz-found" strokeWidth="1.5" />
-          </svg>
-        </div>
-      );
-  }
-}
-
 function getCategoryIcon(id: AlgorithmCategoryId) {
   switch (id) {
+    case 'data-structures':
+      return Boxes;
     case 'sorting':
       return BarChart3;
     case 'searching':
       return Compass;
-    case 'data-structures':
-      return Boxes;
-    case 'problems':
-      return GitFork;
+    case 'arrays-hashing':
+      return Cpu;
+    case 'strings':
+      return ScanText;
+    case 'graphs':
+      return Network;
+    case 'dynamic-programming':
+      return Grid3X3;
+    case 'greedy':
+      return Zap;
+    case 'divide-and-conquer':
+      return Split;
+    case 'math-backtracking':
+      return Sigma;
   }
 }
 
@@ -200,6 +185,7 @@ export function HomePage() {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [originFilter, setOriginFilter] = useState<OriginFilter>('all');
   const [complexityFilter, setComplexityFilter] = useState<ComplexityFilter>('all');
+  const [paradigmFilter, setParadigmFilter] = useState<ParadigmFilter>('all');
   const [query, setQuery] = useState('');
 
   const repoCount = ALGORITHM_REGISTRY.filter((item) => item.source === 'repo').length;
@@ -209,6 +195,9 @@ export function HomePage() {
     const q = query.trim().toLowerCase();
     return ALGORITHM_REGISTRY.filter((algo) => {
       if (originFilter !== 'all' && algo.source !== originFilter) {
+        return false;
+      }
+      if (paradigmFilter !== 'all' && algo.paradigm !== paradigmFilter) {
         return false;
       }
       if (!matchesComplexityTier(algo, complexityFilter)) {
@@ -221,10 +210,11 @@ export function HomePage() {
         algo.name.toLowerCase().includes(q) ||
         algo.id.toLowerCase().includes(q) ||
         algo.subcategory.toLowerCase().includes(q) ||
+        (algo.paradigm?.toLowerCase().includes(q) ?? false) ||
         (algo.repoPath?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [originFilter, complexityFilter, query]);
+  }, [originFilter, complexityFilter, paradigmFilter, query]);
 
   const enterProps = (delaySec: number) =>
     prefersReducedMotion
@@ -236,7 +226,7 @@ export function HomePage() {
         };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 space-y-8">
+    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 space-y-10">
       <section className="relative overflow-hidden studio-card p-6 sm:p-8 lg:p-10">
         <AmbientDotCanvas />
 
@@ -246,14 +236,14 @@ export function HomePage() {
               <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-3 py-1 border border-hairline">
                 <Sparkles className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
                 <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-wider text-accent">
-                  Interactive Engineering Studio · {ALGORITHM_REGISTRY.length} Visualizers
+                  3 Curriculum Tracks · 10 Domains · {ALGORITHM_REGISTRY.length} Visualizers
                 </span>
               </div>
             </motion.div>
 
             <motion.div {...enterProps(0.045)} className="space-y-3">
               <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-primary leading-[1.12]">
-                Inspect every step, pointer, and state transition in motion.
+                Master algorithms through invariants, paradigms, and live state motion.
               </h1>
               <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
                 Built from{' '}
@@ -261,23 +251,22 @@ export function HomePage() {
                   alireza-abdii/algorithms-with-js
                 </code>{' '}
                 ({repoCount} original implementations) plus {addedCount} essential computer science
-                foundations—powered by deterministic timelines, line-synced Shiki source, and
-                keyboard-first playback.
+                pillars—organized by foundational structures, domain mechanics, and design paradigms.
               </p>
             </motion.div>
 
             <motion.div {...enterProps(0.085)} className="flex flex-wrap items-center gap-2.5">
               <Button asChild variant="primary" size="lg">
-                <Link to="/visualize/bubble-sort">
-                  Start with Bubble Sort
+                <Link to="/category/data-structures">
+                  Start Track I: Foundations
                   <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </Button>
               <Button asChild variant="elevated" size="lg">
-                <Link to="/visualize/dijkstra">Explore Dijkstra&apos;s Path</Link>
+                <Link to="/category/graphs">Graphs &amp; Pathfinding</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link to="/category/data-structures">Data Structures</Link>
+                <Link to="/category/dynamic-programming">Dynamic Programming</Link>
               </Button>
             </motion.div>
 
@@ -286,9 +275,13 @@ export function HomePage() {
               className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"
             >
               {[
-                { label: 'Total Visualizers', value: String(ALGORITHM_REGISTRY.length), tone: 'text-primary' },
+                {
+                  label: 'Total Visualizers',
+                  value: String(ALGORITHM_REGISTRY.length),
+                  tone: 'text-primary',
+                },
+                { label: 'CS Domains', value: String(ALGORITHM_CATEGORIES.length), tone: 'text-viz-active' },
                 { label: 'From Repo', value: String(repoCount), tone: 'text-viz-found' },
-                { label: 'Curriculum Added', value: String(addedCount), tone: 'text-viz-active' },
                 { label: 'Stage Renderers', value: '13', tone: 'text-viz-pivot' },
               ].map((stat) => (
                 <div
@@ -314,7 +307,7 @@ export function HomePage() {
               <div className="flex items-center gap-2">
                 <Terminal className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
                 <span className="font-mono-tabular text-xs font-medium text-primary">
-                  Quick-Sort · Pivot Partition Trace
+                  Quick-Sort · Divide &amp; Conquer Trace
                 </span>
               </div>
               <Badge variant="pivot">pivot = 23</Badge>
@@ -348,90 +341,97 @@ export function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="bento-domains-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2
-              id="bento-domains-heading"
-              className="text-lg font-semibold tracking-tight text-primary"
-            >
-              Categorized Domains
-            </h2>
-            <p className="text-xs text-secondary mt-0.5">
-              Four structured learning tracks mapped to bespoke visual metaphors.
-            </p>
-          </div>
-          <span className="font-mono-tabular text-xs text-muted">
-            Press ⌘K anywhere to jump directly
-          </span>
-        </div>
+      <div className="space-y-8">
+        {CURRICULUM_TRACKS.map((track) => {
+          const trackCategories = ALGORITHM_CATEGORIES.filter((c) => c.track === track.id);
+          const trackCount = trackCategories.reduce(
+            (sum, c) => sum + getAlgorithmsByCategory(c.id).length,
+            0
+          );
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
-          {ALGORITHM_CATEGORIES.map((category, idx) => {
-            const items = getAlgorithmsByCategory(category.id);
-            const catRepo = items.filter((i) => i.source === 'repo').length;
-            const Icon = getCategoryIcon(category.id);
-            const spanClass = idx === 0 || idx === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
-            const featured = FEATURED_SLUGS[category.id];
+          return (
+            <section key={track.id} className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-2 border-b border-hairline pb-2.5">
+                <div>
+                  <h2 className="text-lg font-bold tracking-tight text-primary">{track.label}</h2>
+                  <p className="text-xs text-secondary mt-0.5">{track.subtitle}</p>
+                </div>
+                <Badge variant="mono">{trackCount} visualizers</Badge>
+              </div>
 
-            return (
-              <SpotlightBentoCard key={category.id} className={spanClass}>
-                <div className="flex h-full flex-col justify-between gap-4">
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="size-8 rounded-md bg-elevated border border-hairline flex items-center justify-center text-accent">
-                          <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
-                        </span>
-                        <div>
-                          <Link
-                            to={`/category/${category.id}`}
-                            className="text-base font-semibold text-primary hover:text-accent transition-colors"
-                          >
-                            {category.title}
-                          </Link>
-                          <div className="font-mono-tabular text-[11px] text-muted">
-                            {catRepo} repo · {items.length - catRepo} added
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {trackCategories.map((category) => {
+                  const items = getAlgorithmsByCategory(category.id);
+                  const catRepo = items.filter((i) => i.source === 'repo').length;
+                  const Icon = getCategoryIcon(category.id);
+                  const featured = FEATURED_SLUGS[category.id];
+
+                  return (
+                    <SpotlightBentoCard key={category.id}>
+                      <div className="flex h-full flex-col justify-between gap-4">
+                        <div className="space-y-3">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-center gap-2.5">
+                              <span className="size-8 rounded-md bg-elevated border border-hairline flex items-center justify-center text-accent shrink-0">
+                                <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                              </span>
+                              <div>
+                                <Link
+                                  to={`/category/${category.id}`}
+                                  className="text-base font-semibold text-primary hover:text-accent transition-colors"
+                                >
+                                  {category.title}
+                                </Link>
+                                <div className="font-mono-tabular text-[11px] text-muted">
+                                  {catRepo} repo · {items.length - catRepo} added
+                                </div>
+                              </div>
+                            </div>
+                            <Badge variant="mono">{items.length}</Badge>
+                          </div>
+
+                          <p className="text-xs text-secondary leading-relaxed">
+                            {category.description}
+                          </p>
+                        </div>
+
+                        <div className="space-y-2.5 pt-2 border-t border-hairline">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {featured.map((chip) => (
+                              <Link
+                                key={chip.slug}
+                                to={`/visualize/${chip.slug}`}
+                                className="rounded-pill bg-inset px-2.5 py-0.5 text-[11px] text-secondary border border-hairline hover:border-strong hover:text-primary transition-colors"
+                              >
+                                {chip.label}
+                              </Link>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center justify-between text-[11px] text-muted font-mono-tabular">
+                            <span className="truncate pr-2">{category.primaryStages}</span>
+                            <Link
+                              to={`/category/${category.id}`}
+                              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline shrink-0"
+                            >
+                              Explore
+                              <ArrowRight
+                                className="size-3.5"
+                                strokeWidth={1.75}
+                                aria-hidden="true"
+                              />
+                            </Link>
                           </div>
                         </div>
                       </div>
-                      <Badge variant="mono">{items.length}</Badge>
-                    </div>
-
-                    <p className="text-xs text-secondary leading-relaxed">
-                      {category.description}
-                    </p>
-
-                    <DomainVisualGlyph categoryId={category.id} />
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-hairline">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {featured.map((chip) => (
-                        <Link
-                          key={chip.slug}
-                          to={`/visualize/${chip.slug}`}
-                          className="rounded-pill bg-inset px-2.5 py-0.5 text-[11px] text-secondary border border-hairline hover:border-strong hover:text-primary transition-colors"
-                        >
-                          {chip.label}
-                        </Link>
-                      ))}
-                    </div>
-
-                    <Link
-                      to={`/category/${category.id}`}
-                      className="inline-flex items-center gap-1 font-mono-tabular text-xs font-medium text-accent hover:underline shrink-0"
-                    >
-                      All {items.length}
-                      <ArrowRight className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </SpotlightBentoCard>
-            );
-          })}
-        </div>
-      </section>
+                    </SpotlightBentoCard>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
 
       <section aria-labelledby="catalog-explorer-heading" className="studio-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
@@ -439,10 +439,10 @@ export function HomePage() {
             <Binary className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
             <div>
               <h2 id="catalog-explorer-heading" className="text-base font-semibold text-primary">
-                Complete Catalog Explorer
+                Complete Catalog &amp; Paradigm Explorer
               </h2>
               <p className="text-xs text-secondary">
-                Filter across Big-O complexity tiers, repository origin, or algorithm keywords.
+                Cross-filter across algorithmic paradigms, Big-O tiers, and repository origin.
               </p>
             </div>
           </div>
@@ -463,47 +463,67 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            {COMPLEXITY_FILTERS.map((tier) => (
+            {PARADIGM_FILTER_OPTIONS.map((pOpt) => (
               <button
-                key={tier.id}
+                key={pOpt}
                 type="button"
-                onClick={() => setComplexityFilter(tier.id)}
+                onClick={() => setParadigmFilter(pOpt)}
                 className={cn(
-                  'rounded-pill px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer',
-                  complexityFilter === tier.id
-                    ? 'bg-accent text-white dark:text-[#090A0D] border-transparent font-semibold'
-                    : 'bg-inset text-secondary border-hairline hover:text-primary'
+                  'rounded-pill px-2.5 py-0.5 text-[11px] font-medium border transition-colors cursor-pointer',
+                  paradigmFilter === pOpt
+                    ? 'bg-viz-pivot text-white border-transparent font-semibold'
+                    : 'bg-surface text-secondary border-hairline hover:text-primary'
                 )}
               >
-                {tier.label}
+                {pOpt === 'all' ? 'All Paradigms' : pOpt}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline">
-            {(
-              [
-                { id: 'all', label: `All (${ALGORITHM_REGISTRY.length})` },
-                { id: 'repo', label: `Repo (${repoCount})` },
-                { id: 'added', label: `Added (${addedCount})` },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setOriginFilter(opt.id)}
-                className={cn(
-                  'rounded-pill px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer',
-                  originFilter === opt.id
-                    ? 'bg-surface text-primary shadow-xs border border-strong'
-                    : 'text-muted hover:text-primary border border-transparent'
-                )}
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {COMPLEXITY_FILTERS.map((tier) => (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => setComplexityFilter(tier.id)}
+                  className={cn(
+                    'rounded-pill px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer',
+                    complexityFilter === tier.id
+                      ? 'bg-accent text-white dark:text-[#090A0D] border-transparent font-semibold'
+                      : 'bg-inset text-secondary border-hairline hover:text-primary'
+                  )}
+                >
+                  {tier.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline">
+              {(
+                [
+                  { id: 'all', label: `All (${ALGORITHM_REGISTRY.length})` },
+                  { id: 'repo', label: `Repo (${repoCount})` },
+                  { id: 'added', label: `Added (${addedCount})` },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setOriginFilter(opt.id)}
+                  className={cn(
+                    'rounded-pill px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer',
+                    originFilter === opt.id
+                      ? 'bg-surface text-primary shadow-xs border border-strong'
+                      : 'text-muted hover:text-primary border border-transparent'
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -525,9 +545,7 @@ export function HomePage() {
                       {algo.id}
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <Badge variant={algo.source === 'repo' ? 'found' : 'active'}>
-                        {algo.source === 'repo' ? 'Repo' : 'Added'}
-                      </Badge>
+                      {algo.paradigm ? <Badge variant="pivot">{algo.paradigm}</Badge> : null}
                       <Badge variant="mono">{algo.complexity.timeAverage}</Badge>
                     </div>
                   </div>

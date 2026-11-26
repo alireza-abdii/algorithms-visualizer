@@ -236,7 +236,7 @@ export const epsilonGreedyDefinition: AlgorithmDefinition<EpsilonGreedyInput, Ba
   id: 'P19',
   slug: 'epsilon-greedy',
   name: 'Epsilon-Greedy Bandit',
-  category: 'problems',
+  category: 'greedy',
   subcategory: 'Greedy & Bandits',
   source: 'repo',
   repoPath: 'Problems/Epsilon-Greedy.js',

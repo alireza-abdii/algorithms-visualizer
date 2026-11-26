@@ -286,7 +286,7 @@ export const optimalBstDefinition: AlgorithmDefinition<OptimalBstInput, MatrixGr
   id: 'P16',
   slug: 'optimal-bst',
   name: 'Optimal Binary Search Tree',
-  category: 'problems',
+  category: 'dynamic-programming',
   subcategory: 'Dynamic Programming',
   source: 'repo',
   repoPath: 'Problems/Optimal-BST.js',

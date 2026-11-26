@@ -254,7 +254,7 @@ export const boyerMooreDefinition: AlgorithmDefinition<StringSearchInput, String
   id: 'T05',
   slug: 'boyer-moore',
   name: 'Boyer-Moore String Search',
-  category: 'searching',
+  category: 'strings',
   subcategory: 'String & Pattern Search',
   source: 'added',
   stageType: 'string-pattern',

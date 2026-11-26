@@ -266,7 +266,7 @@ export const kruskalDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTre
   id: 'P06',
   slug: 'kruskal-mst',
   name: "Kruskal's MST",
-  category: 'problems',
+  category: 'graphs',
   subcategory: 'Graph Shortest Paths & MST',
   source: 'repo',
   repoPath: 'Problems/Kruskal.js',

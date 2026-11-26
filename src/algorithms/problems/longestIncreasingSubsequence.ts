@@ -322,7 +322,7 @@ export const longestIncreasingSubsequenceDefinition: AlgorithmDefinition<
   id: 'P14',
   slug: 'longest-increasing-subsequence',
   name: 'Longest Increasing Subsequence',
-  category: 'problems',
+  category: 'dynamic-programming',
   subcategory: 'Dynamic Programming',
   source: 'repo',
   repoPath: 'Problems/Longest-Increasing-Subsequence.js',

@@ -258,7 +258,7 @@ export const dijkstraDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTr
   id: 'P02',
   slug: 'dijkstra',
   name: "Dijkstra's Shortest Path",
-  category: 'problems',
+  category: 'graphs',
   subcategory: 'Graph Shortest Paths & MST',
   source: 'repo',
   repoPath: 'Problems/Dijkstra.js',

@@ -207,7 +207,7 @@ export const rodCuttingDpDefinition: AlgorithmDefinition<RodCuttingInput, Memory
   id: 'P10',
   slug: 'rod-cutting-dp',
   name: 'Rod Cutting (Bottom-Up DP)',
-  category: 'problems',
+  category: 'dynamic-programming',
   subcategory: 'Dynamic Programming',
   source: 'repo',
   repoPath: 'Problems/Rod-Cutting-DP.js',

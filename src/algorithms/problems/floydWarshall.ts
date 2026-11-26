@@ -276,7 +276,7 @@ export const floydWarshallDefinition: AlgorithmDefinition<WeightedGraphInput, Ma
   id: 'P05',
   slug: 'floyd-warshall',
   name: 'Floyd-Warshall All-Pairs SP',
-  category: 'problems',
+  category: 'graphs',
   subcategory: 'Graph Shortest Paths & MST',
   source: 'repo',
   repoPath: 'Problems/Floyd-Warshall.js',

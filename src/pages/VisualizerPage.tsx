@@ -109,6 +109,7 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
               <Badge variant={algorithm.source === 'repo' ? 'found' : 'active'}>
                 {algorithm.source === 'repo' ? 'algorithms-with-js' : 'Curriculum Addition'}
               </Badge>
+              {algorithm.paradigm ? <Badge variant="pivot">{algorithm.paradigm}</Badge> : null}
               <Badge variant="mono">{algorithm.stageType}</Badge>
               {algorithm.repoPath ? (
                 <span className="inline-flex items-center gap-1 rounded-pill bg-inset px-2.5 py-0.5 border border-hairline font-mono-tabular text-[11px] text-secondary">

@@ -225,6 +225,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                           {algo.name}
                         </div>
                         <div className="font-mono-tabular text-[11px] text-muted truncate">
+                          {algo.paradigm ? `${algo.paradigm} · ` : ''}
                           {algo.repoPath ?? algo.subcategory} · {algo.stageType}
                         </div>
                       </div>

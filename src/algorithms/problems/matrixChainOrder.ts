@@ -226,7 +226,7 @@ export const matrixChainOrderDefinition: AlgorithmDefinition<MatrixChainInput, M
     id: 'P15',
     slug: 'matrix-chain-order',
     name: 'Matrix Chain Multiplication',
-    category: 'problems',
+    category: 'dynamic-programming',
     subcategory: 'Dynamic Programming',
     source: 'repo',
     repoPath: 'Problems/Matrix-Chain-Order.js',

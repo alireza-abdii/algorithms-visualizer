@@ -270,7 +270,7 @@ export const greedyActivitySelectorDefinition: AlgorithmDefinition<
   id: 'P17',
   slug: 'greedy-activity-selector',
   name: 'Greedy Activity Selector',
-  category: 'problems',
+  category: 'greedy',
   subcategory: 'Greedy & Bandits',
   source: 'repo',
   repoPath: 'Problems/Greedy-Activity-Selector.js',

@@ -263,7 +263,7 @@ export const rabinKarpDefinition: AlgorithmDefinition<StringSearchInput, StringP
   id: 'T02',
   slug: 'rabin-karp',
   name: 'Rabin-Karp Rolling Hash',
-  category: 'searching',
+  category: 'strings',
   subcategory: 'String & Pattern Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Rabin-Karp.js',

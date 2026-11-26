@@ -280,7 +280,7 @@ export const bellmanFordDefinition: AlgorithmDefinition<WeightedGraphInput, Grap
   id: 'P03',
   slug: 'bellman-ford',
   name: 'Bellman-Ford Shortest Path',
-  category: 'problems',
+  category: 'graphs',
   subcategory: 'Graph Shortest Paths & MST',
   source: 'repo',
   repoPath: 'Problems/Bellman-Ford.js',

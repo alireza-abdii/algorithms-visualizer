@@ -201,7 +201,7 @@ export const bfsDefinition: AlgorithmDefinition<GraphSearchInput, GraphTreePaylo
   id: 'G01',
   slug: 'breadth-first-search',
   name: 'Breadth-First Search (BFS)',
-  category: 'searching',
+  category: 'graphs',
   subcategory: 'Graph & Heuristic Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Breadth-First-Search.js',

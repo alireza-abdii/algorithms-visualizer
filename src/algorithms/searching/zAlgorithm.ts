@@ -290,7 +290,7 @@ export const zAlgorithmDefinition: AlgorithmDefinition<StringSearchInput, String
   id: 'T03',
   slug: 'z-algorithm',
   name: 'Z-Algorithm',
-  category: 'searching',
+  category: 'strings',
   subcategory: 'String & Pattern Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Z-Algorithm.js',

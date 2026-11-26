@@ -8,11 +8,34 @@ export type SemanticVizState =
   | 'sorted'
   | 'eliminated';
 
+export type CurriculumTrackId = 'foundations' | 'domains' | 'paradigms';
+
 export type AlgorithmCategoryId =
+  | 'data-structures'
   | 'sorting'
   | 'searching'
-  | 'data-structures'
-  | 'problems';
+  | 'arrays-hashing'
+  | 'strings'
+  | 'graphs'
+  | 'dynamic-programming'
+  | 'greedy'
+  | 'divide-and-conquer'
+  | 'math-backtracking';
+
+export type AlgorithmParadigm =
+  | 'Data Structure'
+  | 'Comparison / Scan'
+  | 'Interval Probe'
+  | 'Two-Pointers'
+  | 'Sliding Window'
+  | 'Hashing & Sets'
+  | 'String Automata'
+  | 'Graph Traversal'
+  | 'Shortest Path / MST'
+  | 'Dynamic Programming'
+  | 'Greedy'
+  | 'Divide & Conquer'
+  | 'Backtracking & Math';
 
 export type AlgorithmSourceOrigin = 'repo' | 'added';
 
@@ -323,6 +346,7 @@ export interface AlgorithmDefinition<
   name: string;
   category: AlgorithmCategoryId;
   subcategory: string;
+  paradigm?: AlgorithmParadigm;
   source: AlgorithmSourceOrigin;
   repoPath?: string;
   stageType: VisualizerStageType;
@@ -339,6 +363,8 @@ export interface AlgorithmDefinition<
 
 export interface CategoryMeta {
   id: AlgorithmCategoryId;
+  track: CurriculumTrackId;
+  trackLabel: string;
   title: string;
   shortTitle: string;
   description: string;

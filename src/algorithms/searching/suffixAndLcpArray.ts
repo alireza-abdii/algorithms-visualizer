@@ -292,7 +292,7 @@ export const suffixAndLcpDefinition: AlgorithmDefinition<SuffixTextInput, Matrix
   id: 'T04',
   slug: 'suffix-array-lcp',
   name: 'Suffix Array & Kasai LCP',
-  category: 'searching',
+  category: 'strings',
   subcategory: 'String & Pattern Search',
   source: 'repo',
   repoPath: 'Search-Algorithms/Suffix-Array-and-LCP-Array.js',

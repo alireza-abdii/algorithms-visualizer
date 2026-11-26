@@ -310,7 +310,7 @@ export const huffmanDefinition: AlgorithmDefinition<HuffmanInput, GraphTreePaylo
   id: 'P18',
   slug: 'huffman-coding',
   name: 'Huffman Coding',
-  category: 'problems',
+  category: 'greedy',
   subcategory: 'Greedy & Bandits',
   source: 'repo',
   repoPath: 'Problems/Huffman.js',

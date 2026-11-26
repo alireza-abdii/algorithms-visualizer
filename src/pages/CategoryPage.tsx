@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, FileCode2, Layers, Search } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Compass,
+  FileCode2,
+  Layers,
+  Search,
+} from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ALGORITHM_CATEGORIES, getAlgorithmsByCategory } from '@/algorithms/registry';
 import { SpotlightBentoCard } from '@/components/hub/SpotlightBentoCard';
@@ -38,6 +45,7 @@ export function CategoryPage() {
         algo.name.toLowerCase().includes(q) ||
         algo.id.toLowerCase().includes(q) ||
         algo.subcategory.toLowerCase().includes(q) ||
+        (algo.paradigm?.toLowerCase().includes(q) ?? false) ||
         (algo.repoPath?.toLowerCase().includes(q) ?? false)
       );
     });
@@ -72,6 +80,7 @@ export function CategoryPage() {
             </Link>
           </Button>
           <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant="pivot">{meta.trackLabel}</Badge>
             <Badge variant="found">{repoCount} Repo</Badge>
             <Badge variant="active">{addedCount} Added</Badge>
             <Badge variant="mono">{allInCategory.length} Total</Badge>
@@ -156,9 +165,7 @@ export function CategoryPage() {
                             {algo.id}
                           </span>
                           <div className="flex items-center gap-1.5">
-                            <Badge variant={algo.source === 'repo' ? 'found' : 'active'}>
-                              {algo.source === 'repo' ? 'Repo' : 'Added'}
-                            </Badge>
+                            {algo.paradigm ? <Badge variant="pivot">{algo.paradigm}</Badge> : null}
                             <Badge variant="mono">{algo.complexity.timeAverage}</Badge>
                           </div>
                         </div>
@@ -175,11 +182,22 @@ export function CategoryPage() {
                         <span className="inline-flex items-center gap-1 truncate">
                           {algo.repoPath ? (
                             <>
-                              <FileCode2 className="size-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                              <FileCode2
+                                className="size-3 shrink-0"
+                                strokeWidth={1.75}
+                                aria-hidden="true"
+                              />
                               <span className="truncate">{algo.repoPath}</span>
                             </>
                           ) : (
-                            <span>{algo.stageType}</span>
+                            <>
+                              <Compass
+                                className="size-3 shrink-0"
+                                strokeWidth={1.75}
+                                aria-hidden="true"
+                              />
+                              <span>{algo.stageType}</span>
+                            </>
                           )}
                         </span>
                         <ArrowRight

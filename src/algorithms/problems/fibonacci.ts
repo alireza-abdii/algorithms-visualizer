@@ -168,7 +168,7 @@ export const fibonacciDpDefinition: AlgorithmDefinition<FibonacciInput, MemoryCe
   id: 'P09',
   slug: 'fibonacci-dp',
   name: 'Fibonacci DP Tabulation',
-  category: 'problems',
+  category: 'dynamic-programming',
   subcategory: 'Dynamic Programming',
   source: 'repo',
   repoPath: 'Problems/Fibonacci.js',
