@@ -13,10 +13,12 @@ import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
+import { knapsackDefinition } from '@/algorithms/problems/knapsack';
 import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
 import { primDefinition } from '@/algorithms/problems/prim';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
+import { rodCuttingRecursiveDefinition } from '@/algorithms/problems/rodCuttingRecursive';
 import { topologicalSortDefinition } from '@/algorithms/problems/topologicalSort';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
@@ -1337,6 +1339,8 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'topological-sort': topologicalSortDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'fibonacci-dp': fibonacciDpDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'rod-cutting-dp': rodCuttingDpDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'rod-cutting-recursive': rodCuttingRecursiveDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'knapsack-01': knapsackDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
