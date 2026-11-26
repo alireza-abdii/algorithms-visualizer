@@ -12,7 +12,9 @@ import { bellmanFordDefinition } from '@/algorithms/problems/bellmanFord';
 import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
+import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
+import { primDefinition } from '@/algorithms/problems/prim';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
@@ -1327,6 +1329,8 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'bellman-ford': bellmanFordDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'label-correcting': labelCorrectingDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'floyd-warshall': floydWarshallDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'kruskal-mst': kruskalDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'prim-mst': primDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
