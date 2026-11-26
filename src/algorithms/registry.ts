@@ -29,6 +29,9 @@ import { optimalBstDefinition } from '@/algorithms/problems/optimalBst';
 import { primDefinition } from '@/algorithms/problems/prim';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
 import { rodCuttingRecursiveDefinition } from '@/algorithms/problems/rodCuttingRecursive';
+import { squareMatrixMultiplyDefinition } from '@/algorithms/problems/squareMatrixMultiply';
+import { squareMatrixMultiplyRecursiveDefinition } from '@/algorithms/problems/squareMatrixMultiplyRecursive';
+import { strassenDefinition } from '@/algorithms/problems/strassen';
 import { topologicalSortDefinition } from '@/algorithms/problems/topologicalSort';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
@@ -1455,6 +1458,13 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   >,
   'maximum-subarray': findMaximumSubarrayDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'matrix-multiply': matrixMultiplyDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'square-matrix-multiply': squareMatrixMultiplyDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'square-matrix-multiply-recursive':
+    squareMatrixMultiplyRecursiveDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'strassen-multiply': strassenDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {
