@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
+import { useIsMobile } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 import type {
   GeometryPlanePayload,
@@ -67,7 +68,10 @@ export function GeometryPlaneStage({
   className,
 }: GeometryPlaneStageProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
+  const isMobile = useIsMobile();
   const transition = getPlaybackStepTransition(playbackSpeed, prefersReducedMotion);
+  const tickFontSize = isMobile ? 12 : 10;
+  const labelFontSize = isMobile ? 12.5 : 10;
 
   const {
     pointMap,
@@ -190,10 +194,10 @@ export function GeometryPlaneStage({
         ) : null}
       </div>
 
-      <div className="rounded-md bg-inset border border-hairline p-3 overflow-x-auto">
+      <div className="rounded-md bg-inset border border-hairline p-2 sm:p-3 overflow-hidden">
         <svg
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-          className="w-full h-auto min-w-[320px] max-h-[380px] select-none"
+          className="w-full h-auto max-h-[380px] select-none"
           role="img"
           aria-label="2D Cartesian plane showing points, divide line, 2-delta strip, and closest pair"
         >
@@ -215,7 +219,7 @@ export function GeometryPlaneStage({
                   y={SVG_HEIGHT - PAD_BOTTOM + 16}
                   textAnchor="middle"
                   fill="var(--text-muted)"
-                  fontSize={10}
+                  fontSize={tickFontSize}
                   className="font-mono-tabular"
                 >
                   {Number.isInteger(tx) ? tx : tx.toFixed(1)}
@@ -241,7 +245,7 @@ export function GeometryPlaneStage({
                   y={sy + 3}
                   textAnchor="end"
                   fill="var(--text-muted)"
-                  fontSize={10}
+                  fontSize={tickFontSize}
                   className="font-mono-tabular"
                 >
                   {Number.isInteger(ty) ? ty : ty.toFixed(1)}
@@ -378,7 +382,7 @@ export function GeometryPlaneStage({
             const sx = mapX(pt.x);
             const sy = mapY(pt.y);
             const isHighlighted = state !== 'default' && state !== 'eliminated';
-            const radius = isHighlighted ? 7.5 : 5.5;
+            const radius = isHighlighted ? (isMobile ? 8.5 : 7.5) : isMobile ? 6.5 : 5.5;
             const labelAbove = sy > PAD_TOP + 22;
 
             return (
@@ -404,7 +408,7 @@ export function GeometryPlaneStage({
                   textAnchor="middle"
                   fill={state === 'eliminated' ? 'var(--text-muted)' : 'var(--text-primary)'}
                   opacity={state === 'eliminated' ? 0.45 : 1}
-                  fontSize={10}
+                  fontSize={labelFontSize}
                   fontWeight={isHighlighted ? 700 : 500}
                   className="font-mono-tabular pointer-events-none"
                 >

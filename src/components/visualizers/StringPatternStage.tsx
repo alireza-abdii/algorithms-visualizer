@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
@@ -63,6 +64,7 @@ export function StringPatternStage({
 }: StringPatternStageProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const transition = getPlaybackStepTransition(playbackSpeed, prefersReducedMotion);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   const textChars = Array.from(payload.text);
   const patternChars = Array.from(payload.pattern);
@@ -70,6 +72,19 @@ export function StringPatternStage({
   const matchSet = new Set(payload.matchIndices ?? []);
   const zBox = payload.zBox;
   const hashInfo = payload.hashInfo;
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container || payload.offset < 0) {
+      return;
+    }
+    const cellStep = 38;
+    const focusX = Math.max(0, payload.offset * cellStep - container.clientWidth * 0.25);
+    container.scrollTo({
+      left: focusX,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [payload.offset, prefersReducedMotion]);
 
   const isCellInsideMatch = (idx: number) => {
     for (const start of matchSet) {
@@ -111,11 +126,17 @@ export function StringPatternStage({
         ) : null}
       </div>
 
-      <div className="rounded-md bg-inset border border-hairline px-4 py-5 overflow-x-auto space-y-3">
+      <div
+        ref={scrollContainerRef}
+        tabIndex={0}
+        role="region"
+        aria-label="String alignment track"
+        className="rounded-md bg-inset border border-hairline px-3 py-4 sm:px-4 sm:py-5 overflow-x-auto space-y-3"
+      >
         <div className="inline-flex flex-col gap-2 min-w-max">
           {/* Row 1: Text indices + characters */}
-          <div className="flex items-end gap-1.5">
-            <span className="w-14 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted pb-2">
+          <div className="flex items-end gap-1 sm:gap-1.5">
+            <span className="w-11 sm:w-14 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted pb-2">
               Text
             </span>
             {textChars.map((ch, idx) => {
@@ -130,14 +151,14 @@ export function StringPatternStage({
                     : 1;
 
               return (
-                <div key={idx} className="w-9 flex flex-col items-center gap-1">
+                <div key={idx} className="w-8 sm:w-9 flex flex-col items-center gap-1">
                   <span className="font-mono-tabular text-[9px] text-muted">[{idx}]</span>
                   <motion.div
                     initial={false}
                     animate={{ scale: targetScale }}
                     transition={transition}
                     className={cn(
-                      'w-9 h-9 rounded-sm border flex items-center justify-center font-mono-tabular text-sm font-semibold will-change-transform',
+                      'w-8 h-8 sm:w-9 sm:h-9 rounded-sm border flex items-center justify-center font-mono-tabular text-xs sm:text-sm font-semibold will-change-transform',
                       CHAR_STATE_CLASSES[state],
                       inZBox ? 'ring-1 ring-viz-pivot/60' : ''
                     )}
@@ -151,23 +172,23 @@ export function StringPatternStage({
 
           {/* Row 2: Shifted pattern alignment */}
           {payload.offset >= 0 ? (
-            <div className="flex items-start gap-1.5">
-              <span className="w-14 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted pt-2.5">
+            <div className="flex items-start gap-1 sm:gap-1.5">
+              <span className="w-11 sm:w-14 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted pt-2">
                 Pattern
               </span>
               {Array.from({ length: payload.offset }).map((_, spacerIdx) => (
-                <div key={`sp-${spacerIdx}`} className="w-9 shrink-0" aria-hidden="true" />
+                <div key={`sp-${spacerIdx}`} className="w-8 sm:w-9 shrink-0" aria-hidden="true" />
               ))}
               {patternChars.map((ch, pIdx) => {
                 const state = highlights[`p-${pIdx}`] ?? 'default';
                 return (
-                  <div key={`p-${pIdx}`} className="w-9 flex flex-col items-center gap-1">
+                  <div key={`p-${pIdx}`} className="w-8 sm:w-9 flex flex-col items-center gap-1">
                     <motion.div
                       initial={false}
                       animate={{ scale: prefersReducedMotion ? 1 : state === 'compare' || state === 'found' ? 1.05 : 1 }}
                       transition={transition}
                       className={cn(
-                        'w-9 h-9 rounded-sm border flex items-center justify-center font-mono-tabular text-sm font-semibold will-change-transform',
+                        'w-8 h-8 sm:w-9 sm:h-9 rounded-sm border flex items-center justify-center font-mono-tabular text-xs sm:text-sm font-semibold will-change-transform',
                         CHAR_STATE_CLASSES[state]
                       )}
                     >
@@ -182,12 +203,12 @@ export function StringPatternStage({
 
           {/* Row 3: Column pointer markers */}
           {pointers && pointers.length > 0 ? (
-            <div className="flex items-start gap-1.5 pt-0.5">
-              <span className="w-14 shrink-0" aria-hidden="true" />
+            <div className="flex items-start gap-1 sm:gap-1.5 pt-0.5">
+              <span className="w-11 sm:w-14 shrink-0" aria-hidden="true" />
               {textChars.map((_, idx) => {
                 const colPointers = pointerMap.get(idx);
                 return (
-                  <div key={`ptr-${idx}`} className="w-9 min-h-5 flex flex-col items-center gap-0.5">
+                  <div key={`ptr-${idx}`} className="w-8 sm:w-9 min-h-5 flex flex-col items-center gap-0.5">
                     {colPointers?.map((pointer) => (
                       <span
                         key={pointer.id}

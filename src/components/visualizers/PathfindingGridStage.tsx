@@ -63,9 +63,14 @@ export function PathfindingGridStage({
         <Badge variant="default">walls: {wallCount}</Badge>
       </div>
 
-      <div className="rounded-md bg-inset border border-hairline p-3 sm:p-4 overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Pathfinding grid stage"
+        className="@container/path rounded-md bg-inset border border-hairline p-2.5 sm:p-4 overflow-x-auto"
+      >
         <div
-          className="grid gap-1.5 mx-auto min-w-[440px] max-w-[640px]"
+          className="grid gap-1 sm:gap-1.5 mx-auto w-full max-w-[640px]"
           style={{
             gridTemplateColumns: `repeat(${payload.cols}, minmax(0, 1fr))`,
           }}
@@ -79,9 +84,9 @@ export function PathfindingGridStage({
                 <div
                   key={key}
                   aria-label={`Wall at row ${cell.row} column ${cell.col}`}
-                  className="h-12 sm:h-13 rounded-sm border border-strong bg-primary/80 dark:bg-elevated flex items-center justify-center"
+                  className="h-8 sm:h-12 md:h-13 rounded-sm border border-strong bg-primary/80 dark:bg-elevated flex items-center justify-center"
                 >
-                  <span className="font-mono-tabular text-[9px] uppercase tracking-wider text-canvas/70 dark:text-muted select-none">
+                  <span className="hidden @[420px]/path:inline font-mono-tabular text-[9px] uppercase tracking-wider text-canvas/70 dark:text-muted select-none">
                     wall
                   </span>
                 </div>
@@ -100,16 +105,16 @@ export function PathfindingGridStage({
                 animate={{ scale: targetScale }}
                 transition={transition}
                 className={cn(
-                  'h-12 sm:h-13 rounded-sm border px-1.5 py-1 flex flex-col justify-between will-change-transform',
+                  'h-8 sm:h-12 md:h-13 rounded-sm border px-0.5 sm:px-1.5 py-0.5 sm:py-1 flex flex-col justify-between will-change-transform',
                   CELL_STATE_CLASSES[state]
                 )}
               >
-                <div className="flex items-center justify-between font-mono-tabular text-[9px] leading-none text-muted">
+                <div className="hidden @[420px]/path:flex items-center justify-between font-mono-tabular text-[9px] leading-none text-muted">
                   <span>{cell.g !== undefined ? `g:${cell.g}` : ''}</span>
                   <span>{cell.h !== undefined ? `h:${cell.h}` : ''}</span>
                 </div>
 
-                <div className="flex items-center justify-center font-mono-tabular text-xs font-semibold leading-none">
+                <div className="flex flex-1 @[420px]/path:flex-initial items-center justify-center font-mono-tabular text-[11px] sm:text-xs font-semibold leading-none">
                   {isStart && state !== 'found'
                     ? 'S'
                     : isGoal && state !== 'found'
@@ -119,7 +124,7 @@ export function PathfindingGridStage({
                         : '·'}
                 </div>
 
-                <div className="flex items-center justify-center font-mono-tabular text-[8px] leading-none text-muted">
+                <div className="hidden @[420px]/path:flex items-center justify-center font-mono-tabular text-[8px] leading-none text-muted">
                   {isStart ? 'START' : isGoal ? 'GOAL' : `${cell.row},${cell.col}`}
                 </div>
               </motion.div>

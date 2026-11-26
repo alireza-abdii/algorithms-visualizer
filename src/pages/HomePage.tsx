@@ -226,23 +226,23 @@ export function HomePage() {
         };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 space-y-10">
-      <section className="relative overflow-hidden studio-card p-6 sm:p-8 lg:p-10">
+    <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 py-5 sm:py-8 space-y-7 sm:space-y-10">
+      <section className="relative overflow-hidden studio-card p-4 sm:p-8 lg:p-10">
         <AmbientDotCanvas />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             <motion.div {...enterProps(0)}>
-              <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-3 py-1 border border-hairline">
-                <Sparkles className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
-                <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-wider text-accent">
-                  3 Curriculum Tracks · 10 Domains · {ALGORITHM_REGISTRY.length} Visualizers
+              <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-2.5 sm:px-3 py-1 border border-hairline max-w-full">
+                <Sparkles className="size-3.5 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono-tabular text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-accent truncate">
+                  3 Tracks · 10 Domains · {ALGORITHM_REGISTRY.length} Visualizers
                 </span>
               </div>
             </motion.div>
 
-            <motion.div {...enterProps(0.045)} className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-primary leading-[1.12]">
+            <motion.div {...enterProps(0.045)} className="space-y-2.5 sm:space-y-3">
+              <h1 className="text-[clamp(1.5rem,1.1rem+2.2vw,2.35rem)] font-bold tracking-[-0.03em] text-primary leading-[1.12]">
                 Master algorithms through invariants, paradigms, and live state motion.
               </h1>
               <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
@@ -255,24 +255,24 @@ export function HomePage() {
               </p>
             </motion.div>
 
-            <motion.div {...enterProps(0.085)} className="flex flex-wrap items-center gap-2.5">
-              <Button asChild variant="primary" size="lg">
+            <motion.div {...enterProps(0.085)} className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
+              <Button asChild variant="primary" size="lg" className="col-span-2 sm:col-span-1">
                 <Link to="/category/data-structures">
                   Start Track I: Foundations
                   <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="elevated" size="lg">
-                <Link to="/category/graphs">Graphs &amp; Pathfinding</Link>
+              <Button asChild variant="elevated" size="lg" className="w-full sm:w-auto">
+                <Link to="/category/graphs">Graphs &amp; Paths</Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link to="/category/dynamic-programming">Dynamic Programming</Link>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                <Link to="/category/dynamic-programming">Dynamic Prog.</Link>
               </Button>
             </motion.div>
 
             <motion.div
               {...enterProps(0.115)}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-1 sm:pt-2"
             >
               {[
                 {
@@ -291,7 +291,7 @@ export function HomePage() {
                   <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
                     {stat.label}
                   </div>
-                  <div className={cn('font-mono-tabular text-lg font-bold mt-0.5', stat.tone)}>
+                  <div className={cn('font-mono-tabular text-base sm:text-lg font-bold mt-0.5', stat.tone)}>
                     {stat.value}
                   </div>
                 </div>
@@ -301,7 +301,7 @@ export function HomePage() {
 
           <motion.div
             {...enterProps(0.085)}
-            className="lg:col-span-5 rounded-lg bg-surface/95 border border-strong p-4 space-y-3 shadow-md"
+            className="hidden md:block lg:col-span-5 rounded-lg bg-surface/95 border border-strong p-4 space-y-3 shadow-md"
           >
             <div className="flex items-center justify-between border-b border-hairline pb-2.5">
               <div className="flex items-center gap-2">
@@ -433,10 +433,10 @@ export function HomePage() {
         })}
       </div>
 
-      <section aria-labelledby="catalog-explorer-heading" className="studio-card p-5 sm:p-6 space-y-4">
+      <section aria-labelledby="catalog-explorer-heading" className="studio-card p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
           <div className="flex items-center gap-2">
-            <Binary className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
+            <Binary className="size-4 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <div>
               <h2 id="catalog-explorer-heading" className="text-base font-semibold text-primary">
                 Complete Catalog &amp; Paradigm Explorer
@@ -458,20 +458,24 @@ export function HomePage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 76 visualizers..."
               aria-label="Search complete catalog"
-              className="pl-8 h-8 text-xs"
+              className="pl-8 h-9 sm:h-8 text-base sm:text-xs"
             />
           </div>
         </div>
 
         <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div
+            role="group"
+            aria-label="Filter by algorithmic paradigm"
+            className="scroll-rail sm:flex-wrap items-center gap-1.5"
+          >
             {PARADIGM_FILTER_OPTIONS.map((pOpt) => (
               <button
                 key={pOpt}
                 type="button"
                 onClick={() => setParadigmFilter(pOpt)}
                 className={cn(
-                  'rounded-pill px-2.5 py-0.5 text-[11px] font-medium border transition-colors cursor-pointer',
+                  'shrink-0 rounded-pill px-3 py-1 sm:px-2.5 sm:py-0.5 text-xs sm:text-[11px] font-medium border transition-colors cursor-pointer min-h-8 sm:min-h-0',
                   paradigmFilter === pOpt
                     ? 'bg-viz-pivot text-white dark:text-[#090A0D] border-transparent font-semibold'
                     : 'bg-surface text-secondary border-hairline hover:text-primary'
@@ -482,15 +486,19 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 pt-1">
+            <div
+              role="group"
+              aria-label="Filter by time complexity"
+              className="scroll-rail sm:flex-wrap items-center gap-1.5"
+            >
               {COMPLEXITY_FILTERS.map((tier) => (
                 <button
                   key={tier.id}
                   type="button"
                   onClick={() => setComplexityFilter(tier.id)}
                   className={cn(
-                    'rounded-pill px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer',
+                    'shrink-0 rounded-pill px-3 py-1 sm:px-2.5 sm:py-1 text-xs sm:text-[11px] font-medium border transition-colors cursor-pointer min-h-8 sm:min-h-0',
                     complexityFilter === tier.id
                       ? 'bg-accent text-white dark:text-[#090A0D] border-transparent font-semibold'
                       : 'bg-inset text-secondary border-hairline hover:text-primary'
@@ -501,7 +509,7 @@ export function HomePage() {
               ))}
             </div>
 
-            <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline">
+            <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline w-full sm:w-auto">
               {(
                 [
                   { id: 'all', label: `All (${ALGORITHM_REGISTRY.length})` },
@@ -514,7 +522,7 @@ export function HomePage() {
                   type="button"
                   onClick={() => setOriginFilter(opt.id)}
                   className={cn(
-                    'rounded-pill px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer',
+                    'flex-1 sm:flex-initial rounded-pill px-2.5 py-1 sm:py-0.5 text-xs sm:text-[11px] font-medium transition-colors cursor-pointer min-h-8 sm:min-h-0',
                     originFilter === opt.id
                       ? 'bg-surface text-primary shadow-xs border border-strong'
                       : 'text-muted hover:text-primary border border-transparent'

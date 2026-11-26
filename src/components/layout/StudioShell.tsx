@@ -39,7 +39,7 @@ export function StudioShell() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-primary">
+    <div className="min-h-dvh flex flex-col bg-canvas text-primary">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white dark:text-[#090A0D] shadow-md"
@@ -47,15 +47,15 @@ export function StudioShell() {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-30 h-14 bg-surface/90 backdrop-blur-md border-b border-hairline px-3 sm:px-5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
+      <header className="sticky top-0 z-30 min-h-14 pt-[env(safe-area-inset-top,0px)] bg-surface/90 backdrop-blur-md border-b border-hairline px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="lg:hidden size-8"
+                className="lg:hidden size-9 shrink-0 touch-target"
                 aria-label="Open navigation menu"
               >
                 <Menu className="size-4" strokeWidth={1.75} />
@@ -92,15 +92,25 @@ export function StudioShell() {
 
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-md px-2 py-1 hover:bg-elevated transition-colors shrink-0"
+            className="inline-flex items-center gap-2 rounded-md px-1.5 sm:px-2 py-1 hover:bg-elevated transition-colors shrink-0"
           >
-            <span className="size-6 rounded-sm bg-accent/15 border border-accent/35 flex items-center justify-center text-accent">
+            <span className="size-6 rounded-sm bg-accent/15 border border-accent/35 flex items-center justify-center text-accent shrink-0">
               <Cpu className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <span className="text-sm font-bold tracking-[-0.02em] text-primary">
+            <span className="text-sm font-bold tracking-[-0.02em] text-primary whitespace-nowrap">
               AlgoStudio
             </span>
           </Link>
+
+          {activeCategoryMeta && activeAlgo ? (
+            <Link
+              to={`/category/${activeCategoryMeta.id}`}
+              className="hidden sm:inline-flex md:hidden items-center gap-1 rounded-pill bg-inset border border-hairline px-2 py-0.5 text-[11px] font-medium text-secondary truncate max-w-[150px] min-h-7"
+            >
+              <ChevronRight className="size-3 text-muted shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span className="truncate">{activeCategoryMeta.shortTitle}</span>
+            </Link>
+          ) : null}
 
           <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-muted min-w-0 pl-1">
             <ChevronRight className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -127,16 +137,16 @@ export function StudioShell() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
             aria-label="Open command palette"
-            className="inline-flex items-center gap-2.5 h-8 rounded-md bg-inset px-2.5 text-xs text-muted border border-hairline hover:border-strong hover:text-primary transition-colors cursor-pointer"
+            className="touch-target inline-flex items-center justify-center gap-2.5 h-9 sm:h-8 rounded-pill sm:rounded-md bg-inset px-2.5 text-xs text-muted border border-hairline hover:border-strong hover:text-primary transition-colors cursor-pointer shrink-0"
           >
             <Search className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
             <span className="hidden sm:inline">Search algorithms...</span>
-            <kbd className="font-mono-tabular rounded-sm bg-surface px-1.5 py-0.5 text-[10px] text-secondary border border-hairline">
+            <kbd className="hidden sm:inline-block font-mono-tabular rounded-sm bg-surface px-1.5 py-0.5 text-[10px] text-secondary border border-hairline">
               ⌘K
             </kbd>
           </button>
@@ -151,7 +161,7 @@ export function StudioShell() {
 
       <div className="flex-1 flex min-h-0">
         {!sidebarCollapsed ? (
-          <aside className="hidden lg:block w-[272px] shrink-0 border-r border-hairline bg-surface sticky top-14 h-[calc(100vh-3.5rem)]">
+          <aside className="hidden lg:block w-[272px] shrink-0 border-r border-hairline bg-surface sticky top-14 h-[calc(100dvh-3.5rem)]">
             <SidebarNav />
           </aside>
         ) : null}

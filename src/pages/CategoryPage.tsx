@@ -70,10 +70,10 @@ export function CategoryPage() {
   const addedCount = allInCategory.length - repoCount;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 space-y-6">
-      <header className="studio-card p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Button asChild variant="ghost" size="sm">
+    <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6">
+      <header className="studio-card p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <Button asChild variant="ghost" size="sm" className="min-h-9 sm:min-h-0">
             <Link to="/">
               <ArrowLeft className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
               Back to Hub
@@ -88,22 +88,22 @@ export function CategoryPage() {
         </div>
 
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-primary">
+          <h1 className="text-[clamp(1.35rem,1.05rem+1.6vw,1.875rem)] font-bold tracking-[-0.025em] text-primary">
             {meta.title}
           </h1>
           <p className="text-sm text-secondary max-w-3xl leading-relaxed">{meta.description}</p>
           <div className="inline-flex items-center gap-1.5 font-mono-tabular text-xs text-muted pt-1">
-            <Layers className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+            <Layers className="size-3.5 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span>Primary Stages: {meta.primaryStages}</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-hairline">
-          <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 pt-3 border-t border-hairline">
+          <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline w-full sm:w-auto">
             {(
               [
                 { id: 'all', label: `All (${allInCategory.length})` },
-                { id: 'repo', label: `From Repo (${repoCount})` },
+                { id: 'repo', label: `Repo (${repoCount})` },
                 { id: 'added', label: `Added (${addedCount})` },
               ] as const
             ).map((opt) => (
@@ -112,7 +112,7 @@ export function CategoryPage() {
                 type="button"
                 onClick={() => setOriginFilter(opt.id)}
                 className={cn(
-                  'rounded-pill px-2.5 py-0.5 text-xs font-medium transition-colors cursor-pointer',
+                  'flex-1 sm:flex-initial rounded-pill px-2.5 py-1 sm:py-0.5 text-xs font-medium transition-colors cursor-pointer min-h-8 sm:min-h-0',
                   originFilter === opt.id
                     ? 'bg-surface text-primary shadow-xs border border-strong'
                     : 'text-muted hover:text-primary border border-transparent'
@@ -134,7 +134,7 @@ export function CategoryPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${meta.shortTitle.toLowerCase()}...`}
               aria-label={`Search ${meta.title}`}
-              className="pl-8 h-8 text-xs"
+              className="pl-8 h-9 sm:h-8 text-base sm:text-xs"
             />
           </div>
         </div>

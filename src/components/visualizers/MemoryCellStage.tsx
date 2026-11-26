@@ -88,11 +88,16 @@ export function MemoryCellStage({
         </div>
       )}
 
-      <div className="rounded-md bg-inset border border-hairline px-4 py-7 overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Memory cells stage"
+        className="rounded-md bg-inset border border-hairline px-2.5 py-4 sm:px-4 sm:py-7 overflow-x-auto"
+      >
         {payload.cells.length === 0 ? (
           <div className="text-center text-xs text-muted py-4">Empty sequence</div>
         ) : (
-          <div className="flex flex-wrap items-start justify-center gap-2">
+          <div className="flex flex-wrap items-start justify-center gap-1.5 sm:gap-2">
             {payload.cells.map((cell, idx) => {
               const state = highlights[idx] ?? 'default';
               const cellPointers = pointerMap.get(idx);
@@ -112,7 +117,7 @@ export function MemoryCellStage({
               const targetOpacity = state === 'eliminated' ? 0.32 : 1;
 
               return (
-                <div key={idx} className="flex flex-col items-center gap-1.5 min-w-11">
+                <div key={idx} className="flex flex-col items-center gap-1 sm:gap-1.5 min-w-9 sm:min-w-11">
                   <div className="h-4 flex items-center justify-center">
                     {isWindowStart || isWindowEnd ? (
                       <span className="font-mono-tabular text-[9px] font-semibold uppercase text-accent">
@@ -130,8 +135,8 @@ export function MemoryCellStage({
                     animate={{ scale: targetScale, opacity: targetOpacity }}
                     transition={transition}
                     className={cn(
-                      'min-w-11 h-11 px-2.5 rounded-sm border flex items-center justify-center',
-                      'font-mono-tabular text-sm font-semibold will-change-transform',
+                      'min-w-9 h-9 px-2 sm:min-w-11 sm:h-11 sm:px-2.5 rounded-sm border flex items-center justify-center',
+                      'font-mono-tabular text-xs sm:text-sm font-semibold will-change-transform',
                       CELL_STATE_CLASSES[state],
                       inWindow && state === 'default' ? 'ring-1 ring-accent/55 bg-accent/8' : '',
                       inWindow && state !== 'default' ? 'ring-1 ring-accent/45' : ''

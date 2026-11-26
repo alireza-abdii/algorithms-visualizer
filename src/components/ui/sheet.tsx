@@ -22,13 +22,14 @@ export const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  'fixed z-50 bg-surface border-hairline shadow-xl p-6 focus-visible:outline-none flex flex-col gap-4',
+  'fixed z-50 bg-surface border-hairline shadow-xl p-5 sm:p-6 focus-visible:outline-none flex flex-col gap-4',
   {
     variants: {
       side: {
-        left: 'inset-y-0 left-0 h-full w-80 max-w-[88vw] border-r',
-        right: 'inset-y-0 right-0 h-full w-96 max-w-[92vw] border-l',
-        bottom: 'inset-x-0 bottom-0 max-h-[82vh] w-full border-t rounded-t-lg',
+        left: 'inset-y-0 left-0 h-dvh w-80 max-w-[88vw] border-r',
+        right: 'inset-y-0 right-0 h-dvh w-96 max-w-[92vw] border-l',
+        bottom:
+          'inset-x-0 bottom-0 max-h-[85dvh] w-full border-t rounded-t-xl pb-[max(1.25rem,env(safe-area-inset-bottom,0px))]',
       },
     },
     defaultVariants: {
@@ -55,7 +56,7 @@ export const SheetContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close drawer"
-        className="absolute right-4 top-4 rounded-sm p-1 text-muted hover:text-primary hover:bg-elevated transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
+        className="touch-target absolute right-3 top-3 inline-flex items-center justify-center rounded-sm p-1.5 text-muted hover:text-primary hover:bg-elevated transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
       >
         <X className="size-4" strokeWidth={1.75} aria-hidden="true" />
       </DialogPrimitive.Close>

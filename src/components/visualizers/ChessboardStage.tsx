@@ -49,8 +49,8 @@ export function ChessboardStage({
 
   const hasConflict = payload.queens.some((q) => q.state === 'swap');
   const isSolved = payload.queens.length === n && payload.queens.every((q) => q.state === 'found');
-  const tileSizeClass = n <= 5 ? 'w-12 h-12 sm:w-14 sm:h-14' : n <= 6 ? 'w-11 h-11 sm:w-12 sm:h-12' : 'w-8 h-8 sm:w-10 sm:h-10';
-  const crownSizeClass = n <= 6 ? 'size-5 sm:size-6' : 'size-4 sm:size-5';
+  const crownSizeClass = n <= 5 ? 'size-5 sm:size-6' : n <= 6 ? 'size-4 sm:size-5' : 'size-3.5 sm:size-4';
+  const gridTemplate = `1.25rem repeat(${n}, minmax(0, 1fr))`;
 
   return (
     <div className={cn('space-y-3', className)}>
@@ -64,16 +64,14 @@ export function ChessboardStage({
         {isSolved ? <Badge variant="found">valid solution</Badge> : null}
       </div>
 
-      <div className="rounded-md bg-inset border border-hairline p-4 flex flex-col items-center justify-center overflow-x-auto">
-        <div className="inline-flex flex-col gap-1">
-          <div className="flex items-center gap-1 pl-6">
+      <div className="rounded-md bg-inset border border-hairline p-2.5 sm:p-4 flex flex-col items-center justify-center">
+        <div className="w-full max-w-[340px] sm:max-w-[420px] space-y-1">
+          <div className="grid gap-1 items-center" style={{ gridTemplateColumns: gridTemplate }}>
+            <span aria-hidden="true" />
             {Array.from({ length: n }, (_, c) => (
               <div
                 key={`col-${c}`}
-                className={cn(
-                  'font-mono-tabular text-[10px] font-semibold text-muted text-center',
-                  tileSizeClass.split(' ')[0]
-                )}
+                className="font-mono-tabular text-[10px] font-semibold text-muted text-center"
               >
                 c{c}
               </div>
@@ -81,8 +79,12 @@ export function ChessboardStage({
           </div>
 
           {Array.from({ length: n }, (_, r) => (
-            <div key={`row-${r}`} className="flex items-center gap-1">
-              <span className="w-5 font-mono-tabular text-[10px] font-semibold text-muted text-right pr-1">
+            <div
+              key={`row-${r}`}
+              className="grid gap-1 items-center"
+              style={{ gridTemplateColumns: gridTemplate }}
+            >
+              <span className="font-mono-tabular text-[10px] font-semibold text-muted text-right pr-1">
                 r{r}
               </span>
 
@@ -98,8 +100,7 @@ export function ChessboardStage({
                     key={key}
                     aria-label={`Row ${r} Column ${c}${queen ? ' Queen' : isAttacked ? ' Attacked' : ''}`}
                     className={cn(
-                      'relative rounded-xs border flex items-center justify-center transition-colors',
-                      tileSizeClass,
+                      'relative aspect-square w-full rounded-xs border flex items-center justify-center transition-colors',
                       isDarkTile
                         ? 'bg-elevated border-hairline'
                         : 'bg-surface border-hairline',
@@ -122,7 +123,7 @@ export function ChessboardStage({
                         animate={{ scale: 1, opacity: 1 }}
                         transition={transition}
                         className={cn(
-                          'flex items-center justify-center rounded-sm border p-1.5 shadow-xs will-change-transform',
+                          'flex items-center justify-center rounded-sm border p-0.5 sm:p-1.5 shadow-xs will-change-transform',
                           QUEEN_TONE_CLASSES[queen.state]
                         )}
                       >

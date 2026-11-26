@@ -29,19 +29,26 @@ export function PlaybackDock({
   onToggleSound,
   className,
 }: PlaybackDockProps) {
+  const cycleSpeed = () => {
+    const idx = PLAYBACK_SPEED_OPTIONS.findIndex((opt) => opt === playback.speed);
+    const next = PLAYBACK_SPEED_OPTIONS[(idx + 1) % PLAYBACK_SPEED_OPTIONS.length] ?? 1;
+    playback.setSpeed(next);
+  };
+
   return (
     <div
       role="region"
       aria-label="Floating playback dock"
       className={cn(
-        'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] sm:w-[calc(100%-1.5rem)] max-w-[760px]',
+        'fixed bottom-[max(0.625rem,env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-[760px]',
         className
       )}
     >
-      <div className="studio-dock rounded-lg sm:rounded-pill px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-2">
-        <div className="flex items-center gap-3">
+      <div className="studio-dock rounded-xl sm:rounded-pill px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
           <span className="font-mono-tabular text-[11px] font-medium text-secondary shrink-0">
-            Step {formatMetric(playback.currentIndex + 1)}/{formatMetric(playback.totalSteps)}
+            <span className="hidden sm:inline">Step </span>
+            {formatMetric(playback.currentIndex + 1)}/{formatMetric(playback.totalSteps)}
           </span>
 
           <Slider
@@ -59,20 +66,47 @@ export function PlaybackDock({
             className="flex-1"
           />
 
-          <span className="font-mono-tabular text-[11px] text-muted w-9 text-right shrink-0">
+          <span className="hidden sm:inline-block font-mono-tabular text-[11px] text-muted w-9 text-right shrink-0">
             {playback.progress}%
           </span>
+
+          {/* Mobile inline speed cycle + sound mute */}
+          <div className="flex sm:hidden items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={cycleSpeed}
+              aria-label={`Playback speed ${playback.speed}x (tap to cycle)`}
+              className="font-mono-tabular rounded-pill bg-inset border border-strong px-2.5 py-1 text-[11px] font-semibold text-primary min-h-8 cursor-pointer"
+            >
+              {playback.speed}x
+            </button>
+            <Button
+              type="button"
+              variant={soundEnabled ? 'elevated' : 'ghost'}
+              size="icon"
+              className="size-8 rounded-pill touch-target"
+              onClick={onToggleSound}
+              aria-pressed={soundEnabled}
+              aria-label={soundEnabled ? 'Mute harmonic step audio' : 'Enable harmonic step audio'}
+            >
+              {soundEnabled ? (
+                <Volume2 className="size-3.5 text-viz-found" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <VolumeX className="size-3.5 text-muted" strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </Button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
-          <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-1 sm:flex-initial items-center justify-between sm:justify-start gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-pill"
+                  className="size-9 sm:size-8 rounded-pill touch-target"
                   aria-label="Jump to start"
                   onClick={playback.jumpToStart}
                   disabled={!playback.canStepBackward && playback.currentIndex === 0}
@@ -89,7 +123,7 @@ export function PlaybackDock({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-pill"
+                  className="size-9 sm:size-8 rounded-pill touch-target"
                   aria-label="Step backward"
                   onClick={playback.stepBackward}
                   disabled={!playback.canStepBackward}
@@ -106,7 +140,7 @@ export function PlaybackDock({
                   type="button"
                   variant="primary"
                   size="pill"
-                  className="h-8 px-3.5"
+                  className="h-9 sm:h-8 px-4 sm:px-3.5"
                   onClick={playback.togglePlay}
                   aria-label={playback.isPlaying ? 'Pause playback' : 'Play timeline'}
                 >
@@ -134,7 +168,7 @@ export function PlaybackDock({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-pill"
+                  className="size-9 sm:size-8 rounded-pill touch-target"
                   aria-label="Step forward"
                   onClick={playback.stepForward}
                   disabled={!playback.canStepForward}
@@ -151,7 +185,7 @@ export function PlaybackDock({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-pill"
+                  className="size-9 sm:size-8 rounded-pill touch-target"
                   aria-label="Jump to end"
                   onClick={playback.jumpToEnd}
                   disabled={!playback.canStepForward}
@@ -168,7 +202,7 @@ export function PlaybackDock({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-pill"
+                  className="size-9 sm:size-8 rounded-pill touch-target"
                   aria-label="Reset timeline"
                   onClick={playback.reset}
                 >
@@ -179,7 +213,7 @@ export function PlaybackDock({
             </Tooltip>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2">
             <div
               role="group"
               aria-label="Playback speed multiplier"

@@ -50,6 +50,7 @@ export function CodeInspector({
   const { lines } = useHighlightedCode(code, theme, language);
   const [copied, setCopied] = useState(false);
 
+  const codeViewportRef = useRef<HTMLDivElement | null>(null);
   const lineRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const firstActiveLine = activeLines[0];
 
@@ -57,12 +58,15 @@ export function CodeInspector({
     if (firstActiveLine === undefined) {
       return;
     }
+    const container = codeViewportRef.current;
     const targetNode = lineRefs.current.get(firstActiveLine);
-    if (!targetNode) {
+    if (!container || !targetNode) {
       return;
     }
-    targetNode.scrollIntoView({
-      block: 'nearest',
+    const targetTop =
+      targetNode.offsetTop - container.clientHeight / 2 + targetNode.clientHeight / 2;
+    container.scrollTo({
+      top: Math.max(0, targetTop),
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
   }, [firstActiveLine, prefersReducedMotion]);
@@ -167,7 +171,10 @@ export function CodeInspector({
           </div>
         </div>
 
-        <div className="max-h-72 overflow-auto bg-inset py-2 font-mono-tabular text-xs leading-[1.6]">
+        <div
+          ref={codeViewportRef}
+          className="relative max-h-[55dvh] sm:max-h-72 overflow-auto bg-inset py-2 font-mono-tabular text-xs leading-[1.6]"
+        >
           {lines.map((line) => {
             const isActive = activeSet.has(line.lineNumber);
             return (

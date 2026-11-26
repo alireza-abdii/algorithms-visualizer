@@ -112,8 +112,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         <DialogPrimitive.Content
           aria-label="Command palette"
           className={cn(
-            'fixed left-1/2 top-[12vh] z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2',
-            'rounded-lg bg-elevated border border-strong shadow-2xl overflow-hidden transition-none',
+            'fixed left-1/2 top-[3dvh] sm:top-[12dvh] z-50 w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2',
+            'max-h-[86dvh] flex flex-col rounded-lg bg-elevated border border-strong shadow-2xl overflow-hidden transition-none',
             'focus-visible:outline-none'
           )}
         >
@@ -124,7 +124,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             Type to filter across all {ALGORITHM_REGISTRY.length} algorithms, data structures, and problems.
           </DialogPrimitive.Description>
 
-          <div className="flex items-center gap-2.5 border-b border-hairline px-4 py-3 bg-surface">
+          <div className="flex items-center gap-2.5 border-b border-hairline px-3.5 sm:px-4 py-2.5 sm:py-3 bg-surface shrink-0">
             <Search className="size-4 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <input
               ref={inputRef}
@@ -132,31 +132,31 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
-              placeholder="Jump to algorithm, data structure, ID (e.g. P02), or repo file..."
+              placeholder="Jump to algorithm, ID (P02), or paradigm..."
               aria-label="Search algorithms"
-              className="w-full bg-transparent text-sm text-primary placeholder:text-muted focus:outline-none"
+              className="w-full bg-transparent text-base sm:text-sm text-primary placeholder:text-muted focus:outline-none"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search query"
-                className="rounded-sm p-1 text-muted hover:text-primary hover:bg-elevated cursor-pointer"
+                className="touch-target inline-flex items-center justify-center rounded-sm p-1 text-muted hover:text-primary hover:bg-elevated cursor-pointer"
               >
-                <X className="size-3.5" strokeWidth={1.75} />
+                <X className="size-4 sm:size-3.5" strokeWidth={1.75} />
               </button>
             ) : null}
-            <kbd className="font-mono-tabular rounded-sm bg-inset px-1.5 py-0.5 text-[10px] text-muted border border-hairline shrink-0">
+            <kbd className="hidden sm:inline-block font-mono-tabular rounded-sm bg-inset px-1.5 py-0.5 text-[10px] text-muted border border-hairline shrink-0">
               ESC
             </kbd>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 px-4 py-2 border-b border-hairline bg-inset">
+          <div className="scroll-rail sm:flex-wrap items-center gap-1.5 px-3.5 sm:px-4 py-2 border-b border-hairline bg-inset shrink-0">
             <button
               type="button"
               onClick={() => setCategory('all')}
               className={cn(
-                'rounded-pill px-2.5 py-0.5 text-[11px] font-medium border cursor-pointer',
+                'shrink-0 rounded-pill px-3 py-1 sm:px-2.5 sm:py-0.5 text-xs sm:text-[11px] font-medium border cursor-pointer min-h-8 sm:min-h-0',
                 category === 'all'
                   ? 'bg-accent text-white dark:text-[#090A0D] border-transparent'
                   : 'bg-surface text-secondary border-hairline hover:text-primary'
@@ -172,7 +172,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   type="button"
                   onClick={() => setCategory(cat.id)}
                   className={cn(
-                    'rounded-pill px-2.5 py-0.5 text-[11px] font-medium border cursor-pointer',
+                    'shrink-0 rounded-pill px-3 py-1 sm:px-2.5 sm:py-0.5 text-xs sm:text-[11px] font-medium border cursor-pointer min-h-8 sm:min-h-0',
                     isSelected
                       ? 'bg-accent text-white dark:text-[#090A0D] border-transparent'
                       : 'bg-surface text-secondary border-hairline hover:text-primary'
@@ -187,7 +187,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <div
             role="listbox"
             aria-label="Matching algorithms"
-            className="max-h-[52vh] overflow-y-auto divide-y divide-hairline"
+            className="flex-1 min-h-0 max-h-[55dvh] overflow-y-auto divide-y divide-hairline"
           >
             {results.length === 0 ? (
               <div className="px-4 py-10 text-center text-sm text-muted">
@@ -212,12 +212,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => selectAlgorithm(algo.slug)}
                     className={cn(
-                      'w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer',
+                      'w-full text-left px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 cursor-pointer',
                       isActive ? 'bg-surface' : 'hover:bg-surface/60'
                     )}
                   >
-                    <div className="min-w-0 flex items-center gap-3">
-                      <span className="font-mono-tabular text-[11px] font-semibold text-accent w-8 shrink-0">
+                    <div className="min-w-0 flex items-center gap-2.5 sm:gap-3">
+                      <span className="font-mono-tabular text-[11px] font-semibold text-accent w-7 sm:w-8 shrink-0">
                         {algo.id}
                       </span>
                       <div className="min-w-0">
@@ -226,25 +226,28 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                         </div>
                         <div className="font-mono-tabular text-[11px] text-muted truncate">
                           {algo.paradigm ? `${algo.paradigm} · ` : ''}
-                          {algo.repoPath ?? algo.subcategory} · {algo.stageType}
+                          {algo.repoPath ?? algo.subcategory}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      <Badge variant={algo.source === 'repo' ? 'found' : 'active'}>
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                      <Badge
+                        variant={algo.source === 'repo' ? 'found' : 'active'}
+                        className="hidden sm:inline-flex"
+                      >
                         {algo.source === 'repo' ? 'Repo' : 'Added'}
                       </Badge>
                       <Badge variant="mono">{algo.complexity.timeAverage}</Badge>
                       {isActive ? (
                         <CornerDownLeft
-                          className="size-3.5 text-accent"
+                          className="hidden sm:block size-3.5 text-accent"
                           strokeWidth={1.75}
                           aria-hidden="true"
                         />
                       ) : (
                         <ArrowRight
-                          className="size-3.5 text-muted opacity-40"
+                          className="hidden sm:block size-3.5 text-muted opacity-40"
                           strokeWidth={1.75}
                           aria-hidden="true"
                         />
@@ -256,12 +259,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             )}
           </div>
 
-          <div className="flex items-center justify-between px-4 py-2 border-t border-hairline bg-surface text-[11px] text-muted">
-            <div className="flex items-center gap-3 font-mono-tabular">
+          <div className="flex items-center justify-between px-3.5 sm:px-4 py-2 border-t border-hairline bg-surface text-[11px] text-muted shrink-0">
+            <div className="hidden sm:flex items-center gap-3 font-mono-tabular">
               <span>↑↓ Navigate</span>
               <span>↵ Open</span>
               <span>Esc Close</span>
             </div>
+            <span className="sm:hidden font-mono-tabular">Tap to open visualizer</span>
             <span className="font-mono-tabular">{results.length} results</span>
           </div>
         </DialogPrimitive.Content>

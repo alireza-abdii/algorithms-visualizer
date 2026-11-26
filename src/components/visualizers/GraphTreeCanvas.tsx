@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
+import { Maximize2, Move, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { clamp, cn } from '@/lib/utils';
 import type {
@@ -61,6 +61,8 @@ export function GraphTreeCanvas({
 
   const panRef = useRef({ x: 0, y: 0 });
   const zoomRef = useRef(1);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchBaseRef = useRef<{ dist: number; zoom: number } | null>(null);
   const dragRef = useRef<{ active: boolean; startX: number; startY: number; origX: number; origY: number }>({
     active: false,
     startX: 0,
@@ -71,6 +73,7 @@ export function GraphTreeCanvas({
 
   const [zoomPct, setZoomPct] = useState(100);
   const [isDragging, setIsDragging] = useState(false);
+  const [panLocked, setPanLocked] = useState(false);
 
   const applyTransform = () => {
     const layer = panLayerRef.current;
@@ -96,9 +99,26 @@ export function GraphTreeCanvas({
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
       return;
     }
+
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    // Multi-touch pinch-zoom always takes priority on touch screens
+    if (pointersRef.current.size === 2) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot((pts[0]?.x ?? 0) - (pts[1]?.x ?? 0), (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0));
+      pinchBaseRef.current = { dist: Math.max(1, dist), zoom: zoomRef.current };
+      dragRef.current.active = false;
+      return;
+    }
+
+    // On touch screens without panLocked, let single-finger vertical swipe scroll the page cleanly
+    if (event.pointerType === 'touch' && !panLocked) {
+      return;
+    }
+
     dragRef.current = {
       active: true,
       startX: event.clientX,
@@ -111,6 +131,20 @@ export function GraphTreeCanvas({
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (pointersRef.current.has(event.pointerId)) {
+      pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+
+    if (pointersRef.current.size === 2 && pinchBaseRef.current) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot((pts[0]?.x ?? 0) - (pts[1]?.x ?? 0), (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0));
+      const scaleRatio = dist / pinchBaseRef.current.dist;
+      zoomRef.current = clamp(Number((pinchBaseRef.current.zoom * scaleRatio).toFixed(2)), 0.5, 2.2);
+      setZoomPct(Math.round(zoomRef.current * 100));
+      applyTransform();
+      return;
+    }
+
     if (!dragRef.current.active) {
       return;
     }
@@ -122,6 +156,10 @@ export function GraphTreeCanvas({
   };
 
   const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(event.pointerId);
+    if (pointersRef.current.size < 2) {
+      pinchBaseRef.current = null;
+    }
     if (!dragRef.current.active) {
       return;
     }
@@ -166,25 +204,36 @@ export function GraphTreeCanvas({
   return (
     <div className={cn('space-y-3', className)}>
       <div className="relative rounded-md bg-inset border border-hairline overflow-hidden">
-        <div className="absolute right-2.5 top-2.5 z-10 flex items-center gap-1 rounded-md bg-surface/90 backdrop-blur-xs border border-hairline p-1">
+        <div className="absolute right-2 top-2 z-10 flex items-center gap-0.5 sm:gap-1 rounded-md bg-surface/90 backdrop-blur-xs border border-hairline p-1">
+          <Button
+            type="button"
+            variant={panLocked ? 'primary' : 'ghost'}
+            size="icon"
+            className="sm:hidden size-8 touch-target"
+            onClick={() => setPanLocked((prev) => !prev)}
+            aria-pressed={panLocked}
+            aria-label={panLocked ? 'Unlock touch pan (scroll page)' : 'Lock touch pan on canvas'}
+          >
+            <Move className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+          </Button>
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className="size-7"
+            className="size-8 sm:size-7 touch-target"
             onClick={() => adjustZoom(-0.2)}
             aria-label="Zoom out graph"
           >
             <ZoomOut className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
           </Button>
-          <span className="font-mono-tabular text-[11px] text-secondary px-1 min-w-10 text-center">
+          <span className="font-mono-tabular text-[11px] text-secondary px-1 min-w-9 text-center">
             {zoomPct}%
           </span>
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className="size-7"
+            className="size-8 sm:size-7 touch-target"
             onClick={() => adjustZoom(0.2)}
             aria-label="Zoom in graph"
           >
@@ -194,7 +243,7 @@ export function GraphTreeCanvas({
             type="button"
             variant="ghost"
             size="icon"
-            className="size-7"
+            className="size-8 sm:size-7 touch-target"
             onClick={resetView}
             aria-label="Reset graph pan and zoom"
           >
@@ -209,7 +258,8 @@ export function GraphTreeCanvas({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           className={cn(
-            'h-72 w-full select-none touch-none',
+            'h-60 sm:h-72 w-full select-none',
+            panLocked ? 'touch-none' : 'touch-pan-y sm:touch-none',
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           )}
         >
@@ -418,7 +468,7 @@ export function GraphTreeCanvas({
           <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
             Distances / State Table
           </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-1.5">
             {distanceEntries.map(([nodeId, dist]) => (
               <div
                 key={nodeId}

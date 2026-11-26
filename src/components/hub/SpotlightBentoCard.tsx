@@ -60,7 +60,7 @@ export function SpotlightBentoCard({
   }, [resolvedSpotlight, prefersReducedMotion]);
 
   const cardSurfaceClasses = cn(
-    'group relative overflow-hidden studio-card p-5 transition-[border-color,background-color] duration-200 ease-[var(--ease-out)]',
+    'group relative overflow-hidden studio-card p-4 sm:p-5 transition-[border-color,background-color] duration-200 ease-[var(--ease-out)]',
     'hover:border-strong',
     to && 'block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     className

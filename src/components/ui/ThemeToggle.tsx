@@ -13,7 +13,7 @@ export function ThemeToggle() {
     <div
       role="group"
       aria-label="Theme switcher"
-      className="inline-flex items-center gap-1 rounded-pill bg-inset p-1 border border-hairline"
+      className="inline-flex items-center gap-0.5 sm:gap-1 rounded-pill bg-inset p-0.5 sm:p-1 border border-hairline shrink-0"
     >
       {OPTIONS.map((option) => {
         const isActive = theme === option.id;
@@ -28,15 +28,15 @@ export function ThemeToggle() {
             aria-label={`Switch to ${option.label} (${option.id} mode)`}
             title={option.label}
             className={[
-              'inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-out cursor-pointer',
+              'inline-flex items-center justify-center gap-1.5 rounded-pill px-2 sm:px-2.5 py-1.5 sm:py-1 text-xs font-medium transition-colors duration-150 ease-out cursor-pointer min-h-8 sm:min-h-0',
               'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
               isActive
                 ? 'bg-surface text-primary shadow-xs border border-strong'
                 : 'text-muted hover:text-primary border border-transparent',
             ].join(' ')}
           >
-            <Icon className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>{option.shortLabel}</span>
+            <Icon className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span className="hidden sm:inline">{option.shortLabel}</span>
           </button>
         );
       })}

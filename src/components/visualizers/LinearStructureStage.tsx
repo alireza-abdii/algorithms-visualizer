@@ -109,7 +109,12 @@ export function LinearStructureStage({
           </span>
         </div>
       ) : (
-        <div className="rounded-md bg-inset border border-hairline px-4 py-8 overflow-x-auto min-h-56 flex items-center">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={`${payload.structure} nodes`}
+          className="rounded-md bg-inset border border-hairline px-3 py-6 sm:px-4 sm:py-8 overflow-x-auto min-h-48 sm:min-h-56 flex items-center"
+        >
           {payload.items.length === 0 ? (
             <div className="w-full text-center font-mono-tabular text-xs text-muted">
               {isLinked ? 'HEAD → NULL (Empty List)' : 'Empty Container (FRONT = REAR)'}

@@ -118,7 +118,12 @@ export function ArrayBarStage({
         </div>
       )}
 
-      <div className="relative rounded-md bg-inset border border-hairline px-3 sm:px-4 pt-6 pb-3 overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Array bars stage"
+        className="relative rounded-md bg-inset border border-hairline px-2.5 sm:px-4 pt-5 sm:pt-6 pb-3 overflow-x-auto"
+      >
         {gapArchPair && count > 1 ? (
           <svg
             viewBox="0 0 100 18"
@@ -143,7 +148,10 @@ export function ArrayBarStage({
           </svg>
         ) : null}
 
-        <div className="relative min-w-[280px]">
+        <div
+          className="relative w-full"
+          style={{ minWidth: count > 10 ? `${count * 26}px` : undefined }}
+        >
           {pivotLineBottomPct !== undefined ? (
             <div
               aria-hidden="true"
@@ -154,8 +162,8 @@ export function ArrayBarStage({
 
           <div
             className={cn(
-              'relative grid gap-1.5 sm:gap-2 items-end',
-              count === 0 ? 'h-44' : ''
+              'relative grid gap-1 sm:gap-2 items-end',
+              count === 0 ? 'h-36 sm:h-44' : ''
             )}
             style={{
               gridTemplateColumns: `repeat(${Math.max(1, count)}, minmax(0, 1fr))`,
@@ -179,7 +187,7 @@ export function ArrayBarStage({
                   <div key={idx} className="flex flex-col items-center gap-1 min-w-0">
                     <span
                       className={cn(
-                        'font-mono-tabular text-[11px] font-medium truncate max-w-full',
+                        'font-mono-tabular text-[10px] sm:text-[11px] font-medium truncate max-w-full',
                         state === 'eliminated' ? 'text-muted opacity-40' : 'text-secondary'
                       )}
                     >
@@ -187,7 +195,7 @@ export function ArrayBarStage({
                     </span>
 
                     {hasNegatives ? (
-                      <div className="relative w-full h-48 flex flex-col">
+                      <div className="relative w-full h-40 sm:h-48 flex flex-col">
                         <div
                           style={{ height: `${Math.round(positiveTrackRatio * 100)}%` }}
                           className="w-full flex items-end"
@@ -227,7 +235,7 @@ export function ArrayBarStage({
                         </div>
                       </div>
                     ) : (
-                      <div className="relative w-full h-44 flex items-end">
+                      <div className="relative w-full h-36 sm:h-44 flex items-end">
                         <motion.div
                           initial={false}
                           animate={{ scaleY: simpleScale }}

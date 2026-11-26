@@ -39,10 +39,14 @@ export function MatrixGridStage({
 
   const summaryEntries = payload.summary ? Object.entries(payload.summary) : [];
 
+  const canPairCompact =
+    payload.tables.length > 1 &&
+    payload.tables.every((t) => (t.cells[0]?.length ?? 0) <= 5);
+
   return (
     <div className={cn('space-y-4', className)}>
       {summaryEntries.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {summaryEntries.map(([key, value]) => (
             <Badge key={key} variant="mono">
               {key}: {String(value)}
@@ -51,7 +55,11 @@ export function MatrixGridStage({
         </div>
       ) : null}
 
-      <div className="space-y-4">
+      <div
+        className={cn(
+          canPairCompact ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5' : 'space-y-4'
+        )}
+      >
         {payload.tables.map((table) => {
           const hasColHeaders = Boolean(table.colHeaders && table.colHeaders.length > 0);
           const hasRowHeaders = Boolean(table.rowHeaders && table.rowHeaders.length > 0);
@@ -59,7 +67,10 @@ export function MatrixGridStage({
           return (
             <div
               key={table.id}
-              className="rounded-md bg-inset border border-hairline p-3.5 space-y-2.5 overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label={table.label}
+              className="rounded-md bg-inset border border-hairline p-2.5 sm:p-3.5 space-y-2.5 overflow-x-auto"
             >
               <div className="text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
                 {table.label}
@@ -69,11 +80,11 @@ export function MatrixGridStage({
                 {hasColHeaders ? (
                   <thead>
                     <tr>
-                      {hasRowHeaders ? <th className="w-8" /> : null}
+                      {hasRowHeaders ? <th className="w-7 sm:w-8" /> : null}
                       {table.colHeaders?.map((header, colIdx) => (
                         <th
                           key={colIdx}
-                          className="font-mono-tabular text-[11px] font-semibold text-muted px-2 py-1 text-center"
+                          className="font-mono-tabular text-[10px] sm:text-[11px] font-semibold text-muted px-1.5 sm:px-2 py-1 text-center"
                         >
                           {header}
                         </th>
@@ -88,7 +99,7 @@ export function MatrixGridStage({
                       {hasRowHeaders ? (
                         <th
                           scope="row"
-                          className="font-mono-tabular text-[11px] font-semibold text-muted pr-2 text-right"
+                          className="sticky left-0 z-10 bg-inset font-mono-tabular text-[10px] sm:text-[11px] font-semibold text-muted pr-1.5 sm:pr-2 text-right"
                         >
                           {table.rowHeaders?.[rowIdx] ?? rowIdx}
                         </th>
@@ -113,8 +124,8 @@ export function MatrixGridStage({
                               }}
                               transition={transition}
                               className={cn(
-                                'relative min-w-10 h-10 px-2 rounded-sm border flex items-center justify-center',
-                                'font-mono-tabular text-xs will-change-transform',
+                                'relative min-w-8 h-8 px-1.5 sm:min-w-10 sm:h-10 sm:px-2 rounded-sm border flex items-center justify-center',
+                                'font-mono-tabular text-[11px] sm:text-xs will-change-transform',
                                 CELL_TONE_CLASSES[state]
                               )}
                             >

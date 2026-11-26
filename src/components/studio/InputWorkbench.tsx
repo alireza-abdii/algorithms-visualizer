@@ -19,6 +19,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { useIsMobile } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 import type { InputPreset } from '@/types/visualization';
 
@@ -51,6 +52,7 @@ export function InputWorkbench({
 }: InputWorkbenchProps) {
   const [customDraft, setCustomDraft] = useState(initialCustomText);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const isMobile = useIsMobile();
 
   const handleApply = (closeOnSuccess = false) => {
     const ok = onApplyCustomInput(customDraft);
@@ -79,12 +81,12 @@ export function InputWorkbench({
     <section
       aria-label="Algorithm input configuration"
       className={cn(
-        'rounded-md bg-elevated border border-hairline p-3 space-y-2.5',
+        'rounded-md bg-elevated border border-hairline p-2.5 sm:p-3 space-y-2',
         className
       )}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-        <div className="sm:col-span-4">
+      <div className="flex sm:grid sm:grid-cols-12 gap-2 items-center">
+        <div className="flex-1 min-w-0 sm:col-span-4">
           <Select
             value={activePresetId}
             onValueChange={(value) => {
@@ -93,7 +95,7 @@ export function InputWorkbench({
               }
             }}
           >
-            <SelectTrigger aria-label="Select input preset">
+            <SelectTrigger aria-label="Select input preset" className="h-10 sm:h-9">
               <SelectValue placeholder="Choose preset" />
             </SelectTrigger>
             <SelectContent>
@@ -112,7 +114,7 @@ export function InputWorkbench({
           </Select>
         </div>
 
-        <div className="sm:col-span-5 flex items-center gap-1.5">
+        <div className="hidden sm:flex sm:col-span-5 items-center gap-1.5">
           <Input
             mono
             aria-label="Quick custom input"
@@ -121,7 +123,7 @@ export function InputWorkbench({
             disabled={!hasCustomParser}
             onChange={(e) => setCustomDraft(e.target.value)}
             onKeyDown={(e) => handleInputKeyDown(e, false)}
-            className="h-9 text-xs"
+            className="h-9 text-base sm:text-xs"
           />
           <Button
             type="button"
@@ -135,18 +137,18 @@ export function InputWorkbench({
           </Button>
         </div>
 
-        <div className="sm:col-span-3 flex items-center gap-1.5">
+        <div className="sm:col-span-3 flex items-center gap-1.5 shrink-0">
           <Button
             type="button"
             variant="outline"
             size="sm"
             disabled={!hasRandomGenerator}
             onClick={onRandomize}
-            className="h-9 flex-1"
+            className="h-10 sm:h-9 px-2.5 sm:flex-1 touch-target"
             aria-label="Randomize input"
           >
             <Shuffle className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>Random</span>
+            <span className="hidden sm:inline">Random</span>
           </Button>
 
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
@@ -154,14 +156,15 @@ export function InputWorkbench({
               <Button
                 type="button"
                 variant="outline"
-                size="icon"
-                className="h-9 w-9 shrink-0"
+                size="sm"
+                className="h-10 sm:h-9 sm:w-9 px-2.5 sm:px-0 shrink-0 touch-target"
                 aria-label="Open input workbench drawer"
               >
                 <SlidersHorizontal className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span className="sm:hidden text-xs">Edit</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side={isMobile ? 'bottom' : 'right'}>
               <SheetHeader>
                 <SheetTitle>Input Workbench</SheetTitle>
                 <SheetDescription>

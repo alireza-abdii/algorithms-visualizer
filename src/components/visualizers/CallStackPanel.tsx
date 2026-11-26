@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
+import { useIsMobile } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 import type { CallStackPayload, SemanticVizState } from '@/types/visualization';
 
@@ -27,6 +28,7 @@ export function CallStackPanel({
   className,
 }: CallStackPanelProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
+  const isMobile = useIsMobile();
   const transition = getPlaybackStepTransition(playbackSpeed, prefersReducedMotion);
 
   const memoEntries = payload.memoTable ? Object.entries(payload.memoTable) : [];
@@ -47,7 +49,9 @@ export function CallStackPanel({
           <div className="space-y-2 pt-1">
             <AnimatePresence mode="popLayout" initial={false}>
               {payload.frames.map((frame) => {
-                const indentPx = Math.min(frame.depth * 14, 112);
+                const indentPx = isMobile
+                  ? Math.min(frame.depth * 8, 44)
+                  : Math.min(frame.depth * 14, 112);
                 return (
                   <motion.div
                     key={frame.id}

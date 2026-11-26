@@ -65,7 +65,12 @@ export function HashBucketStage({
         </div>
       </div>
 
-      <div className="rounded-md bg-inset border border-hairline p-3 space-y-2 overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Hash bucket chains"
+        className="rounded-md bg-inset border border-hairline p-2.5 sm:p-3 space-y-2 overflow-x-auto"
+      >
         {payload.buckets.map((slot) => {
           const isActiveBucket = payload.activeBucket === slot.index;
           return (

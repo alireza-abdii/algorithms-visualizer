@@ -60,14 +60,19 @@ export function IntervalTimelineStage({
         ) : null}
       </div>
 
-      <div className="rounded-md bg-inset border border-hairline p-4 space-y-2.5 overflow-x-auto">
-        <div className="relative min-w-[420px] space-y-2">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Activity intervals timeline"
+        className="rounded-md bg-inset border border-hairline p-2.5 sm:p-4 space-y-2.5 overflow-x-auto"
+      >
+        <div className="relative min-w-[280px] sm:min-w-[420px] space-y-2">
           {/* Vertical finish-time sweep line */}
           {sweepPct !== undefined ? (
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-0 bottom-6 w-px border-l-2 border-dashed border-viz-active/80 z-10 transition-[left] duration-200"
-              style={{ left: `calc(5rem + (100% - 5rem) * ${sweepPct / 100})` }}
+              style={{ left: `calc(4rem + (100% - 4rem) * ${sweepPct / 100})` }}
             />
           ) : null}
 
@@ -79,7 +84,7 @@ export function IntervalTimelineStage({
 
             return (
               <div key={item.id} className="flex items-center gap-2 h-8">
-                <span className="w-18 shrink-0 font-mono-tabular text-[11px] font-semibold text-secondary truncate">
+                <span className="w-14 shrink-0 font-mono-tabular text-[11px] font-semibold text-secondary truncate">
                   {item.label}
                 </span>
 
@@ -104,7 +109,7 @@ export function IntervalTimelineStage({
 
           {/* Timeline scale ticks */}
           <div className="flex items-center gap-2 pt-1">
-            <span className="w-18 shrink-0 font-mono-tabular text-[10px] text-muted">time</span>
+            <span className="w-14 shrink-0 font-mono-tabular text-[10px] text-muted">time</span>
             <div className="flex-1 flex items-center justify-between font-mono-tabular text-[10px] text-muted border-t border-hairline pt-1">
               {ticks.map((tick, idx) => (
                 <span key={`${tick}-${idx}`}>{tick}</span>
