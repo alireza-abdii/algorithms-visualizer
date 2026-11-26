@@ -8,8 +8,11 @@ import { singlyLinkedListDefinition } from '@/algorithms/data-structures/singlyL
 import { stackDefinition } from '@/algorithms/data-structures/stack';
 import { trieDefinition } from '@/algorithms/data-structures/trie';
 import { unionFindDefinition } from '@/algorithms/data-structures/unionFind';
+import { bellmanFordDefinition } from '@/algorithms/problems/bellmanFord';
 import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
+import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
+import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
@@ -1321,6 +1324,9 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'union-find': unionFindDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'bfs-shortest-path': bfsShortestPathDefinition as AlgorithmDefinition<unknown, StagePayload>,
   dijkstra: dijkstraDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'bellman-ford': bellmanFordDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'label-correcting': labelCorrectingDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'floyd-warshall': floydWarshallDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 export const ALGORITHM_REGISTRY: readonly AlgorithmDefinition<unknown, StagePayload>[] =
