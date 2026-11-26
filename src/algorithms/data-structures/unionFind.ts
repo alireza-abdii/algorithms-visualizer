@@ -564,6 +564,8 @@ export const unionFindDefinition: AlgorithmDefinition<UnionFindInput, GraphTreeP
       label: 'find(u)',
       variant: 'outline',
       requiresValue: true,
+      valuePlaceholder: 'node (e.g. 6)',
+      defaultValue: '6',
       apply: (current, rawValue) => {
         const u = parseSingleNode(rawValue);
         if (u === null) return null;
@@ -578,6 +580,8 @@ export const unionFindDefinition: AlgorithmDefinition<UnionFindInput, GraphTreeP
       label: 'connected(u-v)',
       variant: 'outline',
       requiresValue: true,
+      valuePlaceholder: 'u-v (e.g. 0-4)',
+      defaultValue: '0-4',
       apply: (current, rawValue) => {
         const pair = parsePair(rawValue);
         if (!pair) return null;
