@@ -14,7 +14,9 @@ import { closestPairOfPointsDefinition } from '@/algorithms/problems/closestPair
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
 import { epsilonGreedyDefinition } from '@/algorithms/problems/epsilonGreedy';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
+import { findDuplicatesInArrayDefinition } from '@/algorithms/problems/findDuplicatesInArray';
 import { findMaximumSubarrayDefinition } from '@/algorithms/problems/findMaximumSubarray';
+import { firstNonRepeatedCharDefinition } from '@/algorithms/problems/firstNonRepeatedChar';
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
 import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
 import { huffmanDefinition } from '@/algorithms/problems/huffman';
@@ -27,6 +29,7 @@ import { matrixChainOrderDefinition } from '@/algorithms/problems/matrixChainOrd
 import { matrixMultiplyDefinition } from '@/algorithms/problems/matrixMultiply';
 import { optimalBstDefinition } from '@/algorithms/problems/optimalBst';
 import { primDefinition } from '@/algorithms/problems/prim';
+import { removeDuplicatesInStringDefinition } from '@/algorithms/problems/removeDuplicatesInString';
 import { rodCuttingDpDefinition } from '@/algorithms/problems/rodCuttingDp';
 import { rodCuttingRecursiveDefinition } from '@/algorithms/problems/rodCuttingRecursive';
 import { squareMatrixMultiplyDefinition } from '@/algorithms/problems/squareMatrixMultiply';
@@ -1465,6 +1468,18 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
   'square-matrix-multiply-recursive':
     squareMatrixMultiplyRecursiveDefinition as AlgorithmDefinition<unknown, StagePayload>,
   'strassen-multiply': strassenDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'find-duplicates-in-array': findDuplicatesInArrayDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'remove-duplicates-in-string': removeDuplicatesInStringDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'first-non-repeated-char': firstNonRepeatedCharDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {
