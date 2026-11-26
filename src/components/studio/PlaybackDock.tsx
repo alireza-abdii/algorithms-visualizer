@@ -34,11 +34,11 @@ export function PlaybackDock({
       role="region"
       aria-label="Floating playback dock"
       className={cn(
-        'fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[760px]',
+        'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] sm:w-[calc(100%-1.5rem)] max-w-[760px]',
         className
       )}
     >
-      <div className="studio-dock rounded-lg sm:rounded-pill px-4 py-2.5 flex flex-col gap-2">
+      <div className="studio-dock rounded-lg sm:rounded-pill px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-2">
         <div className="flex items-center gap-3">
           <span className="font-mono-tabular text-[11px] font-medium text-secondary shrink-0">
             Step {formatMetric(playback.currentIndex + 1)}/{formatMetric(playback.totalSteps)}
@@ -64,7 +64,7 @@ export function PlaybackDock({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
           <div className="flex items-center gap-1">
             <Tooltip>
               <TooltipTrigger asChild>

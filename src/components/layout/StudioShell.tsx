@@ -40,6 +40,13 @@ export function StudioShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-primary">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white dark:text-[#090A0D] shadow-md"
+      >
+        Skip to main content
+      </a>
+
       <header className="sticky top-0 z-30 h-14 bg-surface/90 backdrop-blur-md border-b border-hairline px-3 sm:px-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -54,8 +61,8 @@ export function StudioShell() {
                 <Menu className="size-4" strokeWidth={1.75} />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-72">
-              <SheetHeader className="px-4 pt-4 pb-2 border-b border-hairline">
+            <SheetContent side="left" className="p-0 w-72 gap-0">
+              <SheetHeader className="px-4 pt-4 pb-3 border-b border-hairline shrink-0">
                 <SheetTitle>AlgoStudio Catalog</SheetTitle>
                 <SheetDescription className="text-xs">
                   {ALGORITHM_REGISTRY.length} interactive visualizers
@@ -63,7 +70,7 @@ export function StudioShell() {
               </SheetHeader>
               <SidebarNav
                 onNavigate={() => setMobileMenuOpen(false)}
-                className="flex-1 overflow-hidden"
+                className="flex-1 min-h-0 overflow-hidden"
               />
             </SheetContent>
           </Sheet>
@@ -149,7 +156,7 @@ export function StudioShell() {
           </aside>
         ) : null}
 
-        <main className="flex-1 min-w-0 studio-dot-grid">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 studio-dot-grid focus:outline-none">
           <Outlet />
         </main>
       </div>

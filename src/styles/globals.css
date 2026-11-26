@@ -21,10 +21,10 @@
 
   --text-primary: #111318;
   --text-secondary: #4b5563;
-  --text-muted: #717a8a;
+  --text-muted: #565e6d;
 
-  --accent-primary: #0284c7;
-  --accent-glow: rgba(2, 132, 199, 0.12);
+  --accent-primary: #0369a1;
+  --accent-glow: rgba(3, 105, 161, 0.12);
 
   --shadow-card: 0 1px 2px rgba(15, 18, 24, 0.05), 0 8px 24px -8px rgba(15, 18, 24, 0.06);
   --shadow-dock: 0 14px 36px -10px rgba(15, 18, 24, 0.14), 0 0 0 1px rgba(15, 18, 24, 0.08);
@@ -33,13 +33,13 @@
 
   /* Semantic Visualization State Tokens (WCAG AA >= 4.5:1) */
   --viz-default: #e2e5ec;
-  --viz-default-border: #c5cbd8;
-  --viz-active: #0284c7;
-  --viz-compare: #d97706;
-  --viz-swap: #e11d48;
-  --viz-pivot: #7c3aed;
-  --viz-found: #059669;
-  --viz-sorted: #0d9488;
+  --viz-default-border: #b8c0d0;
+  --viz-active: #0369a1;
+  --viz-compare: #b45309;
+  --viz-swap: #be123c;
+  --viz-pivot: #6d28d9;
+  --viz-found: #047857;
+  --viz-sorted: #0f766e;
   --viz-eliminated: rgba(226, 229, 236, 0.35);
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -68,8 +68,8 @@
   --border-strong: rgba(255, 255, 255, 0.14);
 
   --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #646b78;
+  --text-secondary: #adb5c2;
+  --text-muted: #8a93a2;
 
   --accent-primary: #38bdf8;
   --accent-glow: rgba(56, 189, 248, 0.12);
@@ -137,6 +137,11 @@
 
   * {
     border-color: var(--border-hairline);
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
   }
 }
 

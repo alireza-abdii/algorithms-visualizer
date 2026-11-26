@@ -473,7 +473,7 @@ export function HomePage() {
                 className={cn(
                   'rounded-pill px-2.5 py-0.5 text-[11px] font-medium border transition-colors cursor-pointer',
                   paradigmFilter === pOpt
-                    ? 'bg-viz-pivot text-white border-transparent font-semibold'
+                    ? 'bg-viz-pivot text-white dark:text-[#090A0D] border-transparent font-semibold'
                     : 'bg-surface text-secondary border-hairline hover:text-primary'
                 )}
               >
