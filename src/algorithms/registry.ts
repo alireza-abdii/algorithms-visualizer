@@ -11,6 +11,7 @@ import { unionFindDefinition } from '@/algorithms/data-structures/unionFind';
 import { bellmanFordDefinition } from '@/algorithms/problems/bellmanFord';
 import { bfsShortestPathDefinition } from '@/algorithms/problems/bfsShortestPath';
 import { closestPairOfPointsDefinition } from '@/algorithms/problems/closestPairOfPoints';
+import { containerWithMostWaterDefinition } from '@/algorithms/problems/containerWithMostWater';
 import { dijkstraDefinition } from '@/algorithms/problems/dijkstra';
 import { epsilonGreedyDefinition } from '@/algorithms/problems/epsilonGreedy';
 import { fibonacciDpDefinition } from '@/algorithms/problems/fibonacci';
@@ -24,11 +25,13 @@ import { firstNonRepeatedCharDefinition } from '@/algorithms/problems/firstNonRe
 import { floydWarshallDefinition } from '@/algorithms/problems/floydWarshall';
 import { greedyActivitySelectorDefinition } from '@/algorithms/problems/greedyActivitySelector';
 import { huffmanDefinition } from '@/algorithms/problems/huffman';
+import { isPalindromeDefinition } from '@/algorithms/problems/isPalindrome';
 import { knapsackDefinition } from '@/algorithms/problems/knapsack';
 import { kruskalDefinition } from '@/algorithms/problems/kruskal';
 import { labelCorrectingDefinition } from '@/algorithms/problems/labelCorrecting';
 import { lcsLengthDefinition } from '@/algorithms/problems/lcsLength';
 import { longestIncreasingSubsequenceDefinition } from '@/algorithms/problems/longestIncreasingSubsequence';
+import { longestUniqueSubstringDefinition } from '@/algorithms/problems/longestUniqueSubstring';
 import { matrixChainOrderDefinition } from '@/algorithms/problems/matrixChainOrder';
 import { matrixMultiplyDefinition } from '@/algorithms/problems/matrixMultiply';
 import { optimalBstDefinition } from '@/algorithms/problems/optimalBst';
@@ -40,6 +43,7 @@ import { squareMatrixMultiplyDefinition } from '@/algorithms/problems/squareMatr
 import { squareMatrixMultiplyRecursiveDefinition } from '@/algorithms/problems/squareMatrixMultiplyRecursive';
 import { strassenDefinition } from '@/algorithms/problems/strassen';
 import { topologicalSortDefinition } from '@/algorithms/problems/topologicalSort';
+import { validParenthesesDefinition } from '@/algorithms/problems/validParentheses';
 import { aStarSearchDefinition } from '@/algorithms/searching/aStarSearch';
 import { bfsDefinition } from '@/algorithms/searching/bfs';
 import { binarySearchDefinition } from '@/algorithms/searching/binarySearch';
@@ -1491,6 +1495,16 @@ const IMPLEMENTED_ALGORITHMS: Record<string, AlgorithmDefinition<unknown, StageP
     StagePayload
   >,
   'find-pairs': findPairsDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'is-palindrome': isPalindromeDefinition as AlgorithmDefinition<unknown, StagePayload>,
+  'longest-unique-substring': longestUniqueSubstringDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'container-with-most-water': containerWithMostWaterDefinition as AlgorithmDefinition<
+    unknown,
+    StagePayload
+  >,
+  'valid-parentheses': validParenthesesDefinition as AlgorithmDefinition<unknown, StagePayload>,
 };
 
 const SEED_PARADIGMS: Record<string, AlgorithmParadigm> = {
