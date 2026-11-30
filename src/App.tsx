@@ -22,7 +22,7 @@ function RouteLoadingFallback() {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<StudioShell />}>
           <Route index element={<HomePage />} />

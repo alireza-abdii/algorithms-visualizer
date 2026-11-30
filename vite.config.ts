@@ -1,10 +1,26 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+/** Generates GitHub Pages SPA routing fallback (`404.html`) and disables Jekyll processing (`.nojekyll`). */
+function githubPagesSpaFallback(): Plugin {
+  return {
+    name: 'github-pages-spa-fallback',
+    closeBundle() {
+      const distDir = path.resolve(__dirname, 'dist');
+      const indexPath = path.join(distDir, 'index.html');
+      if (fs.existsSync(indexPath)) {
+        fs.copyFileSync(indexPath, path.join(distDir, '404.html'));
+        fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+      }
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), githubPagesSpaFallback()],
   server: {
     host: true,
     port: 5173,

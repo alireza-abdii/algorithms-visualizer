@@ -28,10 +28,10 @@ dist-ssr
 
 # Documentation & planning artifacts
 *.md
+!README.md
+!.github/**/*.md
 
-# Local workspace agent skills cache
-.agents/
-
-# Documentation & planning artifacts
-*.md
+# DevOps & audit outputs
+.lighthouseci/
+coverage/
 
