@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Quality Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Biome lint & format check
+        run: pnpm exec biome ci .
+
+      - name: TypeScript typecheck
+        run: pnpm typecheck
+
+      - name: Run 76-algorithm Vitest suite
+        run: pnpm test
+
+      - name: Production Vite build
+        run: pnpm exec vite build
+
+      - name: Upload built dist for Lighthouse
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-preview
+          path: dist
+          retention-days: 1
+
+  lighthouse:
+    name: Lighthouse CI
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-preview
+          path: dist
+
+      - name: Run Lighthouse CI assertions
+        run: pnpm lhci
