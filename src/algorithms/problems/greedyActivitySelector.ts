@@ -60,7 +60,8 @@ const ACTIVITY_PRESETS: readonly InputPreset<ActivitySelectorInput>[] = [
   {
     id: 'longest-trap',
     label: 'Greedy Earliest-Finish vs Longest',
-    description: 'Wide interval [0..10] blocks 4 non-overlapping shorter jobs [0..2], [3..5], [6..8], [9..11].',
+    description:
+      'Wide interval [0..10] blocks 4 non-overlapping shorter jobs [0..2], [3..5], [6..8], [9..11].',
     data: {
       activities: [
         { label: 'SpanAll', start: 0, end: 10 },

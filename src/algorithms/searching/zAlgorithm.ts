@@ -1,8 +1,5 @@
 import { createMetricSnapshot } from '@/algorithms/registry';
-import {
-  parseStringSearchCustomInput,
-  type StringSearchInput,
-} from '@/algorithms/searching/kmp';
+import { parseStringSearchCustomInput, type StringSearchInput } from '@/algorithms/searching/kmp';
 import type {
   AlgorithmDefinition,
   PointerMarker,

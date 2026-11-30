@@ -61,19 +61,22 @@ const PRESETS: readonly InputPreset<SquareMatrixMultiplyInput>[] = [
   {
     id: 'repo-standard-3x3',
     label: 'Standard O(n³) — Repo 3×3',
-    description: 'True matrix product C = A × B (27 scalar multiplications) on the repo 3×3 matrices.',
+    description:
+      'True matrix product C = A × B (27 scalar multiplications) on the repo 3×3 matrices.',
     data: { a: REPO_A, b: REPO_B, mode: 'standard' },
   },
   {
     id: 'repo-literal-3x3',
     label: 'Element-wise (Repo Literal) — 3×3',
-    description: 'Replays the exact 2-loop Hadamard product written in Square-Matrix-Multiply.js (9 muls).',
+    description:
+      'Replays the exact 2-loop Hadamard product written in Square-Matrix-Multiply.js (9 muls).',
     data: { a: REPO_A, b: REPO_B, mode: 'repo-literal' },
   },
   {
     id: 'baseline-4x4',
     label: '4×4 O(n³) Comparison Baseline',
-    description: 'Same 4×4 dataset used in Recursive Block & Strassen to compare 64 vs 49 scalar muls.',
+    description:
+      'Same 4×4 dataset used in Recursive Block & Strassen to compare 64 vs 49 scalar muls.',
     data: {
       a: [
         [1, 2, 3, 4],
@@ -104,7 +107,10 @@ function parseSquareBlock(rawBlock: string): number[][] | null {
 
   const rows: number[][] = [];
   for (const rowStr of rowStrings) {
-    const nums = rowStr.split(/[,\s]+/).filter(Boolean).map(Number);
+    const nums = rowStr
+      .split(/[,\s]+/)
+      .filter(Boolean)
+      .map(Number);
     if (nums.length !== n || nums.some((v) => !Number.isFinite(v))) {
       return null;
     }
@@ -184,8 +190,22 @@ export function generateSquareMatrixMultiplySteps(
 
     const headers = Array.from({ length: n }, (_, idx) => String(idx));
     return [
-      { id: 'A', label: `Matrix A (${n}×${n})`, rowHeaders: headers, colHeaders: headers, cells: A.map((r) => [...r]), cellStates: aStates },
-      { id: 'B', label: `Matrix B (${n}×${n})`, rowHeaders: headers, colHeaders: headers, cells: B.map((r) => [...r]), cellStates: bStates },
+      {
+        id: 'A',
+        label: `Matrix A (${n}×${n})`,
+        rowHeaders: headers,
+        colHeaders: headers,
+        cells: A.map((r) => [...r]),
+        cellStates: aStates,
+      },
+      {
+        id: 'B',
+        label: `Matrix B (${n}×${n})`,
+        rowHeaders: headers,
+        colHeaders: headers,
+        cells: B.map((r) => [...r]),
+        cellStates: bStates,
+      },
       {
         id: 'C',
         label:
@@ -281,7 +301,10 @@ export function generateSquareMatrixMultiplySteps(
             activeLines: [7],
             explanation: `C[${i}][${j}] += A[${i}][${k}] (${aVal}) × B[${k}][${j}] (${bVal}) → partial sum = ${C[i]?.[j] ?? 0}.`,
             metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId }),
-            soundEvent: { type: k === n - 1 ? 'found' : 'compare', valueNorm: (i * n + j + 1) / (n * n) },
+            soundEvent: {
+              type: k === n - 1 ? 'found' : 'compare',
+              valueNorm: (i * n + j + 1) / (n * n),
+            },
           });
         }
         completed.add(`${i},${j}`);

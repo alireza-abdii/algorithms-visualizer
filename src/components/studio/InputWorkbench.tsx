@@ -1,5 +1,5 @@
-import { useState, type KeyboardEvent } from 'react';
 import { Check, Shuffle, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { type KeyboardEvent, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -201,11 +201,13 @@ export function InputWorkbench({
                           )}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-medium text-primary">
-                              {preset.label}
-                            </span>
+                            <span className="text-sm font-medium text-primary">{preset.label}</span>
                             {isActive ? (
-                              <Check className="size-3.5 text-accent" strokeWidth={2} aria-hidden="true" />
+                              <Check
+                                className="size-3.5 text-accent"
+                                strokeWidth={2}
+                                aria-hidden="true"
+                              />
                             ) : null}
                           </div>
                           {preset.description ? (

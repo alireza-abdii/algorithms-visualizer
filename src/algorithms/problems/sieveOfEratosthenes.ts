@@ -56,9 +56,7 @@ export function createRandomSieveInput(): number {
   return options[Math.floor(Math.random() * options.length)]!;
 }
 
-export function generateSieveSteps(
-  input: number
-): readonly VisualizationStep<MatrixGridPayload>[] {
+export function generateSieveSteps(input: number): readonly VisualizationStep<MatrixGridPayload>[] {
   const n = Math.max(5, Math.min(60, Math.floor(input)));
   const cols = n <= 20 ? 5 : n <= 30 ? 6 : 10;
   const rowsCount = Math.ceil(n / cols);

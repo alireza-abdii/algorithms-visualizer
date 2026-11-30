@@ -1,11 +1,8 @@
-import { useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Maximize2, Move, ZoomIn, ZoomOut } from 'lucide-react';
+import { type PointerEvent as ReactPointerEvent, useId, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { clamp, cn } from '@/lib/utils';
-import type {
-  GraphTreePayload,
-  SemanticVizState,
-} from '@/types/visualization';
+import type { GraphTreePayload, SemanticVizState } from '@/types/visualization';
 
 export interface GraphTreeCanvasProps {
   payload: GraphTreePayload;
@@ -63,7 +60,13 @@ export function GraphTreeCanvas({
   const zoomRef = useRef(1);
   const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
   const pinchBaseRef = useRef<{ dist: number; zoom: number } | null>(null);
-  const dragRef = useRef<{ active: boolean; startX: number; startY: number; origX: number; origY: number }>({
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  }>({
     active: false,
     startX: 0,
     startY: 0,
@@ -108,7 +111,10 @@ export function GraphTreeCanvas({
     // Multi-touch pinch-zoom always takes priority on touch screens
     if (pointersRef.current.size === 2) {
       const pts = Array.from(pointersRef.current.values());
-      const dist = Math.hypot((pts[0]?.x ?? 0) - (pts[1]?.x ?? 0), (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0));
+      const dist = Math.hypot(
+        (pts[0]?.x ?? 0) - (pts[1]?.x ?? 0),
+        (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0)
+      );
       pinchBaseRef.current = { dist: Math.max(1, dist), zoom: zoomRef.current };
       dragRef.current.active = false;
       return;
@@ -137,9 +143,16 @@ export function GraphTreeCanvas({
 
     if (pointersRef.current.size === 2 && pinchBaseRef.current) {
       const pts = Array.from(pointersRef.current.values());
-      const dist = Math.hypot((pts[0]?.x ?? 0) - (pts[1]?.x ?? 0), (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0));
+      const dist = Math.hypot(
+        (pts[0]?.x ?? 0) - (pts[1]?.x ?? 0),
+        (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0)
+      );
       const scaleRatio = dist / pinchBaseRef.current.dist;
-      zoomRef.current = clamp(Number((pinchBaseRef.current.zoom * scaleRatio).toFixed(2)), 0.5, 2.2);
+      zoomRef.current = clamp(
+        Number((pinchBaseRef.current.zoom * scaleRatio).toFixed(2)),
+        0.5,
+        2.2
+      );
       setZoomPct(Math.round(zoomRef.current * 100));
       applyTransform();
       return;
@@ -275,22 +288,31 @@ export function GraphTreeCanvas({
               aria-label="Graph and tree visualization canvas"
             >
               <defs>
-                {(['default', 'active', 'compare', 'swap', 'pivot', 'found', 'sorted', 'eliminated'] as const).map(
-                  (stateKey) => (
-                    <marker
-                      key={stateKey}
-                      id={`${markerBaseId}-arrow-${stateKey}`}
-                      viewBox="0 0 10 10"
-                      refX="8.5"
-                      refY="5"
-                      markerWidth="6"
-                      markerHeight="6"
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={EDGE_STROKE_VAR[stateKey]} />
-                    </marker>
-                  )
-                )}
+                {(
+                  [
+                    'default',
+                    'active',
+                    'compare',
+                    'swap',
+                    'pivot',
+                    'found',
+                    'sorted',
+                    'eliminated',
+                  ] as const
+                ).map((stateKey) => (
+                  <marker
+                    key={stateKey}
+                    id={`${markerBaseId}-arrow-${stateKey}`}
+                    viewBox="0 0 10 10"
+                    refX="8.5"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={EDGE_STROKE_VAR[stateKey]} />
+                  </marker>
+                ))}
               </defs>
 
               {payload.edges.map((edge) => {
@@ -316,7 +338,8 @@ export function GraphTreeCanvas({
 
                 const midX = (fromNode.x + toNode.x) / 2;
                 const midY = (fromNode.y + toNode.y) / 2;
-                const labelValue = edge.label ?? (edge.weight !== undefined ? String(edge.weight) : undefined);
+                const labelValue =
+                  edge.label ?? (edge.weight !== undefined ? String(edge.weight) : undefined);
 
                 return (
                   <g key={edge.id} style={{ opacity: state === 'eliminated' ? 0.32 : 1 }}>

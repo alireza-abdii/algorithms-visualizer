@@ -70,7 +70,9 @@ function buildProbePointers(
 export function generateInterpolationSearchSteps(
   input: ArraySearchInput
 ): readonly VisualizationStep<MemoryCellPayload>[] {
-  const wasSorted = input.values.every((val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val);
+  const wasSorted = input.values.every(
+    (val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val
+  );
   const values = wasSorted ? [...input.values] : [...input.values].sort((a, b) => a - b);
   const target = input.target;
   const n = values.length;
@@ -348,10 +350,13 @@ export const interpolationSearchDefinition: AlgorithmDefinition<
   parseCustomInput: parseSortedArraySearchInput,
   createRandomInput: (): ArraySearchInput => {
     const step = Math.floor(Math.random() * 8) + 5;
-    const raw = Array.from({ length: 10 }, (_, idx) => (idx + 1) * step + Math.floor(Math.random() * 4));
+    const raw = Array.from(
+      { length: 10 },
+      (_, idx) => (idx + 1) * step + Math.floor(Math.random() * 4)
+    );
     const pickExisting = Math.random() < 0.78;
     const target = pickExisting
-      ? raw[Math.floor(Math.random() * raw.length)] ?? 0
+      ? (raw[Math.floor(Math.random() * raw.length)] ?? 0)
       : (raw[4] ?? 20) + 1;
     return { values: raw, target };
   },

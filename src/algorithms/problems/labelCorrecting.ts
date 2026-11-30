@@ -1,4 +1,3 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   buildWeightedGraphLayout,
   canonicalEdgeKey,
@@ -8,6 +7,7 @@ import {
   REPO_DIAMOND_GRAPH_INPUT,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   GraphTreePayload,
@@ -40,13 +40,15 @@ const LABEL_CORRECTING_PRESETS: readonly InputPreset<WeightedGraphInput>[] = [
   {
     id: 'repo-diamond',
     label: 'Repo Diamond Graph (A–D)',
-    description: 'Exact graph from Problems/Label-Correcting.js showing selective vertex re-queueing.',
+    description:
+      'Exact graph from Problems/Label-Correcting.js showing selective vertex re-queueing.',
     data: REPO_DIAMOND_GRAPH_INPUT,
   },
   {
     id: 'negative-requeue',
     label: 'Negative Edge Label Re-Correction',
-    description: 'Shorter negative path A→C→B (-3) re-queues B so downstream nodes correct to smaller distances.',
+    description:
+      'Shorter negative path A→C→B (-3) re-queues B so downstream nodes correct to smaller distances.',
     data: {
       adjacency: {
         A: { B: 5, C: 4 },
@@ -62,7 +64,8 @@ const LABEL_CORRECTING_PRESETS: readonly InputPreset<WeightedGraphInput>[] = [
   {
     id: 'six-node-mesh',
     label: '6-Vertex Routing Mesh',
-    description: 'Undirected weighted mesh showing inQueue deduplication avoiding redundant pushes.',
+    description:
+      'Undirected weighted mesh showing inQueue deduplication avoiding redundant pushes.',
     data: {
       adjacency: {
         A: { B: 4, C: 2 },
@@ -242,27 +245,28 @@ export function generateLabelCorrectingSteps(
   return steps;
 }
 
-export const labelCorrectingDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTreePayload> = {
-  id: 'P04',
-  slug: 'label-correcting',
-  name: 'Label-Correcting (SPFA)',
-  category: 'graphs',
-  subcategory: 'Graph Shortest Paths & MST',
-  source: 'repo',
-  repoPath: 'Problems/Label-Correcting.js',
-  stageType: 'graph-tree',
-  summary:
-    'Re-queues only vertices whose shortest distance improved, pruning redundant edge relaxations.',
-  complexity: {
-    timeBest: 'O(E)',
-    timeAverage: 'O(E)',
-    timeWorst: 'O(V · E)',
-    space: 'O(V)',
-  },
-  code: LABEL_CORRECTING_CODE,
-  defaultInput: REPO_DIAMOND_GRAPH_INPUT,
-  presets: LABEL_CORRECTING_PRESETS,
-  parseCustomInput: (raw) => parseWeightedGraphCustomInput(raw, true),
-  createRandomInput: () => createRandomWeightedGraphInput(false),
-  generateSteps: generateLabelCorrectingSteps,
-};
+export const labelCorrectingDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTreePayload> =
+  {
+    id: 'P04',
+    slug: 'label-correcting',
+    name: 'Label-Correcting (SPFA)',
+    category: 'graphs',
+    subcategory: 'Graph Shortest Paths & MST',
+    source: 'repo',
+    repoPath: 'Problems/Label-Correcting.js',
+    stageType: 'graph-tree',
+    summary:
+      'Re-queues only vertices whose shortest distance improved, pruning redundant edge relaxations.',
+    complexity: {
+      timeBest: 'O(E)',
+      timeAverage: 'O(E)',
+      timeWorst: 'O(V · E)',
+      space: 'O(V)',
+    },
+    code: LABEL_CORRECTING_CODE,
+    defaultInput: REPO_DIAMOND_GRAPH_INPUT,
+    presets: LABEL_CORRECTING_PRESETS,
+    parseCustomInput: (raw) => parseWeightedGraphCustomInput(raw, true),
+    createRandomInput: () => createRandomWeightedGraphInput(false),
+    generateSteps: generateLabelCorrectingSteps,
+  };

@@ -47,7 +47,8 @@ const DAG_PRESETS: readonly InputPreset<DagInput>[] = [
   {
     id: 'build-pipeline',
     label: 'Compiler Build Pipeline (7 Tasks)',
-    description: 'Ordered compiler stages resolving parallel TypeCheck & IR dependencies before Emit.',
+    description:
+      'Ordered compiler stages resolving parallel TypeCheck & IR dependencies before Emit.',
     data: DEFAULT_DAG,
   },
   {
@@ -83,7 +84,8 @@ const DAG_PRESETS: readonly InputPreset<DagInput>[] = [
   {
     id: 'cycle-trap',
     label: 'Cyclic Graph Error (Non-DAG)',
-    description: 'Contains cycle B→C→D→B so Kahn peels A then halts with cycle vertices stuck at inDegree > 0.',
+    description:
+      'Contains cycle B→C→D→B so Kahn peels A then halts with cycle vertices stuck at inDegree > 0.',
     data: {
       adjacency: {
         A: ['B'],
@@ -119,7 +121,10 @@ export function parseDagCustomInput(raw: string): DagInput | null {
     ensure(u);
     const rhs = clause.slice(idx + sep.length).trim();
     if (!rhs) continue;
-    for (const v of rhs.split(/[,\s]+/).map((s) => s.trim()).filter(Boolean)) {
+    for (const v of rhs
+      .split(/[,\s]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)) {
       ensure(v);
       if (!adjacency[u]?.includes(v)) adjacency[u]?.push(v);
     }
@@ -239,7 +244,8 @@ export function generateTopologicalSortSteps(
       return {
         ...n,
         badge: pos !== undefined ? `#${pos}` : `in:${deg}`,
-        state: nodeStates[n.id] ?? (pos !== undefined ? 'sorted' : deg === 0 ? 'active' : 'default'),
+        state:
+          nodeStates[n.id] ?? (pos !== undefined ? 'sorted' : deg === 0 ? 'active' : 'default'),
       };
     });
 
@@ -284,10 +290,7 @@ export function generateTopologicalSortSteps(
 
   steps.push({
     id: stepId++,
-    payload: makePayload(
-      Object.fromEntries(queue.map((id) => [id, 'active' as const])),
-      {}
-    ),
+    payload: makePayload(Object.fromEntries(queue.map((id) => [id, 'active' as const])), {}),
     highlights: Object.fromEntries(queue.map((id) => [id, 'active' as const])),
     activeLines: [5],
     explanation:
@@ -345,14 +348,10 @@ export function generateTopologicalSortSteps(
   steps.push({
     id: stepId++,
     payload: makePayload(
-      isDag
-        ? {}
-        : Object.fromEntries(cyclicNodes.map((id) => [id, 'swap' as const])),
+      isDag ? {} : Object.fromEntries(cyclicNodes.map((id) => [id, 'swap' as const])),
       {}
     ),
-    highlights: isDag
-      ? {}
-      : Object.fromEntries(cyclicNodes.map((id) => [id, 'swap' as const])),
+    highlights: isDag ? {} : Object.fromEntries(cyclicNodes.map((id) => [id, 'swap' as const])),
     activeLines: [14],
     explanation: isDag
       ? `Kahn's Topological Sort complete! Valid linear order: ${order.join(' → ')}.`

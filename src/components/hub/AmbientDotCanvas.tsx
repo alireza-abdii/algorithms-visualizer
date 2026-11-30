@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 
@@ -141,7 +141,6 @@ export function AmbientDotCanvas({ className }: AmbientDotCanvasProps) {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
       className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
     />
   );

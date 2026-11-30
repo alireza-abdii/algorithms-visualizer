@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getStepIntervalMs } from '@/lib/motion';
 import { clamp } from '@/lib/utils';
-import type {
-  AlgorithmDefinition,
-  StagePayload,
-  VisualizationStep,
-} from '@/types/visualization';
+import type { AlgorithmDefinition, StagePayload, VisualizationStep } from '@/types/visualization';
 
 export const PLAYBACK_SPEED_OPTIONS = [0.25, 0.5, 1, 1.5, 2, 4] as const;
 
@@ -52,7 +48,10 @@ export interface PlaybackController<
   selectPreset: (presetId: string) => void;
   randomizeInput: () => void;
   applyCustomInput: (raw: string) => boolean;
-  applyLiveInput: (nextInput: TInput, options?: { jumpToEnd?: boolean; targetIndex?: number }) => void;
+  applyLiveInput: (
+    nextInput: TInput,
+    options?: { jumpToEnd?: boolean; targetIndex?: number }
+  ) => void;
 }
 
 const FALLBACK_STEP: VisualizationStep<StagePayload> = {
@@ -81,10 +80,7 @@ function isEditableElement(target: EventTarget | null): boolean {
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 }
 
-export function usePlayback<
-  TInput = unknown,
-  TPayload extends StagePayload = StagePayload,
->({
+export function usePlayback<TInput = unknown, TPayload extends StagePayload = StagePayload>({
   algorithm,
   initialSpeed = 1,
   enableKeyboardShortcuts = true,
@@ -350,7 +346,15 @@ export function usePlayback<
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [enableKeyboardShortcuts, togglePlay, stepForward, stepBackward, jumpToStart, jumpToEnd, reset]);
+  }, [
+    enableKeyboardShortcuts,
+    togglePlay,
+    stepForward,
+    stepBackward,
+    jumpToStart,
+    jumpToEnd,
+    reset,
+  ]);
 
   const progress = totalSteps <= 1 ? 100 : Math.round((safeIndex / (totalSteps - 1)) * 100);
 

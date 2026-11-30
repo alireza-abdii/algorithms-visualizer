@@ -1,4 +1,3 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   buildWeightedGraphLayout,
   canonicalEdgeKey,
@@ -9,6 +8,7 @@ import {
   SHORTEST_PATH_PRESETS,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   GraphTreePayload,
@@ -107,10 +107,7 @@ export function generateBfsShortestPathSteps(
 
         steps.push({
           id: stepId++,
-          payload: buildPayload(
-            { [current]: 'pivot', [neighbor]: 'found' },
-            { [edgeId]: 'found' }
-          ),
+          payload: buildPayload({ [current]: 'pivot', [neighbor]: 'found' }, { [edgeId]: 'found' }),
           highlights: { [current]: 'pivot', [neighbor]: 'found' },
           activeLines: [8, 9, 10, 11],
           explanation: `First time seeing "${neighbor}": set distances["${neighbor}"] = ${currentDist} + 1 = ${currentDist + 1} and enqueue.`,
@@ -153,27 +150,28 @@ export function generateBfsShortestPathSteps(
   return steps;
 }
 
-export const bfsShortestPathDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTreePayload> = {
-  id: 'P01',
-  slug: 'bfs-shortest-path',
-  name: 'BFS Unweighted Shortest Path',
-  category: 'graphs',
-  subcategory: 'Graph Shortest Paths & MST',
-  source: 'repo',
-  repoPath: 'Problems/BFS-Shortest-Path.js',
-  stageType: 'graph-tree',
-  summary:
-    'Computes minimum edge-hop distances from a source node in an unweighted graph via BFS levels.',
-  complexity: {
-    timeBest: 'O(V + E)',
-    timeAverage: 'O(V + E)',
-    timeWorst: 'O(V + E)',
-    space: 'O(V)',
-  },
-  code: BFS_SHORTEST_PATH_CODE,
-  defaultInput: REPO_DIAMOND_GRAPH_INPUT,
-  presets: SHORTEST_PATH_PRESETS,
-  parseCustomInput: (raw) => parseWeightedGraphCustomInput(raw, false),
-  createRandomInput: () => createRandomWeightedGraphInput(false),
-  generateSteps: generateBfsShortestPathSteps,
-};
+export const bfsShortestPathDefinition: AlgorithmDefinition<WeightedGraphInput, GraphTreePayload> =
+  {
+    id: 'P01',
+    slug: 'bfs-shortest-path',
+    name: 'BFS Unweighted Shortest Path',
+    category: 'graphs',
+    subcategory: 'Graph Shortest Paths & MST',
+    source: 'repo',
+    repoPath: 'Problems/BFS-Shortest-Path.js',
+    stageType: 'graph-tree',
+    summary:
+      'Computes minimum edge-hop distances from a source node in an unweighted graph via BFS levels.',
+    complexity: {
+      timeBest: 'O(V + E)',
+      timeAverage: 'O(V + E)',
+      timeWorst: 'O(V + E)',
+      space: 'O(V)',
+    },
+    code: BFS_SHORTEST_PATH_CODE,
+    defaultInput: REPO_DIAMOND_GRAPH_INPUT,
+    presets: SHORTEST_PATH_PRESETS,
+    parseCustomInput: (raw) => parseWeightedGraphCustomInput(raw, false),
+    createRandomInput: () => createRandomWeightedGraphInput(false),
+    generateSteps: generateBfsShortestPathSteps,
+  };

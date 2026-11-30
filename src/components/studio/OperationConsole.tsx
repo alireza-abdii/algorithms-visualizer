@@ -1,5 +1,5 @@
-import { useState, type KeyboardEvent } from 'react';
 import { PlaySquare } from 'lucide-react';
+import { type KeyboardEvent, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

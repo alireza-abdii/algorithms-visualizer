@@ -357,10 +357,7 @@ export function generateSinglyListSteps(
     } else if (operation.op === 'reverse') {
       steps.push({
         id: stepId++,
-        payload: buildPayload(
-          nodes.length > 0 ? { 0: 'pivot' } : {},
-          'reverse(): reversing links'
-        ),
+        payload: buildPayload(nodes.length > 0 ? { 0: 'pivot' } : {}, 'reverse(): reversing links'),
         highlights: nodes.length > 0 ? { 0: 'pivot' } : {},
         activeLines: [31, 32],
         explanation: `reverse(): initialize prev = NULL, curr = head; flip each curr.next = prev iteratively.`,

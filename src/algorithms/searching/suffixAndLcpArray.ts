@@ -129,10 +129,7 @@ export function generateSuffixAndLcpSteps(
       label: 'Original Indices & Inverse rank[i] Lookup',
       colHeaders: Array.from({ length: n }, (_, idx) => `[${idx}]`),
       rowHeaders: ['Char', 'Rank'],
-      cells: [
-        Array.from(s),
-        rank.map((val) => (val === -1 ? '·' : val)),
-      ],
+      cells: [Array.from(s), rank.map((val) => (val === -1 ? '·' : val))],
       cellStates: rankCellStates,
     };
 
@@ -311,7 +308,8 @@ export const suffixAndLcpDefinition: AlgorithmDefinition<SuffixTextInput, Matrix
     {
       id: 'repo-sample',
       label: 'Repo Sample ("banana")',
-      description: 'Default string from Search-Algorithms/Suffix-Array-and-LCP-Array.js (LCP = [1,3,0,0,2,0]).',
+      description:
+        'Default string from Search-Algorithms/Suffix-Array-and-LCP-Array.js (LCP = [1,3,0,0,2,0]).',
       data: DEFAULT_INPUT,
     },
     {

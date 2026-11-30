@@ -173,8 +173,7 @@ export const fibonacciDpDefinition: AlgorithmDefinition<FibonacciInput, MemoryCe
   source: 'repo',
   repoPath: 'Problems/Fibonacci.js',
   stageType: 'memory-cells',
-  summary:
-    'Fills bottom-up dp[0..n] cells iteratively by summing the two preceding state values.',
+  summary: 'Fills bottom-up dp[0..n] cells iteratively by summing the two preceding state values.',
   complexity: {
     timeBest: 'O(n)',
     timeAverage: 'O(n)',

@@ -2,11 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import type {
-  MemoryCellPayload,
-  PointerMarker,
-  SemanticVizState,
-} from '@/types/visualization';
+import type { MemoryCellPayload, PointerMarker, SemanticVizState } from '@/types/visualization';
 
 export interface MemoryCellStageProps {
   payload: MemoryCellPayload;
@@ -88,9 +84,8 @@ export function MemoryCellStage({
         </div>
       )}
 
-      <div
+      <section
         tabIndex={0}
-        role="region"
         aria-label="Memory cells stage"
         className="rounded-md bg-inset border border-hairline px-2.5 py-4 sm:px-4 sm:py-7 overflow-x-auto"
       >
@@ -106,26 +101,24 @@ export function MemoryCellStage({
               const isWindowStart = windowRange !== undefined && idx === windowRange[0];
               const isWindowEnd = windowRange !== undefined && idx === windowRange[1];
 
-              const targetScale =
-                prefersReducedMotion
-                  ? 1
-                  : state === 'eliminated'
-                    ? 0.96
-                    : state === 'active' || state === 'found' || state === 'swap'
-                      ? 1.05
-                      : 1;
+              const targetScale = prefersReducedMotion
+                ? 1
+                : state === 'eliminated'
+                  ? 0.96
+                  : state === 'active' || state === 'found' || state === 'swap'
+                    ? 1.05
+                    : 1;
               const targetOpacity = state === 'eliminated' ? 0.32 : 1;
 
               return (
-                <div key={idx} className="flex flex-col items-center gap-1 sm:gap-1.5 min-w-9 sm:min-w-11">
+                <div
+                  key={idx}
+                  className="flex flex-col items-center gap-1 sm:gap-1.5 min-w-9 sm:min-w-11"
+                >
                   <div className="h-4 flex items-center justify-center">
                     {isWindowStart || isWindowEnd ? (
                       <span className="font-mono-tabular text-[9px] font-semibold uppercase text-accent">
-                        {isWindowStart && isWindowEnd
-                          ? 'L=R'
-                          : isWindowStart
-                            ? 'W▸'
-                            : '◂W'}
+                        {isWindowStart && isWindowEnd ? 'L=R' : isWindowStart ? 'W▸' : '◂W'}
                       </span>
                     ) : null}
                   </div>
@@ -166,7 +159,7 @@ export function MemoryCellStage({
             })}
           </div>
         )}
-      </div>
+      </section>
 
       {payload.secondaryCells && payload.secondaryCells.length > 0 ? (
         <div className="rounded-md bg-surface border border-hairline p-3 space-y-2">

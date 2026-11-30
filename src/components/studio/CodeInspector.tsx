@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
 import { Check, Code2, Copy, MessageSquareText } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -96,7 +96,11 @@ export function CodeInspector({
       <div className="rounded-md bg-surface border border-hairline p-3.5 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-muted">
-            <MessageSquareText className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+            <MessageSquareText
+              className="size-3.5 text-accent"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>Step Narration</span>
           </div>
 
@@ -140,7 +144,11 @@ export function CodeInspector({
       <div className="rounded-md bg-surface border border-hairline overflow-hidden flex flex-col">
         <div className="flex items-center justify-between gap-2 px-3 py-2 bg-elevated border-b border-hairline">
           <div className="flex items-center gap-2 min-w-0">
-            <Code2 className="size-3.5 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <Code2
+              className="size-3.5 text-accent shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span className="font-mono-tabular text-xs text-primary truncate">
               {repoPath ?? `src/algorithms/${algorithmName.toLowerCase().replace(/\s+/g, '-')}.ts`}
             </span>
@@ -214,8 +222,10 @@ export function CodeInspector({
                       key={tokenIndex}
                       style={{
                         color: token.color,
-                        fontStyle: token.fontStyle && (token.fontStyle & 1) !== 0 ? 'italic' : undefined,
-                        fontWeight: token.fontStyle && (token.fontStyle & 2) !== 0 ? 600 : undefined,
+                        fontStyle:
+                          token.fontStyle && (token.fontStyle & 1) !== 0 ? 'italic' : undefined,
+                        fontWeight:
+                          token.fontStyle && (token.fontStyle & 2) !== 0 ? 600 : undefined,
                       }}
                     >
                       {token.content}

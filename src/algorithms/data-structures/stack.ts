@@ -259,7 +259,10 @@ export function generateStackSteps(
           kind: 'linear-structure',
           structure: 'stack',
           items: snapshotItems(undefined, 'active'),
-          headLabel: items.length > 0 ? `top = ${String(items[items.length - 1]?.value ?? '')}` : 'top: empty',
+          headLabel:
+            items.length > 0
+              ? `top = ${String(items[items.length - 1]?.value ?? '')}`
+              : 'top: empty',
           operationResult: `size() → ${items.length}`,
         },
         highlights: {},

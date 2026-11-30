@@ -58,7 +58,9 @@ function buildJumpHighlights(
 export function generateJumpSearchSteps(
   input: ArraySearchInput
 ): readonly VisualizationStep<MemoryCellPayload>[] {
-  const wasSorted = input.values.every((val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val);
+  const wasSorted = input.values.every(
+    (val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val
+  );
   const values = wasSorted ? [...input.values] : [...input.values].sort((a, b) => a - b);
   const target = input.target;
   const n = values.length;
@@ -430,9 +432,7 @@ export const jumpSearchDefinition: AlgorithmDefinition<ArraySearchInput, MemoryC
       (a, b) => a - b
     );
     const pickExisting = Math.random() < 0.78;
-    const target = pickExisting
-      ? raw[Math.floor(Math.random() * raw.length)] ?? 0
-      : 47;
+    const target = pickExisting ? (raw[Math.floor(Math.random() * raw.length)] ?? 0) : 47;
     return { values: raw, target };
   },
   generateSteps: generateJumpSearchSteps,

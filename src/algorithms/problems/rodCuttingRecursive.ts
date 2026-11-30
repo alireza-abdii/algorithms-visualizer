@@ -1,8 +1,8 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   parseRodCuttingCustomInput,
   type RodCuttingInput,
 } from '@/algorithms/problems/rodCuttingDp';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   CallStackFrame,
@@ -216,7 +216,12 @@ export function generateRodCuttingRecursiveSteps(
     highlights: {},
     activeLines: [11],
     explanation: `Top-down Memoized Rod Cutting complete! Result = ${answer} with ${memoHits} overlapping subproblems served from cache.`,
-    metrics: createMetricSnapshot({ comparisons, swaps: memoHits, recursionDepth: 0, steps: stepId }),
+    metrics: createMetricSnapshot({
+      comparisons,
+      swaps: memoHits,
+      recursionDepth: 0,
+      steps: stepId,
+    }),
     soundEvent: { type: 'complete', valueNorm: 1 },
   });
 
@@ -233,8 +238,7 @@ export const rodCuttingRecursiveDefinition: AlgorithmDefinition<RodCuttingInput,
     source: 'repo',
     repoPath: 'Problems/Rod-Cutting-Recursive.js',
     stageType: 'call-stack',
-    summary:
-      'Explores recursive rod splits top-down while caching subproblem profits in memo[n].',
+    summary: 'Explores recursive rod splits top-down while caching subproblem profits in memo[n].',
     complexity: {
       timeBest: 'O(n²)',
       timeAverage: 'O(n²)',

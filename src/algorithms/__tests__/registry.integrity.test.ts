@@ -91,7 +91,16 @@ describe('AlgoStudio 76-Algorithm Registry & Step Engine Integrity', () => {
 
   it('verifies mathematical correctness on representative algorithms from every track', () => {
     // Track I: Sorting invariants (final bar array must be sorted non-decreasing)
-    for (const slug of ['bubble-sort', 'insertion-sort', 'selection-sort', 'merge-sort', 'quick-sort', 'counting-sort', 'radix-sort', 'shell-sort']) {
+    for (const slug of [
+      'bubble-sort',
+      'insertion-sort',
+      'selection-sort',
+      'merge-sort',
+      'quick-sort',
+      'counting-sort',
+      'radix-sort',
+      'shell-sort',
+    ]) {
       const algo = getAlgorithmBySlug(slug)!;
       const steps = algo.generateSteps(algo.defaultInput);
       const last = steps[steps.length - 1]!.payload as ArrayBarPayload;
@@ -118,8 +127,16 @@ describe('AlgoStudio 76-Algorithm Registry & Step Engine Integrity', () => {
 
     // Track III: Divide & Conquer Maximum Subarray & Kadane agree on sum=6
     const maxSub = getAlgorithmBySlug('maximum-subarray')!;
-    expect(maxSub.generateSteps({ values: [-2, 1, -3, 4, -1, 2, 1, -5, 4], mode: 'divide-and-conquer' }).slice(-1)[0]!.explanation).toContain('sum = 6');
-    expect(maxSub.generateSteps({ values: [-2, 1, -3, 4, -1, 2, 1, -5, 4], mode: 'kadane' }).slice(-1)[0]!.explanation).toContain('sum = 6');
+    expect(
+      maxSub
+        .generateSteps({ values: [-2, 1, -3, 4, -1, 2, 1, -5, 4], mode: 'divide-and-conquer' })
+        .slice(-1)[0]!.explanation
+    ).toContain('sum = 6');
+    expect(
+      maxSub
+        .generateSteps({ values: [-2, 1, -3, 4, -1, 2, 1, -5, 4], mode: 'kadane' })
+        .slice(-1)[0]!.explanation
+    ).toContain('sum = 6');
 
     // Track III: Closest Pair of Points finds Euclidean sqrt(2) ~ 1.414 on repo input
     const cp = getAlgorithmBySlug('closest-pair-of-points')!;

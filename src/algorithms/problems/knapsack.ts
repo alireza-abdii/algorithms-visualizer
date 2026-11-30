@@ -236,10 +236,14 @@ export function generateKnapsackSteps(
 
       steps.push({
         id: stepId++,
-        payload: buildPayload(i - 1, { ...tracebackCells }, {
-          traceback: `dp[${i}][${remW}](${cur}) !== dp[${i - 1}][${remW}](${above})`,
-          picked: `Item ${i - 1} (w=${wt}, v=${val})`,
-        }),
+        payload: buildPayload(
+          i - 1,
+          { ...tracebackCells },
+          {
+            traceback: `dp[${i}][${remW}](${cur}) !== dp[${i - 1}][${remW}](${above})`,
+            picked: `Item ${i - 1} (w=${wt}, v=${val})`,
+          }
+        ),
         highlights: {},
         activeLines: [15, 16],
         explanation: `Traceback (${i},${remW}): ${cur} !== ${above} → Item ${i - 1} WAS selected! Reduce remaining capacity ${remW} → ${remW - wt}.`,
@@ -252,10 +256,14 @@ export function generateKnapsackSteps(
       tracebackCells[`${i},${remW}`] = 'pivot';
       steps.push({
         id: stepId++,
-        payload: buildPayload(i - 1, { ...tracebackCells }, {
-          traceback: `dp[${i}][${remW}] === dp[${i - 1}][${remW}] (${cur})`,
-          skipped: `Item ${i - 1}`,
-        }),
+        payload: buildPayload(
+          i - 1,
+          { ...tracebackCells },
+          {
+            traceback: `dp[${i}][${remW}] === dp[${i - 1}][${remW}] (${cur})`,
+            skipped: `Item ${i - 1}`,
+          }
+        ),
         highlights: {},
         activeLines: [15, 16],
         explanation: `Traceback (${i},${remW}): value equals row above (${cur}) — Item ${i - 1} was NOT selected.`,
@@ -267,10 +275,14 @@ export function generateKnapsackSteps(
   const pickedList = [...selectedSet].sort((a, b) => a - b);
   steps.push({
     id: stepId++,
-    payload: buildPayload(undefined, { ...tracebackCells }, {
-      maxValue: dp[n]?.[capacity] ?? 0,
-      selectedItems: `[${pickedList.join(', ')}]`,
-    }),
+    payload: buildPayload(
+      undefined,
+      { ...tracebackCells },
+      {
+        maxValue: dp[n]?.[capacity] ?? 0,
+        selectedItems: `[${pickedList.join(', ')}]`,
+      }
+    ),
     highlights: {},
     activeLines: [18],
     explanation: `0/1 Knapsack complete! Max Value = ${dp[n]?.[capacity]} using item indices [${pickedList.join(', ')}].`,

@@ -57,7 +57,9 @@ function buildWindowHighlights(
 export function generateExponentialSearchSteps(
   input: ArraySearchInput
 ): readonly VisualizationStep<MemoryCellPayload>[] {
-  const wasSorted = input.values.every((val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val);
+  const wasSorted = input.values.every(
+    (val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val
+  );
   const values = wasSorted ? [...input.values] : [...input.values].sort((a, b) => a - b);
   const target = input.target;
   const n = values.length;
@@ -261,7 +263,10 @@ export function generateExponentialSearchSteps(
           target,
           windowRange: [low, high],
           ...(boundHops.length > 0
-            ? { secondaryCells: [...boundHops], secondaryLabel: 'Doubling Bounds (i = 1, 2, 4, 8…)' }
+            ? {
+                secondaryCells: [...boundHops],
+                secondaryLabel: 'Doubling Bounds (i = 1, 2, 4, 8…)',
+              }
             : {}),
           annotations: { low, mid, high, phase: 'match' },
         },
@@ -281,7 +286,10 @@ export function generateExponentialSearchSteps(
           target,
           windowRange: [mid, mid],
           ...(boundHops.length > 0
-            ? { secondaryCells: [...boundHops], secondaryLabel: 'Doubling Bounds (i = 1, 2, 4, 8…)' }
+            ? {
+                secondaryCells: [...boundHops],
+                secondaryLabel: 'Doubling Bounds (i = 1, 2, 4, 8…)',
+              }
             : {}),
           annotations: { foundAt: mid, comparisons },
         },
@@ -351,64 +359,60 @@ export function generateExponentialSearchSteps(
   return steps;
 }
 
-export const exponentialSearchDefinition: AlgorithmDefinition<
-  ArraySearchInput,
-  MemoryCellPayload
-> = {
-  id: 'A05',
-  slug: 'exponential-search',
-  name: 'Exponential Search',
-  category: 'searching',
-  subcategory: '1D Array Search',
-  source: 'repo',
-  repoPath: 'Search-Algorithms/Exponential-Search.js',
-  stageType: 'memory-cells',
-  summary:
-    'Doubles the bound index (1, 2, 4, 8…) to bracket the target before running bounded Binary Search.',
-  complexity: {
-    timeBest: 'O(1)',
-    timeAverage: 'O(log i)',
-    timeWorst: 'O(log n)',
-    space: 'O(1)',
-  },
-  code: EXPONENTIAL_SEARCH_CODE,
-  defaultInput: DEFAULT_INPUT,
-  presets: [
-    {
-      id: 'repo-sample',
-      label: 'Repo Sample (Target 13)',
-      description: 'Default sorted sample from Search-Algorithms/Exponential-Search.js.',
-      data: DEFAULT_INPUT,
+export const exponentialSearchDefinition: AlgorithmDefinition<ArraySearchInput, MemoryCellPayload> =
+  {
+    id: 'A05',
+    slug: 'exponential-search',
+    name: 'Exponential Search',
+    category: 'searching',
+    subcategory: '1D Array Search',
+    source: 'repo',
+    repoPath: 'Search-Algorithms/Exponential-Search.js',
+    stageType: 'memory-cells',
+    summary:
+      'Doubles the bound index (1, 2, 4, 8…) to bracket the target before running bounded Binary Search.',
+    complexity: {
+      timeBest: 'O(1)',
+      timeAverage: 'O(log i)',
+      timeWorst: 'O(log n)',
+      space: 'O(1)',
     },
-    {
-      id: 'early-target',
-      label: 'Near-Front Hit (O(log i))',
-      description: 'Quickly brackets near index 3 before binary search.',
-      data: { values: [2, 5, 9, 14, 21, 29, 38, 48, 59, 71, 84, 98], target: 14 },
+    code: EXPONENTIAL_SEARCH_CODE,
+    defaultInput: DEFAULT_INPUT,
+    presets: [
+      {
+        id: 'repo-sample',
+        label: 'Repo Sample (Target 13)',
+        description: 'Default sorted sample from Search-Algorithms/Exponential-Search.js.',
+        data: DEFAULT_INPUT,
+      },
+      {
+        id: 'early-target',
+        label: 'Near-Front Hit (O(log i))',
+        description: 'Quickly brackets near index 3 before binary search.',
+        data: { values: [2, 5, 9, 14, 21, 29, 38, 48, 59, 71, 84, 98], target: 14 },
+      },
+      {
+        id: 'zero-hit',
+        label: 'Index Zero Match (O(1))',
+        description: 'Immediate hit at arr[0] without entering doubling loop.',
+        data: { values: [4, 8, 12, 16, 20, 24, 28, 32], target: 4 },
+      },
+      {
+        id: 'missing-target',
+        label: 'Missing Target (-1)',
+        description: 'Doubles to the end of the array then fails inside bounded Binary Search.',
+        data: { values: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], target: 16 },
+      },
+    ],
+    parseCustomInput: parseSortedArraySearchInput,
+    createRandomInput: (): ArraySearchInput => {
+      const raw = Array.from({ length: 12 }, () => Math.floor(Math.random() * 88) + 2).sort(
+        (a, b) => a - b
+      );
+      const pickExisting = Math.random() < 0.78;
+      const target = pickExisting ? (raw[Math.floor(Math.random() * raw.length)] ?? 0) : 49;
+      return { values: raw, target };
     },
-    {
-      id: 'zero-hit',
-      label: 'Index Zero Match (O(1))',
-      description: 'Immediate hit at arr[0] without entering doubling loop.',
-      data: { values: [4, 8, 12, 16, 20, 24, 28, 32], target: 4 },
-    },
-    {
-      id: 'missing-target',
-      label: 'Missing Target (-1)',
-      description: 'Doubles to the end of the array then fails inside bounded Binary Search.',
-      data: { values: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], target: 16 },
-    },
-  ],
-  parseCustomInput: parseSortedArraySearchInput,
-  createRandomInput: (): ArraySearchInput => {
-    const raw = Array.from({ length: 12 }, () => Math.floor(Math.random() * 88) + 2).sort(
-      (a, b) => a - b
-    );
-    const pickExisting = Math.random() < 0.78;
-    const target = pickExisting
-      ? raw[Math.floor(Math.random() * raw.length)] ?? 0
-      : 49;
-    return { values: raw, target };
-  },
-  generateSteps: generateExponentialSearchSteps,
-};
+    generateSteps: generateExponentialSearchSteps,
+  };

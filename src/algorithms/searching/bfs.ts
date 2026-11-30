@@ -6,9 +6,9 @@ import {
   decorateGraphEdges,
   decorateGraphNodes,
   GRAPH_SEARCH_PRESETS,
+  type GraphSearchInput,
   parseGraphSearchCustomInput,
   REPO_DEFAULT_GRAPH_INPUT,
-  type GraphSearchInput,
 } from '@/algorithms/searching/graphSearchCommon';
 import type {
   AlgorithmDefinition,

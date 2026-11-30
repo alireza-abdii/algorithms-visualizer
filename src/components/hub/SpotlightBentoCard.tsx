@@ -1,5 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
@@ -23,8 +23,7 @@ export function SpotlightBentoCard({
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   const resolvedSpotlight =
-    spotlightColor ??
-    (theme === 'dark' ? 'rgba(56, 189, 248, 0.10)' : 'rgba(2, 132, 199, 0.08)');
+    spotlightColor ?? (theme === 'dark' ? 'rgba(56, 189, 248, 0.10)' : 'rgba(2, 132, 199, 0.08)');
 
   useEffect(() => {
     const container = containerRef.current;
@@ -62,7 +61,8 @@ export function SpotlightBentoCard({
   const cardSurfaceClasses = cn(
     'group relative overflow-hidden studio-card p-4 sm:p-5 transition-[border-color,background-color] duration-200 ease-[var(--ease-out)]',
     'hover:border-strong',
-    to && 'block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+    to &&
+      'block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     className
   );
 

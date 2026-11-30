@@ -34,7 +34,8 @@ const PRESETS: readonly InputPreset<MissingNumberInput>[] = [
   {
     id: 'unsorted-permutation',
     label: 'Shuffled 1..7 ([6, 1, 4, 2, 7, 5] → missing 3)',
-    description: 'Gauss sum works identically regardless of input order; sorted check finds gap index 2.',
+    description:
+      'Gauss sum works identically regardless of input order; sorted check finds gap index 2.',
     data: [6, 1, 4, 2, 7, 5],
   },
   {

@@ -215,10 +215,7 @@ export function generateDoublyListSteps(
       arrayAccesses++;
       steps.push({
         id: stepId++,
-        payload: buildPayload(
-          { [tailIdx]: 'active' },
-          `appended tail ${String(operation.value)}`
-        ),
+        payload: buildPayload({ [tailIdx]: 'active' }, `appended tail ${String(operation.value)}`),
         highlights: { [tailIdx]: 'active' },
         activeLines: [8, 9, 10, 11],
         explanation: `insertTail(${String(operation.value)}): wire node.prev = oldTail, oldTail.next = node, update tail in O(1).`,
@@ -292,7 +289,10 @@ export function generateDoublyListSteps(
 
         steps.push({
           id: stepId++,
-          payload: buildPayload({ [idx]: 'found' }, `spliced ${String(operation.value)} @ [${idx}]`),
+          payload: buildPayload(
+            { [idx]: 'found' },
+            `spliced ${String(operation.value)} @ [${idx}]`
+          ),
           highlights: { [idx]: 'found' },
           activeLines: [16, 17],
           explanation: `Splice node (${String(operation.value)}) at [${idx}]: update all 4 links (node.prev, node.next, curr.prev.next, curr.prev).`,
@@ -405,10 +405,7 @@ export function generateDoublyListSteps(
         visited.push(String(nodes[i]?.value ?? ''));
         steps.push({
           id: stepId++,
-          payload: buildPayload(
-            { [i]: 'active' },
-            `forward: ${visited.join(' → ')}`
-          ),
+          payload: buildPayload({ [i]: 'active' }, `forward: ${visited.join(' → ')}`),
           highlights: { [i]: 'active' },
           activeLines: [25],
           explanation: `Forward traversal (.next): visit node [${i}] = ${String(nodes[i]?.value ?? '')}.`,
@@ -423,10 +420,7 @@ export function generateDoublyListSteps(
         visited.push(String(nodes[i]?.value ?? ''));
         steps.push({
           id: stepId++,
-          payload: buildPayload(
-            { [i]: 'pivot' },
-            `backward: ${visited.join(' ← ')}`
-          ),
+          payload: buildPayload({ [i]: 'pivot' }, `backward: ${visited.join(' ← ')}`),
           highlights: { [i]: 'pivot' },
           activeLines: [32],
           explanation: `Backward traversal (.prev): step backward from tail to node [${i}] = ${String(nodes[i]?.value ?? '')}.`,

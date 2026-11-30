@@ -64,7 +64,8 @@ const LIS_PRESETS: readonly InputPreset<LisInput>[] = [
   {
     id: 'alternating-peaks',
     label: 'Alternating Peaks (O(n log n))',
-    description: 'Highlights how lower elements overwrite earlier patience tails without shrinking length.',
+    description:
+      'Highlights how lower elements overwrite earlier patience tails without shrinking length.',
     data: { values: [8, 12, 5, 9, 3, 14, 7, 16, 19], mode: 'binary-search' },
   },
   {
@@ -86,15 +87,12 @@ export function parseLisCustomInput(raw: string): LisInput | null {
     return null;
   }
 
-  const mode: LisMode =
-    modePart && modePart.toLowerCase().includes('bin') ? 'binary-search' : 'dp';
+  const mode: LisMode = modePart && modePart.toLowerCase().includes('bin') ? 'binary-search' : 'dp';
 
   return { values, mode };
 }
 
-export function generateLisSteps(
-  input: LisInput
-): readonly VisualizationStep<ArrayBarPayload>[] {
+export function generateLisSteps(input: LisInput): readonly VisualizationStep<ArrayBarPayload>[] {
   const arr = [...input.values];
   const n = arr.length;
   const steps: VisualizationStep<ArrayBarPayload>[] = [];

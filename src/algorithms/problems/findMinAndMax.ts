@@ -224,7 +224,8 @@ export const findMinAndMaxDefinition: AlgorithmDefinition<FindMinMaxInput, Array
   source: 'repo',
   repoPath: 'Problems/Find-Min-and-Max-in-Array.js',
   stageType: 'array-bars',
-  summary: 'Tracks running minimum floor and maximum ceiling watermarks across a single linear scan.',
+  summary:
+    'Tracks running minimum floor and maximum ceiling watermarks across a single linear scan.',
   complexity: {
     timeBest: 'O(n)',
     timeAverage: 'O(n)',

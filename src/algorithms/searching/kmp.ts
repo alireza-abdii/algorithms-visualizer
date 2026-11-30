@@ -211,7 +211,9 @@ export function generateKmpSteps(
     highlights[i] = matched ? 'found' : 'swap';
     highlights[`p-${j}`] = matched ? 'found' : 'swap';
 
-    const pointers: PointerMarker[] = [{ id: 'i', label: `i=${i}`, index: i, tone: matched ? 'found' : 'compare' }];
+    const pointers: PointerMarker[] = [
+      { id: 'i', label: `i=${i}`, index: i, tone: matched ? 'found' : 'compare' },
+    ];
 
     steps.push({
       id: stepId++,

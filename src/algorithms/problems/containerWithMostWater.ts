@@ -170,15 +170,16 @@ export function generateContainerWaterSteps(
       },
       highlights,
       pointers,
-      activeLines: improved
-        ? [5, 6, 7, 8, leftShorter ? 9 : 10]
-        : [5, 6, 7, leftShorter ? 9 : 10],
+      activeLines: improved ? [5, 6, 7, 8, leftShorter ? 9 : 10] : [5, 6, 7, leftShorter ? 9 : 10],
       explanation:
         `[${left}, ${right}] holds area ${width} × min(${hL}, ${hR}) = ${area}` +
         (improved ? ` → NEW BEST (${bestArea})! ` : ` (≤ best ${bestArea}). `) +
         `Advance shorter wall: ${leftShorter ? `left ${left} → ${left + 1}` : `right ${right} → ${right - 1}`}.`,
       metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId }),
-      soundEvent: { type: improved ? 'found' : 'compare', valueNorm: Math.min(1, area / Math.max(1, bestArea)) },
+      soundEvent: {
+        type: improved ? 'found' : 'compare',
+        valueNorm: Math.min(1, area / Math.max(1, bestArea)),
+      },
     });
 
     if (leftShorter) {

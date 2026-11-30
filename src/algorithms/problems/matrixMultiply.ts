@@ -92,7 +92,10 @@ function parseMatrixBlock(rawBlock: string): number[][] | null {
   const rows: number[][] = [];
   let expectedCols = -1;
   for (const rowStr of rowStrings) {
-    const nums = rowStr.split(/[,\s]+/).filter(Boolean).map(Number);
+    const nums = rowStr
+      .split(/[,\s]+/)
+      .filter(Boolean)
+      .map(Number);
     if (nums.length === 0 || nums.length > 5 || nums.some((n) => !Number.isFinite(n))) {
       return null;
     }
@@ -130,12 +133,8 @@ export function createRandomMatrixMultiplyInput(): MatrixMultiplyInput {
 
   const randVal = () => Math.floor(Math.random() * 11) - 3;
 
-  const a = Array.from({ length: rowsA }, () =>
-    Array.from({ length: colsA }, randVal)
-  );
-  const b = Array.from({ length: colsA }, () =>
-    Array.from({ length: colsB }, randVal)
-  );
+  const a = Array.from({ length: rowsA }, () => Array.from({ length: colsA }, randVal));
+  const b = Array.from({ length: colsA }, () => Array.from({ length: colsB }, randVal));
   return { a, b };
 }
 
@@ -278,7 +277,7 @@ export function generateMatrixMultiplySteps(
           metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId }),
           soundEvent: {
             type: k === colsA - 1 ? 'found' : 'compare',
-            valueNorm: Math.max(0.15, Math.min(1, ((i * colsB + j + 1) / (rowsA * colsB)))),
+            valueNorm: Math.max(0.15, Math.min(1, (i * colsB + j + 1) / (rowsA * colsB))),
           },
         });
       }
@@ -335,31 +334,29 @@ export function generateMatrixMultiplySteps(
   return steps;
 }
 
-export const matrixMultiplyDefinition: AlgorithmDefinition<
-  MatrixMultiplyInput,
-  MatrixGridPayload
-> = {
-  id: 'P22',
-  slug: 'matrix-multiply',
-  name: 'Rectangular Matrix Multiply',
-  category: 'divide-and-conquer',
-  subcategory: 'Divide & Conquer & Matrix Algebra',
-  paradigm: 'Comparison / Scan',
-  source: 'repo',
-  repoPath: 'Problems/Matrix-Multiply.js',
-  stageType: 'matrix-grid',
-  summary:
-    'Computes C = A × B by sweeping inner dot-products across row i of A and column j of B.',
-  complexity: {
-    timeBest: 'O(rA·cB·cA)',
-    timeAverage: 'O(rA·cB·cA)',
-    timeWorst: 'O(rA·cB·cA)',
-    space: 'O(rA·cB)',
-  },
-  code: MATRIX_MULTIPLY_CODE,
-  defaultInput: DEFAULT_INPUT,
-  presets: MATRIX_MULTIPLY_PRESETS,
-  parseCustomInput: parseMatrixMultiplyInput,
-  createRandomInput: createRandomMatrixMultiplyInput,
-  generateSteps: generateMatrixMultiplySteps,
-};
+export const matrixMultiplyDefinition: AlgorithmDefinition<MatrixMultiplyInput, MatrixGridPayload> =
+  {
+    id: 'P22',
+    slug: 'matrix-multiply',
+    name: 'Rectangular Matrix Multiply',
+    category: 'divide-and-conquer',
+    subcategory: 'Divide & Conquer & Matrix Algebra',
+    paradigm: 'Comparison / Scan',
+    source: 'repo',
+    repoPath: 'Problems/Matrix-Multiply.js',
+    stageType: 'matrix-grid',
+    summary:
+      'Computes C = A × B by sweeping inner dot-products across row i of A and column j of B.',
+    complexity: {
+      timeBest: 'O(rA·cB·cA)',
+      timeAverage: 'O(rA·cB·cA)',
+      timeWorst: 'O(rA·cB·cA)',
+      space: 'O(rA·cB)',
+    },
+    code: MATRIX_MULTIPLY_CODE,
+    defaultInput: DEFAULT_INPUT,
+    presets: MATRIX_MULTIPLY_PRESETS,
+    parseCustomInput: parseMatrixMultiplyInput,
+    createRandomInput: createRandomMatrixMultiplyInput,
+    generateSteps: generateMatrixMultiplySteps,
+  };

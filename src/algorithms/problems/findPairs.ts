@@ -37,7 +37,8 @@ const PRESETS: readonly InputPreset<FindPairsInput>[] = [
   {
     id: 'repo-sample',
     label: 'Repo Sample (target = 9 → 3 pairs)',
-    description: 'Exact array [2, 7, 11, 15, -2, 3, 6, 4] from Find-Pairs.js matching 2+7, 11+-2, 3+6.',
+    description:
+      'Exact array [2, 7, 11, 15, -2, 3, 6, 4] from Find-Pairs.js matching 2+7, 11+-2, 3+6.',
     data: REPO_SAMPLE,
   },
   {
@@ -154,7 +155,9 @@ export function generateFindPairsSteps(
     }
     highlights[i] = hit ? 'found' : 'active';
 
-    const pointers: PointerMarker[] = [{ id: 'num', label: `num=${num}`, index: i, tone: hit ? 'found' : 'active' }];
+    const pointers: PointerMarker[] = [
+      { id: 'num', label: `num=${num}`, index: i, tone: hit ? 'found' : 'active' },
+    ];
     if (hit && matchIdx !== undefined) {
       pointers.push({ id: 'comp', label: `comp=${complement}`, index: matchIdx, tone: 'found' });
     }

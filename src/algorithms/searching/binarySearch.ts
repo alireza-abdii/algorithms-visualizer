@@ -1,7 +1,7 @@
 import { createMetricSnapshot } from '@/algorithms/registry';
 import {
-  parseArraySearchCustomInput,
   type ArraySearchInput,
+  parseArraySearchCustomInput,
 } from '@/algorithms/searching/linearSearch';
 import type {
   AlgorithmDefinition,
@@ -31,9 +31,7 @@ const BINARY_SEARCH_CODE = [
   '};',
 ].join('\n');
 
-const REPO_SAMPLE_SORTED = [12, 24, 34, 23, 55, 24, 23, 98, 12, 3, 7, 12, 65].sort(
-  (a, b) => a - b
-);
+const REPO_SAMPLE_SORTED = [12, 24, 34, 23, 55, 24, 23, 98, 12, 3, 7, 12, 65].sort((a, b) => a - b);
 
 const DEFAULT_INPUT: ArraySearchInput = {
   values: REPO_SAMPLE_SORTED,
@@ -63,9 +61,7 @@ function buildBoundPointers(
   right: number,
   mid?: { index: number; tone: SemanticVizState }
 ): PointerMarker[] {
-  const pointers: PointerMarker[] = [
-    { id: 'left', label: 'left', index: left, tone: 'active' },
-  ];
+  const pointers: PointerMarker[] = [{ id: 'left', label: 'left', index: left, tone: 'active' }];
   if (mid !== undefined) {
     pointers.push({ id: 'mid', label: 'mid', index: mid.index, tone: mid.tone });
   }
@@ -88,7 +84,9 @@ export function parseSortedArraySearchInput(raw: string): ArraySearchInput | nul
 export function generateBinarySearchSteps(
   input: ArraySearchInput
 ): readonly VisualizationStep<MemoryCellPayload>[] {
-  const wasSorted = input.values.every((val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val);
+  const wasSorted = input.values.every(
+    (val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val
+  );
   const values = wasSorted ? [...input.values] : [...input.values].sort((a, b) => a - b);
   const target = input.target;
   const n = values.length;
@@ -327,9 +325,7 @@ export const binarySearchDefinition: AlgorithmDefinition<ArraySearchInput, Memor
       (a, b) => a - b
     );
     const pickExisting = Math.random() < 0.78;
-    const target = pickExisting
-      ? raw[Math.floor(Math.random() * raw.length)] ?? 0
-      : 50;
+    const target = pickExisting ? (raw[Math.floor(Math.random() * raw.length)] ?? 0) : 50;
     return { values: raw, target };
   },
   generateSteps: generateBinarySearchSteps,

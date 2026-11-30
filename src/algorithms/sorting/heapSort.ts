@@ -58,7 +58,7 @@ function buildHeapTreeSnapshot(
 ): GraphTreePayload {
   const n = arr.length;
   const maxDepth = Math.max(0, Math.floor(Math.log2(Math.max(1, n))));
-  const canvasWidth = Math.max(420, Math.pow(2, maxDepth) * 64);
+  const canvasWidth = Math.max(420, 2 ** maxDepth * 64);
   const levelHeight = 76;
 
   const nodes: GraphNodeItem[] = [];
@@ -67,9 +67,9 @@ function buildHeapTreeSnapshot(
   for (let idx = 0; idx < n; idx++) {
     const val = arr[idx] ?? 0;
     const level = Math.floor(Math.log2(idx + 1));
-    const levelStart = Math.pow(2, level) - 1;
+    const levelStart = 2 ** level - 1;
     const posInLevel = idx - levelStart;
-    const slotsInLevel = Math.pow(2, level);
+    const slotsInLevel = 2 ** level;
     const x = ((posInLevel + 0.5) / slotsInLevel) * canvasWidth;
     const y = 36 + level * levelHeight;
 

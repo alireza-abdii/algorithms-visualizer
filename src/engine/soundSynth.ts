@@ -56,8 +56,7 @@ class HarmonicSoundSynth {
       return null;
     }
     if (!this.ctx) {
-      const AudioCtor =
-        window.AudioContext ?? (window as WindowWithWebkitAudio).webkitAudioContext;
+      const AudioCtor = window.AudioContext ?? (window as WindowWithWebkitAudio).webkitAudioContext;
       if (!AudioCtor) {
         return null;
       }
@@ -109,7 +108,9 @@ class HarmonicSoundSynth {
     if (next) {
       this.ensureContext();
     }
-    this.listeners.forEach((listener) => listener(next));
+    this.listeners.forEach((listener) => {
+      listener(next);
+    });
   }
 
   public toggle(): boolean {

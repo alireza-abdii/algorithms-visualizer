@@ -22,11 +22,7 @@ const FRAME_STATE_CLASSES: Record<SemanticVizState, string> = {
   eliminated: 'bg-viz-eliminated border-hairline text-muted opacity-50',
 };
 
-export function CallStackPanel({
-  payload,
-  playbackSpeed,
-  className,
-}: CallStackPanelProps) {
+export function CallStackPanel({ payload, playbackSpeed, className }: CallStackPanelProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const isMobile = useIsMobile();
   const transition = getPlaybackStepTransition(playbackSpeed, prefersReducedMotion);
@@ -56,9 +52,13 @@ export function CallStackPanel({
                   <motion.div
                     key={frame.id}
                     layout={!prefersReducedMotion}
-                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -10, scale: 0.97 }}
+                    initial={
+                      prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -10, scale: 0.97 }
+                    }
                     animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 10, scale: 0.97 }}
+                    exit={
+                      prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 10, scale: 0.97 }
+                    }
                     transition={transition}
                     style={{ marginLeft: `${indentPx}px` }}
                     className={cn(

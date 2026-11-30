@@ -1,4 +1,3 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   buildWeightedGraphLayout,
   canonicalEdgeKey,
@@ -9,6 +8,7 @@ import {
   SHORTEST_PATH_PRESETS,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   GraphTreePayload,
@@ -53,7 +53,9 @@ class DijkstraMinHeap {
     let idx = this.items.length - 1;
     while (idx > 0) {
       const parentIdx = Math.floor((idx - 1) / 2);
-      if ((this.items[idx]?.distance ?? Infinity) >= (this.items[parentIdx]?.distance ?? Infinity)) {
+      if (
+        (this.items[idx]?.distance ?? Infinity) >= (this.items[parentIdx]?.distance ?? Infinity)
+      ) {
         break;
       }
       const tmp = this.items[idx]!;
@@ -137,7 +139,13 @@ export function generateDijkstraSteps(
     }
     Object.assign(activeTreeEdges, edgeStates);
 
-    const decorated = decorateWeightedGraph(layout, distances, nodeStates, activeTreeEdges, visited);
+    const decorated = decorateWeightedGraph(
+      layout,
+      distances,
+      nodeStates,
+      activeTreeEdges,
+      visited
+    );
     return {
       kind: 'graph-tree',
       nodes: decorated.nodes,

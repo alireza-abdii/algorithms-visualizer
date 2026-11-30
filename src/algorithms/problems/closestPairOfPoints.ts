@@ -71,7 +71,8 @@ const CLOSEST_PAIR_PRESETS: readonly InputPreset<ClosestPairInput>[] = [
   {
     id: 'strip-winner',
     label: '2δ Strip Winner (8 points)',
-    description: 'Left/right halves have δ=6 each, but the closest pair crosses the split line at δ=2.',
+    description:
+      'Left/right halves have δ=6 each, but the closest pair crosses the split line at δ=2.',
     data: [
       { x: 4, y: 6 },
       { x: 10, y: 16 },
@@ -111,7 +112,10 @@ export function parseClosestPairInput(raw: string): ClosestPairInput | null {
   const parsed: RawPoint2D[] = [];
   for (const chunk of chunks) {
     const cleaned = chunk.replace(/[()[\]]/g, '').trim();
-    const coords = cleaned.split(/[,\s]+/).filter(Boolean).map(Number);
+    const coords = cleaned
+      .split(/[,\s]+/)
+      .filter(Boolean)
+      .map(Number);
     if (coords.length !== 2 || coords.some((c) => !Number.isFinite(c))) {
       return null;
     }
@@ -393,9 +397,7 @@ export function generateClosestPairSteps(
   const finalHighlights: Record<string, SemanticVizState> = {};
   for (const pt of sortedByX) {
     finalHighlights[pt.id] =
-      pt.id === finalResult.pair[0].id || pt.id === finalResult.pair[1].id
-        ? 'found'
-        : 'eliminated';
+      pt.id === finalResult.pair[0].id || pt.id === finalResult.pair[1].id ? 'found' : 'eliminated';
   }
 
   steps.push({

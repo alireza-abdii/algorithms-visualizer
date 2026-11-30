@@ -43,9 +43,7 @@ export function HashBucketStage({
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="mono">buckets = {payload.bucketCount}</Badge>
         <Badge variant="mono">entries = {entryCount}</Badge>
-        <Badge variant={highLoad ? 'compare' : 'found'}>
-          α = {loadFactor.toFixed(2)}
-        </Badge>
+        <Badge variant={highLoad ? 'compare' : 'found'}>α = {loadFactor.toFixed(2)}</Badge>
         {payload.hashFormula ? <Badge variant="active">{payload.hashFormula}</Badge> : null}
       </div>
 
@@ -65,9 +63,8 @@ export function HashBucketStage({
         </div>
       </div>
 
-      <div
+      <section
         tabIndex={0}
-        role="region"
         aria-label="Hash bucket chains"
         className="rounded-md bg-inset border border-hairline p-2.5 sm:p-3 space-y-2 overflow-x-auto"
       >
@@ -94,7 +91,11 @@ export function HashBucketStage({
                 [{slot.index}]
               </span>
 
-              <ArrowRight className="size-3.5 text-muted shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowRight
+                className="size-3.5 text-muted shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
 
               {slot.entries.length === 0 ? (
                 <span className="font-mono-tabular text-xs text-muted px-1">NULL</span>
@@ -141,7 +142,7 @@ export function HashBucketStage({
             </div>
           );
         })}
-      </div>
+      </section>
     </div>
   );
 }

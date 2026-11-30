@@ -110,8 +110,7 @@ function buildAvlPayload(
     const y = 40 + depth * 76;
     rank++;
 
-    const inferredImbalance: SemanticVizState | undefined =
-      Math.abs(bf) > 1 ? 'swap' : undefined;
+    const inferredImbalance: SemanticVizState | undefined = Math.abs(bf) > 1 ? 'swap' : undefined;
 
     nodes.push({
       id: node.id,
@@ -205,9 +204,7 @@ export function parseAvlCustomInput(raw: string): AvlInput | null {
   return { operations };
 }
 
-export function generateAvlSteps(
-  input: AvlInput
-): readonly VisualizationStep<GraphTreePayload>[] {
+export function generateAvlSteps(input: AvlInput): readonly VisualizationStep<GraphTreePayload>[] {
   const steps: VisualizationStep<GraphTreePayload>[] = [];
   let root: AvlNode | null = null;
   let nextUid = 0;
@@ -262,7 +259,12 @@ export function generateAvlSteps(
           highlights: { [node.id]: 'swap' },
           activeLines: [15, 16, 4, 5, 6],
           explanation: `LL Imbalance at ${node.value} (bf = +${bf}, left bf = ${leftBf}): perform Single Right Rotation.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'compare', valueNorm: normOf(node.value) },
         });
 
@@ -281,7 +283,12 @@ export function generateAvlSteps(
           highlights: { [promoted.id]: 'found' },
           activeLines: [7],
           explanation: `Right rotation complete: ${promoted.value} promoted with balanced heights.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'swap', valueNorm: normOf(promoted.value) },
         });
         return promoted;
@@ -297,7 +304,12 @@ export function generateAvlSteps(
           highlights: { [node.id]: 'swap' },
           activeLines: [17, 9, 10, 11],
           explanation: `LR Imbalance at ${node.value} (bf = +${bf}, left bf = ${leftBf}): Step 1/2 — Left Rotate left child ${leftChild?.value ?? ''}.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'compare', valueNorm: normOf(node.value) },
         });
 
@@ -317,7 +329,12 @@ export function generateAvlSteps(
           highlights: { [node.id]: 'pivot' },
           activeLines: [17, 4, 5, 6],
           explanation: `LR Step 2/2 — Now rotate ${node.value} Right to restore balance.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'swap', valueNorm: normOf(node.value) },
         });
 
@@ -336,7 +353,12 @@ export function generateAvlSteps(
           highlights: { [promoted.id]: 'found' },
           activeLines: [7],
           explanation: `LR double rotation complete: ${promoted.value} balanced between left and right subtrees.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'found', valueNorm: normOf(promoted.value) },
         });
         return promoted;
@@ -358,7 +380,12 @@ export function generateAvlSteps(
           highlights: { [node.id]: 'swap' },
           activeLines: [18, 9, 10, 11],
           explanation: `RR Imbalance at ${node.value} (bf = ${bf}, right bf = ${rightBf}): perform Single Left Rotation.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'compare', valueNorm: normOf(node.value) },
         });
 
@@ -377,7 +404,12 @@ export function generateAvlSteps(
           highlights: { [promoted.id]: 'found' },
           activeLines: [12],
           explanation: `Left rotation complete: ${promoted.value} promoted cleanly.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'swap', valueNorm: normOf(promoted.value) },
         });
         return promoted;
@@ -393,7 +425,12 @@ export function generateAvlSteps(
           highlights: { [node.id]: 'swap' },
           activeLines: [19, 4, 5, 6],
           explanation: `RL Imbalance at ${node.value} (bf = ${bf}, right bf = +${rightBf}): Step 1/2 — Right Rotate right child ${rightChild?.value ?? ''}.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'compare', valueNorm: normOf(node.value) },
         });
 
@@ -413,7 +450,12 @@ export function generateAvlSteps(
           highlights: { [node.id]: 'pivot' },
           activeLines: [19, 9, 10, 11],
           explanation: `RL Step 2/2 — Now rotate ${node.value} Left to restore AVL balance.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'swap', valueNorm: normOf(node.value) },
         });
 
@@ -432,7 +474,12 @@ export function generateAvlSteps(
           highlights: { [promoted.id]: 'found' },
           activeLines: [12],
           explanation: `RL double rotation complete: ${promoted.value} balanced between children.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'found', valueNorm: normOf(promoted.value) },
         });
         return promoted;
@@ -471,15 +518,25 @@ export function generateAvlSteps(
           assignToParent(created);
           steps.push({
             id: stepId++,
-            payload: buildAvlPayload(root, { [created.id]: 'active' }, {}, {
-              op: `insert(${val})`,
-              height: h(root),
-              nodes: countNodes(root),
-            }),
+            payload: buildAvlPayload(
+              root,
+              { [created.id]: 'active' },
+              {},
+              {
+                op: `insert(${val})`,
+                height: h(root),
+                nodes: countNodes(root),
+              }
+            ),
             highlights: { [created.id]: 'active' },
             activeLines: [23],
             explanation: `Insert ${val} (height = 1, bf = 0); unwind recursion checking balance factors.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
             soundEvent: { type: 'compare', valueNorm: normOf(val) },
           });
           return created;
@@ -505,14 +562,24 @@ export function generateAvlSteps(
         } else {
           steps.push({
             id: stepId++,
-            payload: buildAvlPayload(root, { [node.id]: 'pivot' }, {}, {
-              op: `insert(${val})`,
-              status: 'duplicate skipped',
-            }),
+            payload: buildAvlPayload(
+              root,
+              { [node.id]: 'pivot' },
+              {},
+              {
+                op: `insert(${val})`,
+                status: 'duplicate skipped',
+              }
+            ),
             highlights: { [node.id]: 'pivot' },
             activeLines: [24, 25],
             explanation: `${val} already exists in AVL tree.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
           });
           return node;
         }
@@ -548,7 +615,12 @@ export function generateAvlSteps(
             highlights: { [curr.id]: 'found' },
             activeLines: [2],
             explanation: `search(${val}): guaranteed O(log n) lookup matched ${val} at depth ${depth}.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
             soundEvent: { type: 'found', valueNorm: normOf(val) },
           });
           break;
@@ -564,7 +636,12 @@ export function generateAvlSteps(
           highlights: { [curr.id]: 'compare' },
           activeLines: [2],
           explanation: `${val} ${goLeft ? '<' : '>'} ${curr.value} — follow ${goLeft ? 'left' : 'right'} branch.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'compare', valueNorm: normOf(curr.value) },
         });
         const nextNode: AvlNode | null = goLeft ? curr.left : curr.right;
@@ -622,14 +699,24 @@ export function generateAvlSteps(
             swaps++;
             steps.push({
               id: stepId++,
-              payload: buildAvlPayload(root, {}, {}, {
-                op: `delete(${target})`,
-                nodes: countNodes(root),
-              }),
+              payload: buildAvlPayload(
+                root,
+                {},
+                {},
+                {
+                  op: `delete(${target})`,
+                  nodes: countNodes(root),
+                }
+              ),
               highlights: {},
               activeLines: [26],
               explanation: `Removed ${node.value}; unwinding ancestors to check AVL balance factors.`,
-              metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+              metrics: createMetricSnapshot({
+                comparisons,
+                swaps,
+                recursionDepth: depth,
+                steps: stepId,
+              }),
               soundEvent: { type: 'swap', valueNorm: normOf(target) },
             });
             return replacement;
@@ -707,13 +794,15 @@ export const avlTreeDefinition: AlgorithmDefinition<AvlInput, GraphTreePayload> 
     {
       id: 'all-four-rotations',
       label: 'All 4 Rotations (LL, RR, RL, LR)',
-      description: 'Seven carefully ordered inserts (30,20,10,40,50,35,15) triggering every rotation case.',
+      description:
+        'Seven carefully ordered inserts (30,20,10,40,50,35,15) triggering every rotation case.',
       data: DEFAULT_INPUT,
     },
     {
       id: 'ascending-balance',
       label: 'Ascending Keys (Self-Balancing)',
-      description: 'Sorted sequence 10..70 continuously rebalances via RR Left Rotations to O(log n) height.',
+      description:
+        'Sorted sequence 10..70 continuously rebalances via RR Left Rotations to O(log n) height.',
       data: {
         operations: [10, 20, 30, 40, 50, 60, 70].map((value) => ({ op: 'insert' as const, value })),
       },

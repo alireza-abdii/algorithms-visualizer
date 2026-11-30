@@ -1,4 +1,3 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   buildWeightedGraphLayout,
   canonicalEdgeKey,
@@ -8,6 +7,7 @@ import {
   REPO_DIAMOND_GRAPH_INPUT,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   GraphTreePayload,
@@ -48,7 +48,8 @@ const BELLMAN_FORD_PRESETS: readonly InputPreset<WeightedGraphInput>[] = [
   {
     id: 'negative-edges-valid',
     label: 'Negative Edges (No Cycle)',
-    description: 'Directed DAG with negative edge C→B (-3); Dijkstra fails here, Bellman-Ford finds optimal path.',
+    description:
+      'Directed DAG with negative edge C→B (-3); Dijkstra fails here, Bellman-Ford finds optimal path.',
     data: {
       adjacency: {
         A: { B: 4, C: 5 },

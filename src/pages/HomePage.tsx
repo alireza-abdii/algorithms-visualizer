@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -17,6 +16,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ALGORITHM_CATEGORIES,
@@ -234,7 +234,11 @@ export function HomePage() {
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             <motion.div {...enterProps(0)}>
               <div className="inline-flex items-center gap-2 rounded-pill bg-elevated px-2.5 sm:px-3 py-1 border border-hairline max-w-full">
-                <Sparkles className="size-3.5 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <Sparkles
+                  className="size-3.5 text-accent shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <span className="font-mono-tabular text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-accent truncate">
                   3 Tracks · 10 Domains · {ALGORITHM_REGISTRY.length} Visualizers
                 </span>
@@ -251,11 +255,15 @@ export function HomePage() {
                   alireza-abdii/algorithms-with-js
                 </code>{' '}
                 ({repoCount} original implementations) plus {addedCount} essential computer science
-                pillars—organized by foundational structures, domain mechanics, and design paradigms.
+                pillars—organized by foundational structures, domain mechanics, and design
+                paradigms.
               </p>
             </motion.div>
 
-            <motion.div {...enterProps(0.085)} className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
+            <motion.div
+              {...enterProps(0.085)}
+              className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5"
+            >
               <Button asChild variant="primary" size="lg" className="col-span-2 sm:col-span-1">
                 <Link to="/category/data-structures">
                   Start Track I: Foundations
@@ -280,7 +288,11 @@ export function HomePage() {
                   value: String(ALGORITHM_REGISTRY.length),
                   tone: 'text-primary',
                 },
-                { label: 'CS Domains', value: String(ALGORITHM_CATEGORIES.length), tone: 'text-viz-active' },
+                {
+                  label: 'CS Domains',
+                  value: String(ALGORITHM_CATEGORIES.length),
+                  tone: 'text-viz-active',
+                },
                 { label: 'From Repo', value: String(repoCount), tone: 'text-viz-found' },
                 { label: 'Stage Renderers', value: '13', tone: 'text-viz-pivot' },
               ].map((stat) => (
@@ -291,7 +303,12 @@ export function HomePage() {
                   <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
                     {stat.label}
                   </div>
-                  <div className={cn('font-mono-tabular text-base sm:text-lg font-bold mt-0.5', stat.tone)}>
+                  <div
+                    className={cn(
+                      'font-mono-tabular text-base sm:text-lg font-bold mt-0.5',
+                      stat.tone
+                    )}
+                  >
                     {stat.value}
                   </div>
                 </div>
@@ -326,7 +343,10 @@ export function HomePage() {
                 { val: 55, h: '94%', cls: 'bg-viz-active' },
                 { val: 24, h: '56%', cls: 'bg-viz-default' },
               ].map((bar, idx) => (
-                <div key={idx} className="flex-1 flex flex-col items-center justify-end gap-1 h-full">
+                <div
+                  key={idx}
+                  className="flex-1 flex flex-col items-center justify-end gap-1 h-full"
+                >
                   <span className="font-mono-tabular text-[10px] text-secondary">{bar.val}</span>
                   <span style={{ height: bar.h }} className={cn('w-full rounded-t-sm', bar.cls)} />
                 </div>
@@ -433,7 +453,10 @@ export function HomePage() {
         })}
       </div>
 
-      <section aria-labelledby="catalog-explorer-heading" className="studio-card p-4 sm:p-6 space-y-4">
+      <section
+        aria-labelledby="catalog-explorer-heading"
+        className="studio-card p-4 sm:p-6 space-y-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
           <div className="flex items-center gap-2">
             <Binary className="size-4 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -464,10 +487,9 @@ export function HomePage() {
         </div>
 
         <div className="space-y-2.5">
-          <div
-            role="group"
+          <fieldset
             aria-label="Filter by algorithmic paradigm"
-            className="scroll-rail sm:flex-wrap items-center gap-1.5"
+            className="scroll-rail sm:flex-wrap items-center gap-1.5 border-0 p-0 m-0 min-w-0"
           >
             {PARADIGM_FILTER_OPTIONS.map((pOpt) => (
               <button
@@ -484,13 +506,12 @@ export function HomePage() {
                 {pOpt === 'all' ? 'All Paradigms' : pOpt}
               </button>
             ))}
-          </div>
+          </fieldset>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 pt-1">
-            <div
-              role="group"
+            <fieldset
               aria-label="Filter by time complexity"
-              className="scroll-rail sm:flex-wrap items-center gap-1.5"
+              className="scroll-rail sm:flex-wrap items-center gap-1.5 border-0 p-0 m-0 min-w-0"
             >
               {COMPLEXITY_FILTERS.map((tier) => (
                 <button
@@ -507,7 +528,7 @@ export function HomePage() {
                   {tier.label}
                 </button>
               ))}
-            </div>
+            </fieldset>
 
             <div className="flex items-center gap-1 rounded-pill bg-inset p-0.5 border border-hairline w-full sm:w-auto">
               {(

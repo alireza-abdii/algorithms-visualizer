@@ -63,9 +63,8 @@ export function PathfindingGridStage({
         <Badge variant="default">walls: {wallCount}</Badge>
       </div>
 
-      <div
+      <section
         tabIndex={0}
-        role="region"
         aria-label="Pathfinding grid stage"
         className="@container/path rounded-md bg-inset border border-hairline p-2.5 sm:p-4 overflow-x-auto"
       >
@@ -83,7 +82,7 @@ export function PathfindingGridStage({
               return (
                 <div
                   key={key}
-                  aria-label={`Wall at row ${cell.row} column ${cell.col}`}
+                  title={`Wall at row ${cell.row} column ${cell.col}`}
                   className="h-8 sm:h-12 md:h-13 rounded-sm border border-strong bg-primary/80 dark:bg-elevated flex items-center justify-center"
                 >
                   <span className="hidden @[420px]/path:inline font-mono-tabular text-[9px] uppercase tracking-wider text-canvas/70 dark:text-muted select-none">
@@ -95,7 +94,8 @@ export function PathfindingGridStage({
 
             const isHighlighted = state === 'compare' || state === 'found';
             const targetScale = prefersReducedMotion ? 1 : isHighlighted ? 1.04 : 1;
-            const isStart = cell.g === 0 && (state === 'sorted' || state === 'found' || state === 'active');
+            const isStart =
+              cell.g === 0 && (state === 'sorted' || state === 'found' || state === 'active');
             const isGoal = cell.h === 0 && (state === 'pivot' || state === 'found');
 
             return (
@@ -131,7 +131,7 @@ export function PathfindingGridStage({
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

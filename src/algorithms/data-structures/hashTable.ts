@@ -355,7 +355,8 @@ export const hashTableDefinition: AlgorithmDefinition<HashTableInput, HashBucket
     {
       id: 'collision-chain',
       label: 'Bucket 6 Collision Chain',
-      description: 'Keys "dog", "cab", and "cap" all hash to bucket [6] mod 7, demonstrating chaining lookup & remove.',
+      description:
+        'Keys "dog", "cab", and "cap" all hash to bucket [6] mod 7, demonstrating chaining lookup & remove.',
       data: DEFAULT_INPUT,
     },
     {

@@ -1,13 +1,9 @@
-import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import type {
-  PointerMarker,
-  SemanticVizState,
-  StringPatternPayload,
-} from '@/types/visualization';
+import type { PointerMarker, SemanticVizState, StringPatternPayload } from '@/types/visualization';
 
 export interface StringPatternStageProps {
   payload: StringPatternPayload;
@@ -113,9 +109,7 @@ export function StringPatternStage({
         {hashInfo ? (
           <>
             <Badge variant="mono">pHash = {hashInfo.patternHash}</Badge>
-            <Badge
-              variant={hashInfo.patternHash === hashInfo.windowHash ? 'found' : 'compare'}
-            >
+            <Badge variant={hashInfo.patternHash === hashInfo.windowHash ? 'found' : 'compare'}>
               tHash = {hashInfo.windowHash}
             </Badge>
             <Badge variant="default">mod {hashInfo.modulus}</Badge>
@@ -126,10 +120,9 @@ export function StringPatternStage({
         ) : null}
       </div>
 
-      <div
+      <section
         ref={scrollContainerRef}
         tabIndex={0}
-        role="region"
         aria-label="String alignment track"
         className="rounded-md bg-inset border border-hairline px-3 py-4 sm:px-4 sm:py-5 overflow-x-auto space-y-3"
       >
@@ -143,12 +136,11 @@ export function StringPatternStage({
               const explicit = highlights[idx];
               const state = explicit ?? (isCellInsideMatch(idx) ? 'sorted' : 'default');
               const inZBox = zBox !== undefined && idx >= zBox[0] && idx <= zBox[1];
-              const targetScale =
-                prefersReducedMotion
-                  ? 1
-                  : state === 'compare' || state === 'found' || state === 'swap'
-                    ? 1.05
-                    : 1;
+              const targetScale = prefersReducedMotion
+                ? 1
+                : state === 'compare' || state === 'found' || state === 'swap'
+                  ? 1.05
+                  : 1;
 
               return (
                 <div key={idx} className="w-8 sm:w-9 flex flex-col items-center gap-1">
@@ -185,7 +177,13 @@ export function StringPatternStage({
                   <div key={`p-${pIdx}`} className="w-8 sm:w-9 flex flex-col items-center gap-1">
                     <motion.div
                       initial={false}
-                      animate={{ scale: prefersReducedMotion ? 1 : state === 'compare' || state === 'found' ? 1.05 : 1 }}
+                      animate={{
+                        scale: prefersReducedMotion
+                          ? 1
+                          : state === 'compare' || state === 'found'
+                            ? 1.05
+                            : 1,
+                      }}
                       transition={transition}
                       className={cn(
                         'w-8 h-8 sm:w-9 sm:h-9 rounded-sm border flex items-center justify-center font-mono-tabular text-xs sm:text-sm font-semibold will-change-transform',
@@ -208,7 +206,10 @@ export function StringPatternStage({
               {textChars.map((_, idx) => {
                 const colPointers = pointerMap.get(idx);
                 return (
-                  <div key={`ptr-${idx}`} className="w-8 sm:w-9 min-h-5 flex flex-col items-center gap-0.5">
+                  <div
+                    key={`ptr-${idx}`}
+                    className="w-8 sm:w-9 min-h-5 flex flex-col items-center gap-0.5"
+                  >
                     {colPointers?.map((pointer) => (
                       <span
                         key={pointer.id}
@@ -226,7 +227,7 @@ export function StringPatternStage({
             </div>
           ) : null}
         </div>
-      </div>
+      </section>
 
       {payload.auxiliaryArray && payload.auxiliaryArray.length > 0 ? (
         <div className="rounded-md bg-surface border border-hairline p-3 space-y-2">
@@ -245,7 +246,8 @@ export function StringPatternStage({
                     CHAR_STATE_CLASSES[auxState]
                   )}
                 >
-                  {patChar !== undefined && payload.auxiliaryArray!.length === patternChars.length ? (
+                  {patChar !== undefined &&
+                  payload.auxiliaryArray!.length === patternChars.length ? (
                     <span className="text-[10px] text-muted">{patChar}</span>
                   ) : null}
                   <span className="text-xs font-semibold">{val}</span>

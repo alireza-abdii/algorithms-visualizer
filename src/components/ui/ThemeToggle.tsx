@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
-import { THEME_LABELS, useTheme, type StudioTheme } from '@/providers/ThemeProvider';
+import { type StudioTheme, THEME_LABELS, useTheme } from '@/providers/ThemeProvider';
 
 const OPTIONS: readonly { id: StudioTheme; label: string; shortLabel: string }[] = [
   { id: 'dark', label: THEME_LABELS.dark, shortLabel: 'Obsidian' },
@@ -10,10 +10,9 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div
-      role="group"
+    <fieldset
       aria-label="Theme switcher"
-      className="inline-flex items-center gap-0.5 sm:gap-1 rounded-pill bg-inset p-0.5 sm:p-1 border border-hairline shrink-0"
+      className="inline-flex items-center gap-0.5 sm:gap-1 rounded-pill bg-inset p-0.5 sm:p-1 border border-hairline shrink-0 m-0 min-w-0"
     >
       {OPTIONS.map((option) => {
         const isActive = theme === option.id;
@@ -40,6 +39,6 @@ export function ThemeToggle() {
           </button>
         );
       })}
-    </div>
+    </fieldset>
   );
 }

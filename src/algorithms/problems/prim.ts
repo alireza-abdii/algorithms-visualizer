@@ -1,4 +1,3 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   buildWeightedGraphLayout,
   canonicalEdgeKey,
@@ -7,6 +6,7 @@ import {
   REPO_DIAMOND_GRAPH_INPUT,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   GraphTreePayload,
@@ -156,9 +156,7 @@ export function generatePrimSteps(
     for (const id of nodeIds) {
       const kVal = key[id] ?? Infinity;
       const pVal = parent[id];
-      distTable[id] = Number.isFinite(kVal)
-        ? `${kVal}${pVal ? `←${pVal}` : ''}`
-        : '∞';
+      distTable[id] = Number.isFinite(kVal) ? `${kVal}${pVal ? `←${pVal}` : ''}` : '∞';
     }
 
     return {
@@ -167,7 +165,9 @@ export function generatePrimSteps(
       edges,
       directed: false,
       weighted: true,
-      backingArray: nodeIds.map((id) => `${id}: ${inMST[id] ? 'IN' : 'out'}(k=${Number.isFinite(key[id]) ? key[id] : '∞'})`),
+      backingArray: nodeIds.map(
+        (id) => `${id}: ${inMST[id] ? 'IN' : 'out'}(k=${Number.isFinite(key[id]) ? key[id] : '∞'})`
+      ),
       auxiliaryQueueOrStack: [...mstOrder],
       auxiliaryLabel: 'Settled MST Cut Vertices (inMST)',
       distanceTable: distTable,
@@ -208,10 +208,7 @@ export function generatePrimSteps(
 
     steps.push({
       id: stepId++,
-      payload: makePayload(
-        { [u]: 'found' },
-        addedEdgeId ? { [addedEdgeId]: 'found' } : {}
-      ),
+      payload: makePayload({ [u]: 'found' }, addedEdgeId ? { [addedEdgeId]: 'found' } : {}),
       highlights: { [u]: 'found' },
       activeLines: [7, 9],
       explanation: addedEdgeId
@@ -236,10 +233,7 @@ export function generatePrimSteps(
 
         steps.push({
           id: stepId++,
-          payload: makePayload(
-            { [u]: 'pivot', [v]: 'active' },
-            { [edgeId]: 'active' }
-          ),
+          payload: makePayload({ [u]: 'pivot', [v]: 'active' }, { [edgeId]: 'active' }),
           highlights: { [u]: 'pivot', [v]: 'active' },
           activeLines: [12, 13, 14],
           explanation: `Cut edge ${u}–${v} (w=${weight}) < key["${v}"] (${Number.isFinite(oldKey) ? oldKey : '∞'}) → update key["${v}"] = ${weight}, parent["${v}"] = "${u}".`,
@@ -249,10 +243,7 @@ export function generatePrimSteps(
       } else {
         steps.push({
           id: stepId++,
-          payload: makePayload(
-            { [u]: 'pivot', [v]: 'compare' },
-            { [edgeId]: 'compare' }
-          ),
+          payload: makePayload({ [u]: 'pivot', [v]: 'compare' }, { [edgeId]: 'compare' }),
           highlights: { [u]: 'pivot', [v]: 'compare' },
           activeLines: [12],
           explanation: `Cut edge ${u}–${v} (w=${weight}) >= existing key["${v}"] (${oldKey}) — keep current lighter candidate.`,

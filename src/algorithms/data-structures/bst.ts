@@ -192,9 +192,7 @@ export function parseBstCustomInput(raw: string): BstInput | null {
   return { operations };
 }
 
-export function generateBstSteps(
-  input: BstInput
-): readonly VisualizationStep<GraphTreePayload>[] {
+export function generateBstSteps(input: BstInput): readonly VisualizationStep<GraphTreePayload>[] {
   const steps: VisualizationStep<GraphTreePayload>[] = [];
   let root: BstNode | null = null;
   let nextUid = 0;
@@ -206,7 +204,10 @@ export function generateBstSteps(
 
   steps.push({
     id: stepId++,
-    payload: buildBstGraphPayload(null, {}, {}, {}, undefined, undefined, { root: 'null', nodes: 0 }),
+    payload: buildBstGraphPayload(null, {}, {}, {}, undefined, undefined, {
+      root: 'null',
+      nodes: 0,
+    }),
     highlights: {},
     activeLines: [1],
     explanation: 'Initialize empty Binary Search Tree (root = null).',
@@ -247,10 +248,18 @@ export function generateBstSteps(
         if (val === curr.value) {
           steps.push({
             id: stepId++,
-            payload: buildBstGraphPayload(root, { [curr.id]: 'pivot' }, edgeStates, {}, undefined, undefined, {
-              op: `insert(${val})`,
-              status: 'duplicate skipped',
-            }),
+            payload: buildBstGraphPayload(
+              root,
+              { [curr.id]: 'pivot' },
+              edgeStates,
+              {},
+              undefined,
+              undefined,
+              {
+                op: `insert(${val})`,
+                status: 'duplicate skipped',
+              }
+            ),
             highlights: { [curr.id]: 'pivot' },
             activeLines: [4, 5],
             explanation: `${val} === node ${curr.value}: duplicate keys skipped in standard BST.`,
@@ -262,10 +271,18 @@ export function generateBstSteps(
         const goLeft: boolean = val < curr.value;
         steps.push({
           id: stepId++,
-          payload: buildBstGraphPayload(root, { [curr.id]: 'compare' }, edgeStates, {}, undefined, undefined, {
-            comparing: `${val} ${goLeft ? '<' : '>'} ${curr.value}`,
-            branch: goLeft ? 'left' : 'right',
-          }),
+          payload: buildBstGraphPayload(
+            root,
+            { [curr.id]: 'compare' },
+            edgeStates,
+            {},
+            undefined,
+            undefined,
+            {
+              comparing: `${val} ${goLeft ? '<' : '>'} ${curr.value}`,
+              branch: goLeft ? 'left' : 'right',
+            }
+          ),
           highlights: { [curr.id]: 'compare' },
           activeLines: goLeft ? [4] : [5],
           explanation: `${val} ${goLeft ? '<' : '>'} ${curr.value} — descend ${goLeft ? 'left' : 'right'} child.`,
@@ -299,7 +316,11 @@ export function generateBstSteps(
             highlights: { [inserted.id]: 'found' },
             activeLines: [3],
             explanation: `Attach new leaf ${val} as ${goLeft ? 'left' : 'right'} child of ${curr.value}.`,
-            metrics: createMetricSnapshot({ comparisons, recursionDepth: depth + 1, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              recursionDepth: depth + 1,
+              steps: stepId,
+            }),
             soundEvent: { type: 'swap', valueNorm: normOf(val) },
           });
           break;
@@ -339,10 +360,18 @@ export function generateBstSteps(
         const goLeft: boolean = val < curr.value;
         steps.push({
           id: stepId++,
-          payload: buildBstGraphPayload(root, { [curr.id]: 'compare' }, edgeStates, {}, undefined, undefined, {
-            search: val,
-            probe: curr.value,
-          }),
+          payload: buildBstGraphPayload(
+            root,
+            { [curr.id]: 'compare' },
+            edgeStates,
+            {},
+            undefined,
+            undefined,
+            {
+              search: val,
+              probe: curr.value,
+            }
+          ),
           highlights: { [curr.id]: 'compare' },
           activeLines: [10],
           explanation: `${val} ${goLeft ? '<' : '>'} ${curr.value} — follow ${goLeft ? 'left' : 'right'} subtree.`,
@@ -374,7 +403,11 @@ export function generateBstSteps(
     } else if (operation.op === 'delete') {
       const val = operation.value;
 
-      function deleteRecursive(node: BstNode | null, target: number, depth: number): BstNode | null {
+      function deleteRecursive(
+        node: BstNode | null,
+        target: number,
+        depth: number
+      ): BstNode | null {
         if (!node) {
           steps.push({
             id: stepId++,
@@ -385,7 +418,12 @@ export function generateBstSteps(
             highlights: {},
             activeLines: [13],
             explanation: `delete(${target}): reached null — key not present in tree.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
           });
           return null;
         }
@@ -394,14 +432,27 @@ export function generateBstSteps(
         if (target < node.value) {
           steps.push({
             id: stepId++,
-            payload: buildBstGraphPayload(root, { [node.id]: 'compare' }, {}, {}, undefined, undefined, {
-              delete: target,
-              at: node.value,
-            }),
+            payload: buildBstGraphPayload(
+              root,
+              { [node.id]: 'compare' },
+              {},
+              {},
+              undefined,
+              undefined,
+              {
+                delete: target,
+                at: node.value,
+              }
+            ),
             highlights: { [node.id]: 'compare' },
             activeLines: [14],
             explanation: `${target} < ${node.value} — search left child for deletion.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
             soundEvent: { type: 'compare', valueNorm: normOf(node.value) },
           });
           node.left = deleteRecursive(node.left, target, depth + 1);
@@ -411,14 +462,27 @@ export function generateBstSteps(
         if (target > node.value) {
           steps.push({
             id: stepId++,
-            payload: buildBstGraphPayload(root, { [node.id]: 'compare' }, {}, {}, undefined, undefined, {
-              delete: target,
-              at: node.value,
-            }),
+            payload: buildBstGraphPayload(
+              root,
+              { [node.id]: 'compare' },
+              {},
+              {},
+              undefined,
+              undefined,
+              {
+                delete: target,
+                at: node.value,
+              }
+            ),
             highlights: { [node.id]: 'compare' },
             activeLines: [15],
             explanation: `${target} > ${node.value} — search right child for deletion.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
             soundEvent: { type: 'compare', valueNorm: normOf(node.value) },
           });
           node.right = deleteRecursive(node.right, target, depth + 1);
@@ -429,14 +493,27 @@ export function generateBstSteps(
         if (!node.left && !node.right) {
           steps.push({
             id: stepId++,
-            payload: buildBstGraphPayload(root, { [node.id]: 'swap' }, {}, { [node.id]: 'leaf' }, undefined, undefined, {
-              case: 'Leaf removal',
-              target: node.value,
-            }),
+            payload: buildBstGraphPayload(
+              root,
+              { [node.id]: 'swap' },
+              {},
+              { [node.id]: 'leaf' },
+              undefined,
+              undefined,
+              {
+                case: 'Leaf removal',
+                target: node.value,
+              }
+            ),
             highlights: { [node.id]: 'swap' },
             activeLines: [16],
             explanation: `Case 1 (Leaf): ${node.value} has no children — unlink directly.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
             soundEvent: { type: 'swap', valueNorm: normOf(node.value) },
           });
           swaps++;
@@ -462,7 +539,12 @@ export function generateBstSteps(
             highlights: { [node.id]: 'swap' },
             activeLines: node.left ? [17] : [16],
             explanation: `Case 2 (Single Child): promote child ${soleChild?.value ?? 'null'} in place of ${node.value}.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              recursionDepth: depth,
+              steps: stepId,
+            }),
             soundEvent: { type: 'swap', valueNorm: normOf(node.value) },
           });
           swaps++;
@@ -490,7 +572,12 @@ export function generateBstSteps(
           highlights: { [node.id]: 'swap', [succ.id]: 'pivot' },
           activeLines: [18],
           explanation: `Case 3 (Two Children): locate inorder successor min(right) = ${succ.value}, copy value into node, then remove successor.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, recursionDepth: depth, steps: stepId }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            recursionDepth: depth,
+            steps: stepId,
+          }),
           soundEvent: { type: 'found', valueNorm: normOf(succ.value) },
         });
 
@@ -589,7 +676,10 @@ export function generateBstSteps(
       root = null;
       steps.push({
         id: stepId++,
-        payload: buildBstGraphPayload(null, {}, {}, {}, undefined, undefined, { root: 'null', nodes: 0 }),
+        payload: buildBstGraphPayload(null, {}, {}, {}, undefined, undefined, {
+          root: 'null',
+          nodes: 0,
+        }),
         highlights: {},
         activeLines: [1],
         explanation: 'clear(): reset BST root = null.',
@@ -623,7 +713,8 @@ export const bstDefinition: AlgorithmDefinition<BstInput, GraphTreePayload> = {
     {
       id: 'balanced-delete',
       label: '3-Case Delete & Inorder',
-      description: 'Builds a 7-node balanced BST, removes root 40 via successor 50, and verifies sorted Inorder.',
+      description:
+        'Builds a 7-node balanced BST, removes root 40 via successor 50, and verifies sorted Inorder.',
       data: DEFAULT_INPUT,
     },
     {

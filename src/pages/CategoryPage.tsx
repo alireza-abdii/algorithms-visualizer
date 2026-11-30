@@ -1,12 +1,5 @@
+import { ArrowLeft, ArrowRight, Compass, FileCode2, Layers, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Compass,
-  FileCode2,
-  Layers,
-  Search,
-} from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ALGORITHM_CATEGORIES, getAlgorithmsByCategory } from '@/algorithms/registry';
 import { SpotlightBentoCard } from '@/components/hub/SpotlightBentoCard';
@@ -93,7 +86,11 @@ export function CategoryPage() {
           </h1>
           <p className="text-sm text-secondary max-w-3xl leading-relaxed">{meta.description}</p>
           <div className="inline-flex items-center gap-1.5 font-mono-tabular text-xs text-muted pt-1">
-            <Layers className="size-3.5 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <Layers
+              className="size-3.5 text-accent shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>Primary Stages: {meta.primaryStages}</span>
           </div>
         </div>

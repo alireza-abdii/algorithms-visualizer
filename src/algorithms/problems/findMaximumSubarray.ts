@@ -75,9 +75,10 @@ const MAX_SUBARRAY_PRESETS: readonly InputPreset<MaxSubarrayInput>[] = [
     id: 'crossing-winner',
     label: 'Crossing Midpoint Slice',
     description: 'Demonstrates a maximum slice [3..5] or [0..5] spanning right across the split.',
-    data: [3, -1, 4, 5, -2, 6, -7, 2].length > 0
-      ? { values: [3, -1, 4, 5, -2, 6, -7, 2], mode: 'divide-and-conquer' }
-      : DEFAULT_INPUT,
+    data:
+      [3, -1, 4, 5, -2, 6, -7, 2].length > 0
+        ? { values: [3, -1, 4, 5, -2, 6, -7, 2], mode: 'divide-and-conquer' }
+        : DEFAULT_INPUT,
   },
   {
     id: 'all-negative',
@@ -311,7 +312,12 @@ export function generateMaxSubarraySteps(
         ],
         activeLines: improved ? [4, 5, 6] : [4, 5],
         explanation: `Cross-left scan i=${i}: running sum = ${sum}; best left prefix sum = ${leftSum} starting at ${maxLeft}.`,
-        metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId, recursionDepth }),
+        metrics: createMetricSnapshot({
+          comparisons,
+          arrayAccesses,
+          steps: stepId,
+          recursionDepth,
+        }),
         soundEvent: { type: improved ? 'found' : 'compare', valueNorm: 0.45 },
       });
     }
@@ -355,7 +361,12 @@ export function generateMaxSubarraySteps(
         ],
         activeLines: improved ? [9, 10, 11] : [9, 10],
         explanation: `Cross-right scan j=${j}: running sum = ${sum}; best right sum = ${rightSum} ending at ${maxRight} (combined cross = ${leftSum + rightSum}).`,
-        metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId, recursionDepth }),
+        metrics: createMetricSnapshot({
+          comparisons,
+          arrayAccesses,
+          steps: stepId,
+          recursionDepth,
+        }),
         soundEvent: { type: improved ? 'found' : 'compare', valueNorm: 0.6 },
       });
     }
@@ -380,7 +391,12 @@ export function generateMaxSubarraySteps(
         pointers: [{ id: 'leaf', label: `[${low}]=${val}`, index: low, tone: 'found' }],
         activeLines: [16],
         explanation: `Base case low === high === ${low}: single-element subarray sum = ${val}.`,
-        metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId, recursionDepth }),
+        metrics: createMetricSnapshot({
+          comparisons,
+          arrayAccesses,
+          steps: stepId,
+          recursionDepth,
+        }),
       });
       recursionDepth--;
       return { maxLeft: low, maxRight: high, sum: val };
@@ -476,48 +492,46 @@ export function generateMaxSubarraySteps(
   return steps;
 }
 
-export const findMaximumSubarrayDefinition: AlgorithmDefinition<
-  MaxSubarrayInput,
-  ArrayBarPayload
-> = {
-  id: 'P21',
-  slug: 'maximum-subarray',
-  name: 'Maximum Subarray',
-  category: 'divide-and-conquer',
-  subcategory: 'Divide & Conquer & Matrix Algebra',
-  paradigm: 'Divide & Conquer',
-  source: 'repo',
-  repoPath: 'Problems/Find-Maximum-Subarray.js',
-  stageType: 'array-bars',
-  summary:
-    'Finds the contiguous slice with largest sum using Divide & Conquer (plus Kadane O(n) toggle).',
-  complexity: {
-    timeBest: 'O(n)',
-    timeAverage: 'O(n log n)',
-    timeWorst: 'O(n log n)',
-    space: 'O(log n)',
-  },
-  code: MAX_SUBARRAY_CODE,
-  defaultInput: DEFAULT_INPUT,
-  presets: MAX_SUBARRAY_PRESETS,
-  parseCustomInput: parseMaxSubarrayInput,
-  createRandomInput: (): MaxSubarrayInput => ({
-    values: Array.from({ length: 9 }, () => Math.floor(Math.random() * 19) - 7),
-    mode: Math.random() < 0.5 ? 'divide-and-conquer' : 'kadane',
-  }),
-  interactiveOps: [
-    {
-      id: 'mode-dnc',
-      label: 'Mode: Divide & Conquer',
-      variant: 'primary',
-      apply: (current) => ({ ...current, mode: 'divide-and-conquer' }),
+export const findMaximumSubarrayDefinition: AlgorithmDefinition<MaxSubarrayInput, ArrayBarPayload> =
+  {
+    id: 'P21',
+    slug: 'maximum-subarray',
+    name: 'Maximum Subarray',
+    category: 'divide-and-conquer',
+    subcategory: 'Divide & Conquer & Matrix Algebra',
+    paradigm: 'Divide & Conquer',
+    source: 'repo',
+    repoPath: 'Problems/Find-Maximum-Subarray.js',
+    stageType: 'array-bars',
+    summary:
+      'Finds the contiguous slice with largest sum using Divide & Conquer (plus Kadane O(n) toggle).',
+    complexity: {
+      timeBest: 'O(n)',
+      timeAverage: 'O(n log n)',
+      timeWorst: 'O(n log n)',
+      space: 'O(log n)',
     },
-    {
-      id: 'mode-kadane',
-      label: 'Mode: Kadane O(n)',
-      variant: 'outline',
-      apply: (current) => ({ ...current, mode: 'kadane' }),
-    },
-  ],
-  generateSteps: generateMaxSubarraySteps,
-};
+    code: MAX_SUBARRAY_CODE,
+    defaultInput: DEFAULT_INPUT,
+    presets: MAX_SUBARRAY_PRESETS,
+    parseCustomInput: parseMaxSubarrayInput,
+    createRandomInput: (): MaxSubarrayInput => ({
+      values: Array.from({ length: 9 }, () => Math.floor(Math.random() * 19) - 7),
+      mode: Math.random() < 0.5 ? 'divide-and-conquer' : 'kadane',
+    }),
+    interactiveOps: [
+      {
+        id: 'mode-dnc',
+        label: 'Mode: Divide & Conquer',
+        variant: 'primary',
+        apply: (current) => ({ ...current, mode: 'divide-and-conquer' }),
+      },
+      {
+        id: 'mode-kadane',
+        label: 'Mode: Kadane O(n)',
+        variant: 'outline',
+        apply: (current) => ({ ...current, mode: 'kadane' }),
+      },
+    ],
+    generateSteps: generateMaxSubarraySteps,
+  };

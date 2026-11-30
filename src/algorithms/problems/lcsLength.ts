@@ -79,9 +79,7 @@ export function parseLcsCustomInput(raw: string): LcsInput | null {
   return { str1, str2 };
 }
 
-export function generateLcsSteps(
-  input: LcsInput
-): readonly VisualizationStep<MatrixGridPayload>[] {
+export function generateLcsSteps(input: LcsInput): readonly VisualizationStep<MatrixGridPayload>[] {
   const s1 = input.str1.slice(0, 9);
   const s2 = input.str2.slice(0, 9);
   const m = s1.length;
@@ -288,7 +286,10 @@ export const lcsLengthDefinition: AlgorithmDefinition<LcsInput, MatrixGridPayloa
   createRandomInput: (): LcsInput => {
     const chars = 'ABC';
     const mk = (len: number) =>
-      Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)] ?? 'A').join('');
+      Array.from(
+        { length: len },
+        () => chars[Math.floor(Math.random() * chars.length)] ?? 'A'
+      ).join('');
     return { str1: mk(5), str2: mk(5) };
   },
   generateSteps: generateLcsSteps,

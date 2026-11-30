@@ -11,12 +11,7 @@ export interface BanditStageProps {
   className?: string;
 }
 
-export function BanditStage({
-  payload,
-  highlights,
-  playbackSpeed,
-  className,
-}: BanditStageProps) {
+export function BanditStage({ payload, highlights, playbackSpeed, className }: BanditStageProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const transition = getPlaybackStepTransition(playbackSpeed, prefersReducedMotion);
 
@@ -99,9 +94,7 @@ export function BanditStage({
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between font-mono-tabular text-[11px]">
                     <span className="text-muted">True Prob p*</span>
-                    <span className="font-semibold text-secondary">
-                      {arm.trueProb.toFixed(2)}
-                    </span>
+                    <span className="font-semibold text-secondary">{arm.trueProb.toFixed(2)}</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-inset border border-hairline overflow-hidden">
                     <div

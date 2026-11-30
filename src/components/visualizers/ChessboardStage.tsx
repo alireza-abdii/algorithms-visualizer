@@ -49,13 +49,16 @@ export function ChessboardStage({
 
   const hasConflict = payload.queens.some((q) => q.state === 'swap');
   const isSolved = payload.queens.length === n && payload.queens.every((q) => q.state === 'found');
-  const crownSizeClass = n <= 5 ? 'size-5 sm:size-6' : n <= 6 ? 'size-4 sm:size-5' : 'size-3.5 sm:size-4';
+  const crownSizeClass =
+    n <= 5 ? 'size-5 sm:size-6' : n <= 6 ? 'size-4 sm:size-5' : 'size-3.5 sm:size-4';
   const gridTemplate = `1.25rem repeat(${n}, minmax(0, 1fr))`;
 
   return (
     <div className={cn('space-y-3', className)}>
       <div className="flex flex-wrap items-center gap-2">
-        <Badge variant="mono">board: {n} × {n}</Badge>
+        <Badge variant="mono">
+          board: {n} × {n}
+        </Badge>
         <Badge variant={isSolved ? 'found' : 'active'}>
           queens: {payload.queens.length} / {n}
         </Badge>
@@ -98,12 +101,10 @@ export function ChessboardStage({
                 return (
                   <div
                     key={key}
-                    aria-label={`Row ${r} Column ${c}${queen ? ' Queen' : isAttacked ? ' Attacked' : ''}`}
+                    title={`Row ${r} Column ${c}${queen ? ' Queen' : isAttacked ? ' Attacked' : ''}`}
                     className={cn(
                       'relative aspect-square w-full rounded-xs border flex items-center justify-center transition-colors',
-                      isDarkTile
-                        ? 'bg-elevated border-hairline'
-                        : 'bg-surface border-hairline',
+                      isDarkTile ? 'bg-elevated border-hairline' : 'bg-surface border-hairline',
                       cellHighlight ? CELL_RING_CLASSES[cellHighlight] : '',
                       !queen && !cellHighlight && isAttacked
                         ? 'bg-viz-compare/10 border-viz-compare/30'
@@ -141,7 +142,10 @@ export function ChessboardStage({
       {payload.queens.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">
           {payload.queens.map((q) => (
-            <Badge key={`${q.row}-${q.col}`} variant={q.state === 'swap' ? 'swap' : q.state === 'found' ? 'found' : 'mono'}>
+            <Badge
+              key={`${q.row}-${q.col}`}
+              variant={q.state === 'swap' ? 'swap' : q.state === 'found' ? 'found' : 'mono'}
+            >
               Q(r{q.row}, c{q.col})
             </Badge>
           ))}

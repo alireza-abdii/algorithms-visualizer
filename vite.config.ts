@@ -39,7 +39,11 @@ export default defineConfig({
             if (id.includes('shiki') || id.includes('@shikijs')) {
               return 'vendor-shiki';
             }
-            if (id.includes('/motion/') || id.includes('\\motion\\') || id.includes('framer-motion')) {
+            if (
+              id.includes('/motion/') ||
+              id.includes('\\motion\\') ||
+              id.includes('framer-motion')
+            ) {
               return 'vendor-motion';
             }
             if (id.includes('@radix-ui') || id.includes('lucide-react') || id.includes('sonner')) {

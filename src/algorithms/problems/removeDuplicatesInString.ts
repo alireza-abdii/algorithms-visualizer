@@ -54,7 +54,10 @@ export function parseRemoveDuplicatesStringInput(raw: string): string | null {
 
 export function createRandomStringInput(): string {
   const alphabet = 'abcdefg';
-  return Array.from({ length: 11 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]!).join('');
+  return Array.from(
+    { length: 11 },
+    () => alphabet[Math.floor(Math.random() * alphabet.length)]!
+  ).join('');
 }
 
 export function generateRemoveDuplicatesStringSteps(
@@ -132,7 +135,14 @@ export function generateRemoveDuplicatesStringSteps(
         },
       },
       highlights,
-      pointers: [{ id: 'char', label: isFresh ? 'keep' : 'dup', index: i, tone: isFresh ? 'found' : 'compare' }],
+      pointers: [
+        {
+          id: 'char',
+          label: isFresh ? 'keep' : 'dup',
+          index: i,
+          tone: isFresh ? 'found' : 'compare',
+        },
+      ],
       activeLines: isFresh ? [4, 5, 6, 7] : [4, 5],
       explanation: isFresh
         ? `char '${label}' at [${i}] is not in seen → add to seen{} and append to result ("${resultChars.join('')}").`

@@ -46,7 +46,9 @@ function buildFallbackLines(code: string): readonly HighlightedLine[] {
   }));
 }
 
-function mapTokensToLines(tokensByLine: readonly (readonly ThemedToken[])[]): readonly HighlightedLine[] {
+function mapTokensToLines(
+  tokensByLine: readonly (readonly ThemedToken[])[]
+): readonly HighlightedLine[] {
   return tokensByLine.map((lineTokens, index) => ({
     lineNumber: index + 1,
     tokens:

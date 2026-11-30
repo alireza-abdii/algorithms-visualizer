@@ -32,19 +32,22 @@ const PRESETS: readonly InputPreset<number>[] = [
   {
     id: 'n-4',
     label: '4-Queens (Classic Backtrack Trace)',
-    description: 'Compact 4×4 board showing dead-end pruning on row 0 col 0 before finding [(0,1),(1,3),(2,0),(3,2)].',
+    description:
+      'Compact 4×4 board showing dead-end pruning on row 0 col 0 before finding [(0,1),(1,3),(2,0),(3,2)].',
     data: 4,
   },
   {
     id: 'n-5',
     label: '5-Queens Board (N = 5)',
-    description: 'Clean 5×5 placement sequence finding the first lexicographic non-attacking layout.',
+    description:
+      'Clean 5×5 placement sequence finding the first lexicographic non-attacking layout.',
     data: 5,
   },
   {
     id: 'n-6',
     label: '6-Queens Deep Search (N = 6)',
-    description: 'Substantial recursive backtracking across 6 rows before discovering [(0,1),(1,3),(2,5),(3,0),(4,2),(5,4)].',
+    description:
+      'Substantial recursive backtracking across 6 rows before discovering [(0,1),(1,3),(2,5),(3,0),(4,2),(5,4)].',
     data: 6,
   },
   {
@@ -68,7 +71,10 @@ export function createRandomNQueensInput(): number {
   return sizes[Math.floor(Math.random() * sizes.length)]!;
 }
 
-function computeAttackedCells(n: number, queens: readonly { row: number; col: number }[]): string[] {
+function computeAttackedCells(
+  n: number,
+  queens: readonly { row: number; col: number }[]
+): string[] {
   const attacked = new Set<string>();
   for (const q of queens) {
     for (let r = 0; r < n; r++) {
@@ -148,7 +154,12 @@ export function generateNQueensSteps(
             highlights: { [`${row},${col}`]: 'swap' },
             activeLines: [7],
             explanation: `Conflict testing (r${row}, c${col}): square threatened by an existing queen's column or diagonal → prune.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, steps: stepId, recursionDepth: row + 1 }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              steps: stepId,
+              recursionDepth: row + 1,
+            }),
           });
         }
         continue;
@@ -171,7 +182,12 @@ export function generateNQueensSteps(
         highlights: { [`${row},${col}`]: 'active' },
         activeLines: [8, 9, 10],
         explanation: `Place Queen #${placed.length} at (r${row}, c${col}) — safe! Update attacked rays and descend to row ${row + 1}.`,
-        metrics: createMetricSnapshot({ comparisons, swaps, steps: stepId, recursionDepth: row + 1 }),
+        metrics: createMetricSnapshot({
+          comparisons,
+          swaps,
+          steps: stepId,
+          recursionDepth: row + 1,
+        }),
         soundEvent: { type: 'compare', valueNorm: (row + 1) / n },
       });
 
@@ -190,10 +206,7 @@ export function generateNQueensSteps(
         payload: {
           kind: 'chessboard',
           size: n,
-          queens: [
-            ...snapshotQueens(),
-            { row: popped.row, col: popped.col, state: 'swap' },
-          ],
+          queens: [...snapshotQueens(), { row: popped.row, col: popped.col, state: 'swap' }],
           attackedCells: computeAttackedCells(n, placed),
         },
         highlights: { [`${popped.row},${popped.col}`]: 'swap' },

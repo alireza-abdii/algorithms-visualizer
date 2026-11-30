@@ -99,10 +99,7 @@ function buildForestGraphPayload(
     }
     const lx = node.left ? place(node.left) : undefined;
     const rx = node.right ? place(node.right) : undefined;
-    const mid =
-      lx !== undefined && rx !== undefined
-        ? Math.round((lx + rx) / 2)
-        : (lx ?? rx ?? 44);
+    const mid = lx !== undefined && rx !== undefined ? Math.round((lx + rx) / 2) : (lx ?? rx ?? 44);
     xCoords.set(node.id, mid);
     return mid;
   }
@@ -208,7 +205,9 @@ export function generateHuffmanSteps(
 
   const formatPq = () =>
     pq.map((node) =>
-      node.char !== null ? `'${node.char === ' ' ? '␣' : node.char}':${node.freq}` : `Σ(${node.freq})`
+      node.char !== null
+        ? `'${node.char === ' ' ? '␣' : node.char}':${node.freq}`
+        : `Σ(${node.freq})`
     );
 
   const freqTable: Record<string, number | string> = {};

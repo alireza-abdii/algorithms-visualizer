@@ -213,30 +213,29 @@ export function generateMostRepeatedWordSteps(
   return steps;
 }
 
-export const findMostRepeatedWordDefinition: AlgorithmDefinition<
-  WordListInput,
-  MemoryCellPayload
-> = {
-  id: 'P31',
-  slug: 'find-most-repeated-word',
-  name: 'Find Most Repeated Word',
-  category: 'arrays-hashing',
-  subcategory: 'Hashing, Windows & Two-Pointers',
-  paradigm: 'Hashing & Sets',
-  source: 'repo',
-  repoPath: 'Problems/Find-Most-Repeated-Word.js',
-  stageType: 'memory-cells',
-  summary: 'Counts word occurrences into a map and identifies the highest-frequency leader token.',
-  complexity: {
-    timeBest: 'O(n)',
-    timeAverage: 'O(n)',
-    timeWorst: 'O(n)',
-    space: 'O(u)',
-  },
-  code: MOST_REPEATED_WORD_CODE,
-  defaultInput: REPO_WORDS,
-  presets: PRESETS,
-  parseCustomInput: parseMostRepeatedWordInput,
-  createRandomInput: createRandomWordListInput,
-  generateSteps: generateMostRepeatedWordSteps,
-};
+export const findMostRepeatedWordDefinition: AlgorithmDefinition<WordListInput, MemoryCellPayload> =
+  {
+    id: 'P31',
+    slug: 'find-most-repeated-word',
+    name: 'Find Most Repeated Word',
+    category: 'arrays-hashing',
+    subcategory: 'Hashing, Windows & Two-Pointers',
+    paradigm: 'Hashing & Sets',
+    source: 'repo',
+    repoPath: 'Problems/Find-Most-Repeated-Word.js',
+    stageType: 'memory-cells',
+    summary:
+      'Counts word occurrences into a map and identifies the highest-frequency leader token.',
+    complexity: {
+      timeBest: 'O(n)',
+      timeAverage: 'O(n)',
+      timeWorst: 'O(n)',
+      space: 'O(u)',
+    },
+    code: MOST_REPEATED_WORD_CODE,
+    defaultInput: REPO_WORDS,
+    presets: PRESETS,
+    parseCustomInput: parseMostRepeatedWordInput,
+    createRandomInput: createRandomWordListInput,
+    generateSteps: generateMostRepeatedWordSteps,
+  };

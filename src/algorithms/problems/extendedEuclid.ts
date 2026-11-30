@@ -229,31 +229,29 @@ export function generateExtendedEuclidSteps(
   return steps;
 }
 
-export const extendedEuclidDefinition: AlgorithmDefinition<
-  ExtendedEuclidInput,
-  CallStackPayload
-> = {
-  id: 'P39',
-  slug: 'extended-euclid',
-  name: 'Extended Euclidean Algorithm',
-  category: 'math-backtracking',
-  subcategory: 'Recursion, Backtracking & Number Theory',
-  paradigm: 'Backtracking & Math',
-  source: 'repo',
-  repoPath: 'Problems/Extended-Euclid.js',
-  stageType: 'call-stack',
-  summary:
-    'Computes gcd(a, b) and back-substitutes Bézout coefficients x, y satisfying ax + by = gcd.',
-  complexity: {
-    timeBest: 'O(1)',
-    timeAverage: 'O(log min(a,b))',
-    timeWorst: 'O(log min(a,b))',
-    space: 'O(log min(a,b))',
-  },
-  code: EXTENDED_EUCLID_CODE,
-  defaultInput: DEFAULT_INPUT,
-  presets: PRESETS,
-  parseCustomInput: parseExtendedEuclidInput,
-  createRandomInput: createRandomExtendedEuclidInput,
-  generateSteps: generateExtendedEuclidSteps,
-};
+export const extendedEuclidDefinition: AlgorithmDefinition<ExtendedEuclidInput, CallStackPayload> =
+  {
+    id: 'P39',
+    slug: 'extended-euclid',
+    name: 'Extended Euclidean Algorithm',
+    category: 'math-backtracking',
+    subcategory: 'Recursion, Backtracking & Number Theory',
+    paradigm: 'Backtracking & Math',
+    source: 'repo',
+    repoPath: 'Problems/Extended-Euclid.js',
+    stageType: 'call-stack',
+    summary:
+      'Computes gcd(a, b) and back-substitutes Bézout coefficients x, y satisfying ax + by = gcd.',
+    complexity: {
+      timeBest: 'O(1)',
+      timeAverage: 'O(log min(a,b))',
+      timeWorst: 'O(log min(a,b))',
+      space: 'O(log min(a,b))',
+    },
+    code: EXTENDED_EUCLID_CODE,
+    defaultInput: DEFAULT_INPUT,
+    presets: PRESETS,
+    parseCustomInput: parseExtendedEuclidInput,
+    createRandomInput: createRandomExtendedEuclidInput,
+    generateSteps: generateExtendedEuclidSteps,
+  };

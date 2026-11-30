@@ -411,10 +411,16 @@ export function generateUnionFindSteps(
       const root = animatedFind(u, `find(${u})`);
       steps.push({
         id: stepId++,
-        payload: buildForestPayload(parent, rank, { [root]: 'found', [u]: 'active' }, {}, {
-          op: `find(${u})`,
-          representative: root,
-        }),
+        payload: buildForestPayload(
+          parent,
+          rank,
+          { [root]: 'found', [u]: 'active' },
+          {},
+          {
+            op: `find(${u})`,
+            representative: root,
+          }
+        ),
         highlights: { [root]: 'found' },
         activeLines: [10],
         explanation: `find(${u}) returns set representative ${root}.`,

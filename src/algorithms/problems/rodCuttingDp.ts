@@ -226,13 +226,15 @@ export const rodCuttingDpDefinition: AlgorithmDefinition<RodCuttingInput, Memory
     {
       id: 'repo-sample',
       label: 'Repo Sample (n=4, [2,5,7,8])',
-      description: 'Default prices from Problems/Rod-Cutting-DP.js; best profit is 10 via cuts [2 + 2].',
+      description:
+        'Default prices from Problems/Rod-Cutting-DP.js; best profit is 10 via cuts [2 + 2].',
       data: DEFAULT_INPUT,
     },
     {
       id: 'clrs-length-8',
       label: 'CLRS Classic (n=8)',
-      description: 'Famous textbook price list [1,5,8,9,10,17,17,20] yielding max profit 22 via [2 + 6].',
+      description:
+        'Famous textbook price list [1,5,8,9,10,17,17,20] yielding max profit 22 via [2 + 6].',
       data: { prices: [1, 5, 8, 9, 10, 17, 17, 20], length: 8 },
     },
     {

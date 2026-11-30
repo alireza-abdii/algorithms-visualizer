@@ -63,10 +63,7 @@ export function TelemetryTicker({
   const transition = prefersReducedMotion ? REDUCED_TRANSITION : EASE_OUT_CRISP;
 
   return (
-    <section
-      aria-label="Live algorithm execution telemetry"
-      className={cn(className)}
-    >
+    <section aria-label="Live algorithm execution telemetry" className={cn(className)}>
       {/* Compact single-row mobile telemetry strip */}
       <div className="sm:hidden grid grid-cols-4 gap-1.5">
         {METRIC_CELLS.map((cell) => {

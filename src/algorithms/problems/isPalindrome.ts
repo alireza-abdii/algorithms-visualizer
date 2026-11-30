@@ -26,7 +26,8 @@ const PRESETS: readonly InputPreset<string>[] = [
   {
     id: 'repo-panama',
     label: 'Repo Sample 3 ("A man, a plan, a canal: Panama")',
-    description: 'Punctuation & casing normalized before converging symmetric pointers confirm true.',
+    description:
+      'Punctuation & casing normalized before converging symmetric pointers confirm true.',
     data: 'A man, a plan, a canal: Panama',
   },
   {
@@ -175,7 +176,10 @@ export function generatePalindromeSteps(
         ? `Compare cleaned[${left}] ('${lc}') === cleaned[${right}] ('${rc}') → mirror match! Advance inward.`
         : `Mismatch! cleaned[${left}] ('${lc}') ≠ cleaned[${right}] ('${rc}') → returns false.`,
       metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId }),
-      soundEvent: { type: match ? 'found' : 'swap', valueNorm: (left + 1) / Math.max(1, Math.ceil(n / 2)) },
+      soundEvent: {
+        type: match ? 'found' : 'swap',
+        valueNorm: (left + 1) / Math.max(1, Math.ceil(n / 2)),
+      },
     });
 
     if (!match) {

@@ -163,7 +163,13 @@ export function generateIsPrimeSteps(
       id: stepId++,
       payload: {
         kind: 'memory-cells',
-        cells: [`num=${num}`, `d=${d}`, `${num}%${d}=${rem}`, `bound=${maxDivisor}`, divides ? 'COMPOSITE' : 'testing'],
+        cells: [
+          `num=${num}`,
+          `d=${d}`,
+          `${num}%${d}=${rem}`,
+          `bound=${maxDivisor}`,
+          divides ? 'COMPOSITE' : 'testing',
+        ],
         secondaryCells: testedDivisors.slice(-10),
         secondaryLabel: `Tested Divisors (${testedDivisors.length}) · Progress ${d - 1}/${Math.max(1, maxDivisor - 1)}`,
         annotations: {
@@ -216,7 +222,12 @@ export function generateIsPrimeSteps(
       id: stepId++,
       payload: {
         kind: 'memory-cells',
-        cells: [`num=${num}`, `factor=${factorFound}`, `${num}=${factorFound}×${num / factorFound}`, 'FALSE'],
+        cells: [
+          `num=${num}`,
+          `factor=${factorFound}`,
+          `${num}=${factorFound}×${num / factorFound}`,
+          'FALSE',
+        ],
         secondaryCells: testedDivisors.slice(-10),
         secondaryLabel: `Composite Factorization Discovered`,
         annotations: {
@@ -245,7 +256,8 @@ export const isPrimeDefinition: AlgorithmDefinition<IsPrimeInput, MemoryCellPayl
   source: 'repo',
   repoPath: 'Problems/isPrime.js',
   stageType: 'memory-cells',
-  summary: 'Tests trial divisors with live modulo remainder gauge (plus √n bound optimization toggle).',
+  summary:
+    'Tests trial divisors with live modulo remainder gauge (plus √n bound optimization toggle).',
   complexity: {
     timeBest: 'O(1)',
     timeAverage: 'O(√n)',

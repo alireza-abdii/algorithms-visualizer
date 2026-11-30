@@ -36,8 +36,7 @@ export function PlaybackDock({
   };
 
   return (
-    <div
-      role="region"
+    <section
       aria-label="Floating playback dock"
       className={cn(
         'fixed bottom-[max(0.625rem,env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-[760px]',
@@ -90,7 +89,11 @@ export function PlaybackDock({
               aria-label={soundEnabled ? 'Mute harmonic step audio' : 'Enable harmonic step audio'}
             >
               {soundEnabled ? (
-                <Volume2 className="size-3.5 text-viz-found" strokeWidth={1.75} aria-hidden="true" />
+                <Volume2
+                  className="size-3.5 text-viz-found"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               ) : (
                 <VolumeX className="size-3.5 text-muted" strokeWidth={1.75} aria-hidden="true" />
               )}
@@ -214,10 +217,9 @@ export function PlaybackDock({
           </div>
 
           <div className="hidden sm:flex items-center gap-2">
-            <div
-              role="group"
+            <fieldset
               aria-label="Playback speed multiplier"
-              className="inline-flex items-center gap-0.5 rounded-pill bg-inset p-0.5 border border-hairline"
+              className="inline-flex items-center gap-0.5 rounded-pill bg-inset p-0.5 border border-hairline m-0 min-w-0"
             >
               {PLAYBACK_SPEED_OPTIONS.map((option) => {
                 const isSelected = playback.speed === option;
@@ -239,7 +241,7 @@ export function PlaybackDock({
                   </button>
                 );
               })}
-            </div>
+            </fieldset>
 
             <Tooltip>
               <TooltipTrigger asChild>
@@ -250,12 +252,22 @@ export function PlaybackDock({
                   className="size-8 rounded-pill"
                   onClick={onToggleSound}
                   aria-pressed={soundEnabled}
-                  aria-label={soundEnabled ? 'Mute harmonic step audio' : 'Enable harmonic step audio'}
+                  aria-label={
+                    soundEnabled ? 'Mute harmonic step audio' : 'Enable harmonic step audio'
+                  }
                 >
                   {soundEnabled ? (
-                    <Volume2 className="size-3.5 text-viz-found" strokeWidth={1.75} aria-hidden="true" />
+                    <Volume2
+                      className="size-3.5 text-viz-found"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <VolumeX className="size-3.5 text-muted" strokeWidth={1.75} aria-hidden="true" />
+                    <VolumeX
+                      className="size-3.5 text-muted"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   )}
                 </Button>
               </TooltipTrigger>
@@ -266,6 +278,6 @@ export function PlaybackDock({
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,10 +1,10 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   createRandomWeightedGraphInput,
   parseWeightedGraphCustomInput,
   REPO_DIAMOND_GRAPH_INPUT,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   InputPreset,
@@ -39,13 +39,15 @@ const FLOYD_PRESETS: readonly InputPreset<WeightedGraphInput>[] = [
   {
     id: 'repo-diamond',
     label: 'Repo Diamond (4×4 Matrix)',
-    description: 'Exact 4-node graph from Problems/Floyd-Warshall.js computing all-pairs shortest distances.',
+    description:
+      'Exact 4-node graph from Problems/Floyd-Warshall.js computing all-pairs shortest distances.',
     data: REPO_DIAMOND_GRAPH_INPUT,
   },
   {
     id: 'directed-negative',
     label: 'Directed Asymmetric + Negative Edge',
-    description: 'Shows directional transitive shortcuts with weight -2 without forming negative cycles.',
+    description:
+      'Shows directional transitive shortcuts with weight -2 without forming negative cycles.',
     data: {
       adjacency: {
         A: { B: 3, D: 7 },
@@ -251,7 +253,8 @@ export function generateFloydWarshallSteps(
   const finalStates: Record<string, SemanticVizState> = {};
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {
-      finalStates[`${i},${j}`] = i === j ? 'sorted' : Number.isFinite(dist[i]?.[j]) ? 'active' : 'eliminated';
+      finalStates[`${i},${j}`] =
+        i === j ? 'sorted' : Number.isFinite(dist[i]?.[j]) ? 'active' : 'eliminated';
     }
   }
 

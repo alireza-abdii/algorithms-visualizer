@@ -40,8 +40,7 @@ export function MatrixGridStage({
   const summaryEntries = payload.summary ? Object.entries(payload.summary) : [];
 
   const canPairCompact =
-    payload.tables.length > 1 &&
-    payload.tables.every((t) => (t.cells[0]?.length ?? 0) <= 5);
+    payload.tables.length > 1 && payload.tables.every((t) => (t.cells[0]?.length ?? 0) <= 5);
 
   return (
     <div className={cn('space-y-4', className)}>
@@ -55,20 +54,15 @@ export function MatrixGridStage({
         </div>
       ) : null}
 
-      <div
-        className={cn(
-          canPairCompact ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5' : 'space-y-4'
-        )}
-      >
+      <div className={cn(canPairCompact ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5' : 'space-y-4')}>
         {payload.tables.map((table) => {
           const hasColHeaders = Boolean(table.colHeaders && table.colHeaders.length > 0);
           const hasRowHeaders = Boolean(table.rowHeaders && table.rowHeaders.length > 0);
 
           return (
-            <div
+            <section
               key={table.id}
               tabIndex={0}
-              role="region"
               aria-label={table.label}
               className="rounded-md bg-inset border border-hairline p-2.5 sm:p-3.5 space-y-2.5 overflow-x-auto"
             >
@@ -146,7 +140,7 @@ export function MatrixGridStage({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </section>
           );
         })}
       </div>

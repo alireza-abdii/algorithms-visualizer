@@ -28,9 +28,7 @@ const QUICK_SORT_CODE = [
   '};',
 ].join('\n');
 
-const REPO_DEFAULT_ARRAY: QuickSortInput = [
-  12, 24, 34, 23, 55, 24, 23, 98, 12, 3, 7, 12, 65,
-];
+const REPO_DEFAULT_ARRAY: QuickSortInput = [12, 24, 34, 23, 55, 24, 23, 98, 12, 3, 7, 12, 65];
 
 function normalizeValue(val: number, minVal: number, range: number): number {
   if (range <= 0) {
@@ -282,7 +280,9 @@ export function generateQuickSortSteps(
       pointers: [
         ...(left.length > 0 ? [{ id: 'lo', label: 'L', index: lo, tone: 'active' as const }] : []),
         { id: 'pivot', label: 'pivot', index: pivotFinalIndex, tone: 'found' },
-        ...(right.length > 0 ? [{ id: 'hi', label: 'R', index: hi, tone: 'compare' as const }] : []),
+        ...(right.length > 0
+          ? [{ id: 'hi', label: 'R', index: hi, tone: 'compare' as const }]
+          : []),
       ],
       activeLines: [16],
       explanation: `Partition complete: pivot ${pivot} locks at index ${pivotFinalIndex}. Recurse on left [${lo}..${

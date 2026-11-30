@@ -72,7 +72,14 @@ export function parseAStarCustomInput(raw: string): AStarGridInput | null {
   const dims = (parts[0] ?? '').split(/[,\sx×]+/).map(Number);
   const rows = dims[0] ?? 0;
   const cols = dims[1] ?? 0;
-  if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 3 || rows > 8 || cols < 3 || cols > 12) {
+  if (
+    !Number.isInteger(rows) ||
+    !Number.isInteger(cols) ||
+    rows < 3 ||
+    rows > 8 ||
+    cols < 3 ||
+    cols > 12
+  ) {
     return null;
   }
 
@@ -92,7 +99,16 @@ export function parseAStarCustomInput(raw: string): AStarGridInput | null {
   const sc = startPair[1] ?? 0;
   const gr = goalPair[0] ?? 0;
   const gc = goalPair[1] ?? 0;
-  if (sr < 0 || sr >= rows || sc < 0 || sc >= cols || gr < 0 || gr >= rows || gc < 0 || gc >= cols) {
+  if (
+    sr < 0 ||
+    sr >= rows ||
+    sc < 0 ||
+    sc >= cols ||
+    gr < 0 ||
+    gr >= rows ||
+    gc < 0 ||
+    gc >= cols
+  ) {
     return null;
   }
 
@@ -361,7 +377,8 @@ export const aStarSearchDefinition: AlgorithmDefinition<AStarGridInput, Pathfind
     {
       id: 'u-barrier',
       label: 'U-Wall Heuristic Detour',
-      description: 'Greedy heuristic initially enters the U-pocket before backtracking optimally around the wall.',
+      description:
+        'Greedy heuristic initially enters the U-pocket before backtracking optimally around the wall.',
       data: DEFAULT_INPUT,
     },
     {

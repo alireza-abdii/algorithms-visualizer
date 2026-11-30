@@ -234,9 +234,7 @@ export const linearSearchDefinition: AlgorithmDefinition<ArraySearchInput, Memor
   createRandomInput: (): ArraySearchInput => {
     const values = Array.from({ length: 9 }, () => Math.floor(Math.random() * 88) + 4);
     const pickExisting = Math.random() < 0.78;
-    const target = pickExisting
-      ? values[Math.floor(Math.random() * values.length)] ?? 0
-      : 97;
+    const target = pickExisting ? (values[Math.floor(Math.random() * values.length)] ?? 0) : 97;
     return { values, target };
   },
   generateSteps: generateLinearSearchSteps,

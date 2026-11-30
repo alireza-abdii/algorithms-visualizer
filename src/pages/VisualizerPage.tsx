@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, Code2, FileCode2, Layers } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ALGORITHM_REGISTRY, getAlgorithmBySlug } from '@/algorithms/registry';
 import { CodeInspector } from '@/components/studio/CodeInspector';
@@ -7,6 +7,8 @@ import { InputWorkbench } from '@/components/studio/InputWorkbench';
 import { OperationConsole } from '@/components/studio/OperationConsole';
 import { PlaybackDock } from '@/components/studio/PlaybackDock';
 import { TelemetryTicker } from '@/components/studio/TelemetryTicker';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { ArrayBarStage } from '@/components/visualizers/ArrayBarStage';
 import { BanditStage } from '@/components/visualizers/BanditStage';
 import { CallStackPanel } from '@/components/visualizers/CallStackPanel';
@@ -20,8 +22,6 @@ import { MatrixGridStage } from '@/components/visualizers/MatrixGridStage';
 import { MemoryCellStage } from '@/components/visualizers/MemoryCellStage';
 import { PathfindingGridStage } from '@/components/visualizers/PathfindingGridStage';
 import { StringPatternStage } from '@/components/visualizers/StringPatternStage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { useSoundSynth } from '@/engine/soundSynth';
 import { usePlayback } from '@/engine/usePlayback';
 import { cn } from '@/lib/utils';
@@ -198,25 +198,33 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
           )}
         >
           <div className="rounded-sm bg-inset px-3 py-2 border border-hairline">
-            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">Best Time</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
+              Best Time
+            </div>
             <div className="font-mono-tabular text-xs font-semibold text-viz-found mt-0.5">
               {algorithm.complexity.timeBest}
             </div>
           </div>
           <div className="rounded-sm bg-inset px-3 py-2 border border-hairline">
-            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">Average Time</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
+              Average Time
+            </div>
             <div className="font-mono-tabular text-xs font-semibold text-primary mt-0.5">
               {algorithm.complexity.timeAverage}
             </div>
           </div>
           <div className="rounded-sm bg-inset px-3 py-2 border border-hairline">
-            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">Worst Time</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
+              Worst Time
+            </div>
             <div className="font-mono-tabular text-xs font-semibold text-viz-compare mt-0.5">
               {algorithm.complexity.timeWorst}
             </div>
           </div>
           <div className="rounded-sm bg-inset px-3 py-2 border border-hairline">
-            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">Space</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted font-semibold">
+              Space
+            </div>
             <div className="font-mono-tabular text-xs font-semibold text-viz-active mt-0.5">
               {algorithm.complexity.space}
             </div>
@@ -349,12 +357,7 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
           </div>
         </section>
 
-        <div
-          className={cn(
-            'xl:col-span-5',
-            mobilePanel !== 'code' ? 'hidden md:block' : 'block'
-          )}
-        >
+        <div className={cn('xl:col-span-5', mobilePanel !== 'code' ? 'hidden md:block' : 'block')}>
           <CodeInspector
             code={algorithm.code}
             activeLines={playback.currentStep.activeLines}
@@ -368,11 +371,7 @@ function VisualizerWorkspace({ algorithm, prevAlgo, nextAlgo }: VisualizerWorksp
         </div>
       </div>
 
-      <PlaybackDock
-        playback={playback}
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
-      />
+      <PlaybackDock playback={playback} soundEnabled={soundEnabled} onToggleSound={toggleSound} />
     </div>
   );
 }
@@ -410,21 +409,13 @@ function StageRendererSwitch({
 
   if (payload.kind === 'graph-tree') {
     return (
-      <GraphTreeCanvas
-        payload={payload}
-        highlights={highlights}
-        playbackSpeed={playbackSpeed}
-      />
+      <GraphTreeCanvas payload={payload} highlights={highlights} playbackSpeed={playbackSpeed} />
     );
   }
 
   if (payload.kind === 'matrix-grid') {
     return (
-      <MatrixGridStage
-        payload={payload}
-        highlights={highlights}
-        playbackSpeed={playbackSpeed}
-      />
+      <MatrixGridStage payload={payload} highlights={highlights} playbackSpeed={playbackSpeed} />
     );
   }
 
@@ -465,11 +456,7 @@ function StageRendererSwitch({
 
   if (payload.kind === 'hash-bucket') {
     return (
-      <HashBucketStage
-        payload={payload}
-        highlights={highlights}
-        playbackSpeed={playbackSpeed}
-      />
+      <HashBucketStage payload={payload} highlights={highlights} playbackSpeed={playbackSpeed} />
     );
   }
 
@@ -484,32 +471,18 @@ function StageRendererSwitch({
   }
 
   if (payload.kind === 'bandit') {
-    return (
-      <BanditStage
-        payload={payload}
-        highlights={highlights}
-        playbackSpeed={playbackSpeed}
-      />
-    );
+    return <BanditStage payload={payload} highlights={highlights} playbackSpeed={playbackSpeed} />;
   }
 
   if (payload.kind === 'geometry-plane') {
     return (
-      <GeometryPlaneStage
-        payload={payload}
-        highlights={highlights}
-        playbackSpeed={playbackSpeed}
-      />
+      <GeometryPlaneStage payload={payload} highlights={highlights} playbackSpeed={playbackSpeed} />
     );
   }
 
   if (payload.kind === 'chessboard') {
     return (
-      <ChessboardStage
-        payload={payload}
-        highlights={highlights}
-        playbackSpeed={playbackSpeed}
-      />
+      <ChessboardStage payload={payload} highlights={highlights} playbackSpeed={playbackSpeed} />
     );
   }
 

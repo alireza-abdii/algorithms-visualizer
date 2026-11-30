@@ -36,9 +36,7 @@ const MERGE_SORT_CODE = [
   '};',
 ].join('\n');
 
-const REPO_DEFAULT_ARRAY: MergeSortInput = [
-  12, 24, 34, 23, 55, 24, 23, 98, 12, 3, 7, 12, 65,
-];
+const REPO_DEFAULT_ARRAY: MergeSortInput = [12, 24, 34, 23, 55, 24, 23, 98, 12, 3, 7, 12, 65];
 
 function normalizeValue(val: number, minVal: number, range: number): number {
   if (range <= 0) {

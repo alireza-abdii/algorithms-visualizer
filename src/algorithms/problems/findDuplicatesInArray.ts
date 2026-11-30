@@ -41,7 +41,8 @@ const PRESETS: readonly InputPreset<DuplicatesArrayInput>[] = [
   {
     id: 'repo-numbers',
     label: 'Repo Sample (Numbers · 12 items)',
-    description: 'Exact numberArray from Find-Duplicates-in-Array.js highlighting duplicates 2, 3, 8.',
+    description:
+      'Exact numberArray from Find-Duplicates-in-Array.js highlighting duplicates 2, 3, 8.',
     data: REPO_NUMBER_ARRAY,
   },
   {
@@ -177,9 +178,7 @@ export function generateFindDuplicatesSteps(
         kind: 'memory-cells',
         cells: arr,
         secondaryCells:
-          duplicates.length > 0
-            ? duplicates.map((d) => `${d.key} (${d.count}×)`)
-            : ['(none yet)'],
+          duplicates.length > 0 ? duplicates.map((d) => `${d.key} (${d.count}×)`) : ['(none yet)'],
         secondaryLabel: 'Detected Duplicates (count > 1)',
         annotations: {
           Phase: 'Pass 2 · Inspect counts',
@@ -246,8 +245,7 @@ export const findDuplicatesInArrayDefinition: AlgorithmDefinition<
   source: 'repo',
   repoPath: 'Problems/Find-Duplicates-in-Array.js',
   stageType: 'memory-cells',
-  summary:
-    'Builds a frequency map over array elements to extract repeated items and unique keys.',
+  summary: 'Builds a frequency map over array elements to extract repeated items and unique keys.',
   complexity: {
     timeBest: 'O(n)',
     timeAverage: 'O(n)',

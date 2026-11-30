@@ -62,7 +62,11 @@ const DEFAULT_INPUT: TrieInput = {
 };
 
 function sanitizeWord(raw: string): string | null {
-  const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10);
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 10);
   return cleaned.length > 0 ? cleaned : null;
 }
 
@@ -269,7 +273,10 @@ export function generateTrieSteps(
             ? `insert("${operation.word}"): shared prefix edge '${ch}' already exists — reuse node.`
             : `insert("${operation.word}"): allocate new child node '${ch}' along prefix path.`,
           metrics: createMetricSnapshot({ comparisons, recursionDepth: i + 1, steps: stepId }),
-          soundEvent: { type: existed ? 'compare' : 'swap', valueNorm: (i + 1) / operation.word.length },
+          soundEvent: {
+            type: existed ? 'compare' : 'swap',
+            valueNorm: (i + 1) / operation.word.length,
+          },
         });
         curr = next;
       }
@@ -277,14 +284,10 @@ export function generateTrieSteps(
       curr.isEndOfWord = true;
       steps.push({
         id: stepId++,
-        payload: buildTriePayload(
-          root,
-          { [curr.id]: 'found' },
-          edgeStates,
-          undefined,
-          undefined,
-          { words: countTrieWords(root), nodes: countTrieNodes(root) }
-        ),
+        payload: buildTriePayload(root, { [curr.id]: 'found' }, edgeStates, undefined, undefined, {
+          words: countTrieWords(root),
+          nodes: countTrieNodes(root),
+        }),
         highlights: { [curr.id]: 'found' },
         activeLines: [9],
         explanation: `Mark node '${curr.char}' as End-of-Word (EOW) for "${operation.word}".`,
@@ -324,10 +327,17 @@ export function generateTrieSteps(
         edgeStates[edgeId] = 'active';
         steps.push({
           id: stepId++,
-          payload: buildTriePayload(root, { [next.id]: 'compare' }, edgeStates, undefined, undefined, {
-            search: operation.word,
-            matchedChar: ch,
-          }),
+          payload: buildTriePayload(
+            root,
+            { [next.id]: 'compare' },
+            edgeStates,
+            undefined,
+            undefined,
+            {
+              search: operation.word,
+              matchedChar: ch,
+            }
+          ),
           highlights: { [next.id]: 'compare' },
           activeLines: [13],
           explanation: `Follow edge '${ch}' to node (${i + 1}/${operation.word.length}).`,
@@ -454,7 +464,8 @@ export const trieDefinition: AlgorithmDefinition<TrieInput, GraphTreePayload> = 
     {
       id: 'autocomplete-dict',
       label: 'Autocomplete & EOW Distinction',
-      description: 'Inserts "cat", "car", "card", "dog"; contrasts search("ca")=false vs startsWith("ca").',
+      description:
+        'Inserts "cat", "car", "card", "dog"; contrasts search("ca")=false vs startsWith("ca").',
       data: DEFAULT_INPUT,
     },
     {

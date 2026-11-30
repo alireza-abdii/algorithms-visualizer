@@ -216,7 +216,8 @@ export const factorialDefinition: AlgorithmDefinition<number, CallStackPayload> 
   source: 'repo',
   repoPath: 'Problems/Factorial.js',
   stageType: 'call-stack',
-  summary: 'Pushes factorial(n) frames down to the base case 1 and unwinds multiplied return values.',
+  summary:
+    'Pushes factorial(n) frames down to the base case 1 and unwinds multiplied return values.',
   complexity: {
     timeBest: 'O(n)',
     timeAverage: 'O(n)',

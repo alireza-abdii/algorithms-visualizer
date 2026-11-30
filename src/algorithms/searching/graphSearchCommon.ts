@@ -295,8 +295,7 @@ export function decorateGraphNodes(
 ): GraphNodeItem[] {
   return nodes.map((node) => {
     const order = visitedOrder.get(node.id);
-    const badge =
-      order !== undefined ? `#${order}` : target === node.id ? 'goal' : undefined;
+    const badge = order !== undefined ? `#${order}` : target === node.id ? 'goal' : undefined;
     return {
       ...node,
       state: nodeStates[node.id] ?? (visitedOrder.has(node.id) ? 'sorted' : 'default'),
@@ -324,8 +323,7 @@ export function buildVisitStatusTable(
   for (const node of nodes) {
     const ord = visitedOrder.get(node.id);
     const suffix = extraLabel?.(node.id);
-    table[node.id] =
-      ord !== undefined ? `#${ord}${suffix ? ` (${suffix})` : ''}` : 'unvisited';
+    table[node.id] = ord !== undefined ? `#${ord}${suffix ? ` (${suffix})` : ''}` : 'unvisited';
   }
   return table;
 }

@@ -69,7 +69,11 @@ export function parseMatrixChainCustomInput(raw: string): MatrixChainInput | nul
     .filter(Boolean)
     .map(Number);
 
-  if (nums.length < 3 || nums.length > 7 || nums.some((n) => !Number.isInteger(n) || n < 1 || n > 200)) {
+  if (
+    nums.length < 3 ||
+    nums.length > 7 ||
+    nums.some((n) => !Number.isInteger(n) || n < 1 || n > 200)
+  ) {
     return null;
   }
 

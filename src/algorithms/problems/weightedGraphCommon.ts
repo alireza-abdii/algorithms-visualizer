@@ -26,7 +26,8 @@ export const SHORTEST_PATH_PRESETS: readonly InputPreset<WeightedGraphInput>[] =
   {
     id: 'repo-diamond',
     label: 'Repo Diamond Graph (A–D)',
-    description: 'Exact 4-node weighted diamond from Problems/ (BFS counts unweighted hops = 1 per edge).',
+    description:
+      'Exact 4-node weighted diamond from Problems/ (BFS counts unweighted hops = 1 per edge).',
     data: REPO_DIAMOND_GRAPH_INPUT,
   },
   {
@@ -143,8 +144,7 @@ export function parseWeightedGraphCustomInput(
   }
 
   const startCandidate = startRaw?.trim();
-  const start =
-    startCandidate && adjacency[startCandidate] ? startCandidate : (keys[0] ?? 'A');
+  const start = startCandidate && adjacency[startCandidate] ? startCandidate : (keys[0] ?? 'A');
 
   return { adjacency, start, directed: defaultDirected };
 }
@@ -157,9 +157,7 @@ export function createRandomWeightedGraphInput(allowNegative = false): WeightedG
   }
 
   const randomWeight = () =>
-    allowNegative
-      ? Math.floor(Math.random() * 11) - 2
-      : Math.floor(Math.random() * 8) + 1;
+    allowNegative ? Math.floor(Math.random() * 11) - 2 : Math.floor(Math.random() * 8) + 1;
 
   for (let i = 1; i < labels.length; i++) {
     const to = labels[i]!;

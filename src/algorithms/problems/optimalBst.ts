@@ -126,10 +126,10 @@ export function generateOptimalBstSteps(
   const steps: VisualizationStep<MatrixGridPayload>[] = [];
 
   const cost: (number | string)[][] = Array.from({ length: n + 1 }, (_, i) =>
-    Array.from({ length: n + 1 }, (__, j) => (i > j ? '·' : i === j ? q[i] ?? 0 : '∞'))
+    Array.from({ length: n + 1 }, (__, j) => (i > j ? '·' : i === j ? (q[i] ?? 0) : '∞'))
   );
   const weight: (number | string)[][] = Array.from({ length: n + 1 }, (_, i) =>
-    Array.from({ length: n + 1 }, (__, j) => (i > j ? '·' : i === j ? q[i] ?? 0 : '·'))
+    Array.from({ length: n + 1 }, (__, j) => (i > j ? '·' : i === j ? (q[i] ?? 0) : '·'))
   );
   const rootChoice: (string | number)[][] = Array.from({ length: n + 1 }, (_, i) =>
     Array.from({ length: n + 1 }, (__, j) => (i >= j ? '·' : '—'))
@@ -192,8 +192,7 @@ export function generateOptimalBstSteps(
   for (let len = 1; len <= n; len++) {
     for (let i = 0; i <= n - len; i++) {
       const j = i + len;
-      const wVal =
-        Number(weight[i]?.[j - 1]) + (p[j - 1] ?? 0) + (q[j] ?? 0);
+      const wVal = Number(weight[i]?.[j - 1]) + (p[j - 1] ?? 0) + (q[j] ?? 0);
       weight[i]![j] = Number(wVal.toFixed(4));
 
       let minCost = Infinity;

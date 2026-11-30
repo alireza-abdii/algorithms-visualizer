@@ -56,7 +56,8 @@ const BANDIT_PRESETS: readonly InputPreset<EpsilonGreedyInput>[] = [
   {
     id: 'zero-epsilon',
     label: 'Pure Greedy Lock-In (ε=0.00)',
-    description: 'Never explores once arm 0 gets a lucky early reward — shows why exploration matters!',
+    description:
+      'Never explores once arm 0 gets a lucky early reward — shows why exploration matters!',
     data: { trueProbs: [0.25, 0.5, 0.9], epsilon: 0, trials: 20, seed: 7 },
   },
   {

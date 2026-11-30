@@ -50,7 +50,8 @@ const PRESETS: readonly InputPreset<BlockMatrixInput>[] = [
   {
     id: 'repo-4x4',
     label: 'Repo Sample (4×4 · 64 leaf muls)',
-    description: 'Exact 4×4 matrices from Square-Matrix-Multiply-Recursive.js (8 blocks → 64 1×1 muls).',
+    description:
+      'Exact 4×4 matrices from Square-Matrix-Multiply-Recursive.js (8 blocks → 64 1×1 muls).',
     data: DEFAULT_INPUT,
   },
   {
@@ -100,7 +101,10 @@ function parsePow2Square(rawBlock: string): number[][] | null {
   }
   const rows: number[][] = [];
   for (const rowStr of rowStrings) {
-    const nums = rowStr.split(/[,\s]+/).filter(Boolean).map(Number);
+    const nums = rowStr
+      .split(/[,\s]+/)
+      .filter(Boolean)
+      .map(Number);
     if (nums.length !== n || nums.some((v) => !Number.isFinite(v))) {
       return null;
     }
@@ -190,9 +194,30 @@ export function generateBlockMatrixSteps(
     });
 
     return [
-      { id: 'A', label: `Matrix A (${n}×${n})`, rowHeaders: headers, colHeaders: headers, cells: A.map((r) => [...r]), cellStates: aStates },
-      { id: 'B', label: `Matrix B (${n}×${n})`, rowHeaders: headers, colHeaders: headers, cells: B.map((r) => [...r]), cellStates: bStates },
-      { id: 'C', label: `Product C = combine(C11..C22)`, rowHeaders: headers, colHeaders: headers, cells: C.map((r) => [...r]), cellStates: cStates },
+      {
+        id: 'A',
+        label: `Matrix A (${n}×${n})`,
+        rowHeaders: headers,
+        colHeaders: headers,
+        cells: A.map((r) => [...r]),
+        cellStates: aStates,
+      },
+      {
+        id: 'B',
+        label: `Matrix B (${n}×${n})`,
+        rowHeaders: headers,
+        colHeaders: headers,
+        cells: B.map((r) => [...r]),
+        cellStates: bStates,
+      },
+      {
+        id: 'C',
+        label: `Product C = combine(C11..C22)`,
+        rowHeaders: headers,
+        colHeaders: headers,
+        cells: C.map((r) => [...r]),
+        cellStates: cStates,
+      },
       {
         id: 'calls',
         label: 'Top-Level 8 Quadrant Sub-Multiplications',
@@ -268,8 +293,14 @@ export function generateBlockMatrixSteps(
         highlights: {},
         activeLines: [3],
         explanation: `${label} (n=1 leaf): C[${cr}][${cc}] += A[${ar}][${ac}] (${aVal}) × B[${br}][${bc}] (${bVal}) = ${prod} (accum = ${C[cr]?.[cc] ?? 0}).`,
-        metrics: createMetricSnapshot({ comparisons, swaps, arrayAccesses, steps: stepId, recursionDepth }),
-        soundEvent: { type: 'compare', valueNorm: Math.min(1, comparisons / (n ** 3)) },
+        metrics: createMetricSnapshot({
+          comparisons,
+          swaps,
+          arrayAccesses,
+          steps: stepId,
+          recursionDepth,
+        }),
+        soundEvent: { type: 'compare', valueNorm: Math.min(1, comparisons / n ** 3) },
       });
 
       recursionDepth--;
@@ -292,14 +323,102 @@ export function generateBlockMatrixSteps(
         line: number;
         pairDone: boolean;
       }[] = [
-        { callIdx: 0, name: 'A11·B11', ar: 0, ac: 0, br: 0, bc: 0, cr: 0, cc: 0, line: 6, pairDone: false },
-        { callIdx: 1, name: 'A12·B21', ar: 0, ac: half, br: half, bc: 0, cr: 0, cc: 0, line: 6, pairDone: true },
-        { callIdx: 2, name: 'A11·B12', ar: 0, ac: 0, br: 0, bc: half, cr: 0, cc: half, line: 7, pairDone: false },
-        { callIdx: 3, name: 'A12·B22', ar: 0, ac: half, br: half, bc: half, cr: 0, cc: half, line: 7, pairDone: true },
-        { callIdx: 4, name: 'A21·B11', ar: half, ac: 0, br: 0, bc: 0, cr: half, cc: 0, line: 8, pairDone: false },
-        { callIdx: 5, name: 'A22·B21', ar: half, ac: half, br: half, bc: 0, cr: half, cc: 0, line: 8, pairDone: true },
-        { callIdx: 6, name: 'A21·B12', ar: half, ac: 0, br: 0, bc: half, cr: half, cc: half, line: 9, pairDone: false },
-        { callIdx: 7, name: 'A22·B22', ar: half, ac: half, br: half, bc: half, cr: half, cc: half, line: 9, pairDone: true },
+        {
+          callIdx: 0,
+          name: 'A11·B11',
+          ar: 0,
+          ac: 0,
+          br: 0,
+          bc: 0,
+          cr: 0,
+          cc: 0,
+          line: 6,
+          pairDone: false,
+        },
+        {
+          callIdx: 1,
+          name: 'A12·B21',
+          ar: 0,
+          ac: half,
+          br: half,
+          bc: 0,
+          cr: 0,
+          cc: 0,
+          line: 6,
+          pairDone: true,
+        },
+        {
+          callIdx: 2,
+          name: 'A11·B12',
+          ar: 0,
+          ac: 0,
+          br: 0,
+          bc: half,
+          cr: 0,
+          cc: half,
+          line: 7,
+          pairDone: false,
+        },
+        {
+          callIdx: 3,
+          name: 'A12·B22',
+          ar: 0,
+          ac: half,
+          br: half,
+          bc: half,
+          cr: 0,
+          cc: half,
+          line: 7,
+          pairDone: true,
+        },
+        {
+          callIdx: 4,
+          name: 'A21·B11',
+          ar: half,
+          ac: 0,
+          br: 0,
+          bc: 0,
+          cr: half,
+          cc: 0,
+          line: 8,
+          pairDone: false,
+        },
+        {
+          callIdx: 5,
+          name: 'A22·B21',
+          ar: half,
+          ac: half,
+          br: half,
+          bc: 0,
+          cr: half,
+          cc: 0,
+          line: 8,
+          pairDone: true,
+        },
+        {
+          callIdx: 6,
+          name: 'A21·B12',
+          ar: half,
+          ac: 0,
+          br: 0,
+          bc: half,
+          cr: half,
+          cc: half,
+          line: 9,
+          pairDone: false,
+        },
+        {
+          callIdx: 7,
+          name: 'A22·B22',
+          ar: half,
+          ac: half,
+          br: half,
+          bc: half,
+          cr: half,
+          cc: half,
+          line: 9,
+          pairDone: true,
+        },
       ];
 
       for (const task of quadrantTasks) {
@@ -332,7 +451,13 @@ export function generateBlockMatrixSteps(
           highlights: {},
           activeLines: [task.line],
           explanation: `Recurse ${task.name} into quadrant ${row?.target ?? ''}.`,
-          metrics: createMetricSnapshot({ comparisons, swaps, arrayAccesses, steps: stepId, recursionDepth }),
+          metrics: createMetricSnapshot({
+            comparisons,
+            swaps,
+            arrayAccesses,
+            steps: stepId,
+            recursionDepth,
+          }),
         });
 
         multRecursive(
@@ -383,7 +508,13 @@ export function generateBlockMatrixSteps(
             highlights: {},
             activeLines: [task.line],
             explanation: `addMatrices finalized quadrant ${quadName}.`,
-            metrics: createMetricSnapshot({ comparisons, swaps, arrayAccesses, steps: stepId, recursionDepth }),
+            metrics: createMetricSnapshot({
+              comparisons,
+              swaps,
+              arrayAccesses,
+              steps: stepId,
+              recursionDepth,
+            }),
             soundEvent: { type: 'found', valueNorm: 0.7 },
           });
         }
@@ -434,7 +565,13 @@ export function generateBlockMatrixSteps(
     highlights: {},
     activeLines: [10],
     explanation: `Complete! combineMatrices(C11, C12, C21, C22) assembled the ${n}×${n} product in ${comparisons} 1×1 multiplications (still Θ(n³) from 8 recursive subcalls).`,
-    metrics: createMetricSnapshot({ comparisons, swaps, arrayAccesses, steps: stepId, recursionDepth: 0 }),
+    metrics: createMetricSnapshot({
+      comparisons,
+      swaps,
+      arrayAccesses,
+      steps: stepId,
+      recursionDepth: 0,
+    }),
     soundEvent: { type: 'complete', valueNorm: 1 },
   });
 
@@ -454,8 +591,7 @@ export const squareMatrixMultiplyRecursiveDefinition: AlgorithmDefinition<
   source: 'repo',
   repoPath: 'Problems/Square-Matrix-Multiply-Recursive.js',
   stageType: 'matrix-grid',
-  summary:
-    'Splits 2^k×2^k matrices into quadrants and executes 8 recursive block multiplications.',
+  summary: 'Splits 2^k×2^k matrices into quadrants and executes 8 recursive block multiplications.',
   complexity: {
     timeBest: 'O(n³)',
     timeAverage: 'O(n³)',

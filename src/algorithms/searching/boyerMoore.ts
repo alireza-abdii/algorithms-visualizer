@@ -1,8 +1,5 @@
 import { createMetricSnapshot } from '@/algorithms/registry';
-import {
-  parseStringSearchCustomInput,
-  type StringSearchInput,
-} from '@/algorithms/searching/kmp';
+import { parseStringSearchCustomInput, type StringSearchInput } from '@/algorithms/searching/kmp';
 import type {
   AlgorithmDefinition,
   PointerMarker,
@@ -140,7 +137,10 @@ export function generateBoyerMooreSteps(
           ? `Right-to-left match: pattern[${j}] === text[${textIdx}] ('${ti}') — step left to j = ${j - 1}.`
           : `Mismatch at j=${j}: text[${textIdx}] ('${ti}') !== pattern[${j}] ('${pj}').`,
         metrics: createMetricSnapshot({ comparisons, steps: stepId }),
-        soundEvent: { type: matched ? 'found' : 'compare', valueNorm: textIdx / Math.max(1, n - 1) },
+        soundEvent: {
+          type: matched ? 'found' : 'compare',
+          valueNorm: textIdx / Math.max(1, n - 1),
+        },
       });
 
       if (!matched) {

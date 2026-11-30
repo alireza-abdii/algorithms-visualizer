@@ -1,14 +1,10 @@
-import { useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useMemo } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
 import { useIsMobile } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
-import type {
-  GeometryPlanePayload,
-  GeometryPoint,
-  SemanticVizState,
-} from '@/types/visualization';
+import type { GeometryPlanePayload, GeometryPoint, SemanticVizState } from '@/types/visualization';
 
 export interface GeometryPlaneStageProps {
   payload: GeometryPlanePayload;
@@ -73,17 +69,7 @@ export function GeometryPlaneStage({
   const tickFontSize = isMobile ? 12 : 10;
   const labelFontSize = isMobile ? 12.5 : 10;
 
-  const {
-    pointMap,
-    minX,
-    maxX,
-    minY,
-    maxY,
-    mapX,
-    mapY,
-    xTicks,
-    yTicks,
-  } = useMemo(() => {
+  const { pointMap, minX, maxX, minY, maxY, mapX, mapY, xTicks, yTicks } = useMemo(() => {
     const map = new Map(payload.points.map((pt) => [pt.id, pt]));
     const xs = payload.points.map((p) => p.x);
     const ys = payload.points.map((p) => p.y);

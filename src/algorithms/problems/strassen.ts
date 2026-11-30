@@ -59,7 +59,8 @@ const PRESETS: readonly InputPreset<StrassenInput>[] = [
   {
     id: 'compare-4x4',
     label: '4×4 Deep Strassen (49 muls vs 64)',
-    description: 'Same 4×4 matrices from Recursive Block Multiply showing 23.4% scalar multiplication savings.',
+    description:
+      'Same 4×4 matrices from Recursive Block Multiply showing 23.4% scalar multiplication savings.',
     data: {
       a: [
         [1, 2, 3, 4],
@@ -102,7 +103,10 @@ function parsePow2Matrix(rawBlock: string): number[][] | null {
 
   const rows: number[][] = [];
   for (const rowStr of rowStrings) {
-    const nums = rowStr.split(/[,\s]+/).filter(Boolean).map(Number);
+    const nums = rowStr
+      .split(/[,\s]+/)
+      .filter(Boolean)
+      .map(Number);
     if (nums.length !== n || nums.some((v) => !Number.isFinite(v))) return null;
     rows.push(nums);
   }
@@ -320,13 +324,69 @@ export function generateStrassenSteps(
     rightExpr: () => number[][];
     addCount: number;
   }[] = [
-    { idx: 0, line: 6, aQuads: ['11', '22'], bQuads: ['11', '22'], leftExpr: () => addM(A11, A22), rightExpr: () => addM(B11, B22), addCount: 2 },
-    { idx: 1, line: 7, aQuads: ['21', '22'], bQuads: ['11'], leftExpr: () => addM(A21, A22), rightExpr: () => B11, addCount: 1 },
-    { idx: 2, line: 8, aQuads: ['11'], bQuads: ['12', '22'], leftExpr: () => A11, rightExpr: () => subM(B12, B22), addCount: 1 },
-    { idx: 3, line: 9, aQuads: ['22'], bQuads: ['21', '11'], leftExpr: () => A22, rightExpr: () => subM(B21, B11), addCount: 1 },
-    { idx: 4, line: 10, aQuads: ['11', '12'], bQuads: ['22'], leftExpr: () => addM(A11, A12), rightExpr: () => B22, addCount: 1 },
-    { idx: 5, line: 11, aQuads: ['21', '11'], bQuads: ['11', '12'], leftExpr: () => subM(A21, A11), rightExpr: () => addM(B11, B12), addCount: 2 },
-    { idx: 6, line: 12, aQuads: ['12', '22'], bQuads: ['21', '22'], leftExpr: () => subM(A12, A22), rightExpr: () => addM(B21, B22), addCount: 2 },
+    {
+      idx: 0,
+      line: 6,
+      aQuads: ['11', '22'],
+      bQuads: ['11', '22'],
+      leftExpr: () => addM(A11, A22),
+      rightExpr: () => addM(B11, B22),
+      addCount: 2,
+    },
+    {
+      idx: 1,
+      line: 7,
+      aQuads: ['21', '22'],
+      bQuads: ['11'],
+      leftExpr: () => addM(A21, A22),
+      rightExpr: () => B11,
+      addCount: 1,
+    },
+    {
+      idx: 2,
+      line: 8,
+      aQuads: ['11'],
+      bQuads: ['12', '22'],
+      leftExpr: () => A11,
+      rightExpr: () => subM(B12, B22),
+      addCount: 1,
+    },
+    {
+      idx: 3,
+      line: 9,
+      aQuads: ['22'],
+      bQuads: ['21', '11'],
+      leftExpr: () => A22,
+      rightExpr: () => subM(B21, B11),
+      addCount: 1,
+    },
+    {
+      idx: 4,
+      line: 10,
+      aQuads: ['11', '12'],
+      bQuads: ['22'],
+      leftExpr: () => addM(A11, A12),
+      rightExpr: () => B22,
+      addCount: 1,
+    },
+    {
+      idx: 5,
+      line: 11,
+      aQuads: ['21', '11'],
+      bQuads: ['11', '12'],
+      leftExpr: () => subM(A21, A11),
+      rightExpr: () => addM(B11, B12),
+      addCount: 2,
+    },
+    {
+      idx: 6,
+      line: 12,
+      aQuads: ['12', '22'],
+      bQuads: ['21', '22'],
+      leftExpr: () => subM(A12, A22),
+      rightExpr: () => addM(B21, B22),
+      addCount: 2,
+    },
   ];
 
   const mResults: number[][][] = [];

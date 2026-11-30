@@ -72,7 +72,9 @@ function buildTernaryPointers(
 export function generateTernarySearchSteps(
   input: ArraySearchInput
 ): readonly VisualizationStep<MemoryCellPayload>[] {
-  const wasSorted = input.values.every((val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val);
+  const wasSorted = input.values.every(
+    (val, idx, arr) => idx === 0 || (arr[idx - 1] ?? val) <= val
+  );
   const values = wasSorted ? [...input.values] : [...input.values].sort((a, b) => a - b);
   const target = input.target;
   const n = values.length;
@@ -230,7 +232,7 @@ export function generateTernarySearchSteps(
       return mid2;
     }
 
-    const norm = n > 1 ? ((mid1 + mid2) / 2) / (n - 1) : 0.5;
+    const norm = n > 1 ? (mid1 + mid2) / 2 / (n - 1) : 0.5;
 
     if (target < val1) {
       steps.push({
@@ -391,9 +393,7 @@ export const ternarySearchDefinition: AlgorithmDefinition<ArraySearchInput, Memo
       (a, b) => a - b
     );
     const pickExisting = Math.random() < 0.78;
-    const target = pickExisting
-      ? raw[Math.floor(Math.random() * raw.length)] ?? 0
-      : 53;
+    const target = pickExisting ? (raw[Math.floor(Math.random() * raw.length)] ?? 0) : 53;
     return { values: raw, target };
   },
   generateSteps: generateTernarySearchSteps,

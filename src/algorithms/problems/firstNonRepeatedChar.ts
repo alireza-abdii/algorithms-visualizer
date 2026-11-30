@@ -34,7 +34,8 @@ const PRESETS: readonly InputPreset<string>[] = [
   {
     id: 'repo-pangram',
     label: 'Repo Sample (47-char sentence → f)',
-    description: 'Exact test string from Find-First-Non-Repeated-Char.js where "f" is the first count-1 char.',
+    description:
+      'Exact test string from Find-First-Non-Repeated-Char.js where "f" is the first count-1 char.',
     data: REPO_SENTENCE,
   },
   {
@@ -133,7 +134,9 @@ export function generateFirstNonRepeatedSteps(
         },
       },
       highlights,
-      pointers: [{ id: 'i', label: `i=${i}`, index: i, tone: nextCount > 1 ? 'compare' : 'active' }],
+      pointers: [
+        { id: 'i', label: `i=${i}`, index: i, tone: nextCount > 1 ? 'compare' : 'active' },
+      ],
       activeLines: [3, 4, 5],
       explanation: `Pass 1 [i=${i}]: count['${displayChar(ch)}'] = ${nextCount}.`,
       metrics: createMetricSnapshot({ comparisons, arrayAccesses, steps: stepId }),
@@ -173,7 +176,14 @@ export function generateFirstNonRepeatedSteps(
       highlights,
       pointers:
         firstIdx >= 0
-          ? [{ id: 'key', label: `${displayChar(key)}:${val}`, index: firstIdx, tone: isUnique ? 'found' : 'eliminated' }]
+          ? [
+              {
+                id: 'key',
+                label: `${displayChar(key)}:${val}`,
+                index: firstIdx,
+                tone: isUnique ? 'found' : 'eliminated',
+              },
+            ]
           : undefined,
       activeLines: isUnique ? [7, 8] : [7],
       explanation: isUnique

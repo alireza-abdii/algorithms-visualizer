@@ -60,9 +60,8 @@ export function IntervalTimelineStage({
         ) : null}
       </div>
 
-      <div
+      <section
         tabIndex={0}
-        role="region"
         aria-label="Activity intervals timeline"
         className="rounded-md bg-inset border border-hairline p-2.5 sm:p-4 space-y-2.5 overflow-x-auto"
       >
@@ -117,7 +116,7 @@ export function IntervalTimelineStage({
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

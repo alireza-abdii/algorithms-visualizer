@@ -323,7 +323,8 @@ export const radixSortDefinition: AlgorithmDefinition<RadixSortInput, ArrayBarPa
     {
       id: 'repo-default',
       label: 'Repo Default (8 items)',
-      description: 'Exact array from Sort-Algorithms/Radix-Sort.js across 1s, 10s, and 100s places.',
+      description:
+        'Exact array from Sort-Algorithms/Radix-Sort.js across 1s, 10s, and 100s places.',
       data: REPO_DEFAULT_ARRAY,
     },
     {

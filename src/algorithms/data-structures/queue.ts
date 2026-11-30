@@ -118,9 +118,7 @@ export function generateQueueSteps(
   const endpointLabels = () => ({
     headLabel: items.length > 0 ? `front = ${String(items[0]?.value ?? '')}` : 'front: empty',
     tailLabel:
-      items.length > 0
-        ? `rear = ${String(items[items.length - 1]?.value ?? '')}`
-        : 'rear: empty',
+      items.length > 0 ? `rear = ${String(items[items.length - 1]?.value ?? '')}` : 'rear: empty',
   });
 
   const snapshotItems = (
@@ -130,9 +128,7 @@ export function generateQueueSteps(
   ): LinearStructureItem[] =>
     items.map((item, idx) => ({
       ...item,
-      state:
-        markAllState ??
-        (overrideState && idx === overrideIndex ? overrideState : 'default'),
+      state: markAllState ?? (overrideState && idx === overrideIndex ? overrideState : 'default'),
     }));
 
   steps.push({
@@ -328,7 +324,8 @@ export const queueDefinition: AlgorithmDefinition<QueueInput, LinearStructurePay
     {
       id: 'repo-script',
       label: 'Repo Script (Queue.js)',
-      description: 'Runs enqueue(10), enqueue(20), enqueue(30), front, dequeue, size, isEmpty, clear, isEmpty.',
+      description:
+        'Runs enqueue(10), enqueue(20), enqueue(30), front, dequeue, size, isEmpty, clear, isEmpty.',
       data: DEFAULT_INPUT,
     },
     {
@@ -364,7 +361,8 @@ export const queueDefinition: AlgorithmDefinition<QueueInput, LinearStructurePay
     {
       id: 'sandbox',
       label: 'Empty Interactive Sandbox',
-      description: 'Starts empty so you can drive enqueue/dequeue/front live via Operations console.',
+      description:
+        'Starts empty so you can drive enqueue/dequeue/front live via Operations console.',
       data: { operations: [] },
     },
   ],

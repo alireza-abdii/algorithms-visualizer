@@ -2,11 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import type {
-  ArrayBarPayload,
-  PointerMarker,
-  SemanticVizState,
-} from '@/types/visualization';
+import type { ArrayBarPayload, PointerMarker, SemanticVizState } from '@/types/visualization';
 
 export interface ArrayBarStageProps {
   payload: ArrayBarPayload;
@@ -38,9 +34,7 @@ const POINTER_PILL_CLASSES: Record<SemanticVizState, string> = {
   eliminated: 'bg-inset text-muted border-hairline opacity-60',
 };
 
-function groupPointersByIndex(
-  pointers?: readonly PointerMarker[]
-): Map<number, PointerMarker[]> {
+function groupPointersByIndex(pointers?: readonly PointerMarker[]): Map<number, PointerMarker[]> {
   const map = new Map<number, PointerMarker[]>();
   if (!pointers) {
     return map;
@@ -112,15 +106,12 @@ export function ArrayBarStage({
           {payload.pivotValue !== undefined ? (
             <Badge variant="pivot">pivot = {payload.pivotValue}</Badge>
           ) : null}
-          {payload.gap !== undefined ? (
-            <Badge variant="active">gap = {payload.gap}</Badge>
-          ) : null}
+          {payload.gap !== undefined ? <Badge variant="active">gap = {payload.gap}</Badge> : null}
         </div>
       )}
 
-      <div
+      <section
         tabIndex={0}
-        role="region"
         aria-label="Array bars stage"
         className="relative rounded-md bg-inset border border-hairline px-2.5 sm:px-4 pt-5 sm:pt-6 pb-3 overflow-x-auto"
       >
@@ -270,7 +261,7 @@ export function ArrayBarStage({
             )}
           </div>
         </div>
-      </div>
+      </section>
 
       {payload.auxiliaryValues && payload.auxiliaryValues.length > 0 ? (
         <div className="rounded-md bg-surface border border-hairline p-3 space-y-2">
@@ -283,9 +274,7 @@ export function ArrayBarStage({
                 key={idx}
                 className="flex flex-col items-center rounded-sm bg-inset border border-hairline px-2 py-1 min-w-8"
               >
-                <span className="font-mono-tabular text-xs font-semibold text-primary">
-                  {val}
-                </span>
+                <span className="font-mono-tabular text-xs font-semibold text-primary">{val}</span>
                 <span className="font-mono-tabular text-[9px] text-muted">[{idx}]</span>
               </div>
             ))}

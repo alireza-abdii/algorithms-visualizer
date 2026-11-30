@@ -63,7 +63,9 @@ export function parseLongestUniqueInput(raw: string): string | null {
 
 export function createRandomLongestUniqueInput(): string {
   const chars = 'abcde';
-  return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]!).join('');
+  return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]!).join(
+    ''
+  );
 }
 
 export function generateLongestUniqueSteps(

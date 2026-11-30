@@ -1,12 +1,5 @@
+import { ChevronRight, Cpu, Menu, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
 import { useState } from 'react';
-import {
-  ChevronRight,
-  Cpu,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Search,
-} from 'lucide-react';
 import { Link, Outlet, useParams } from 'react-router-dom';
 import {
   ALGORITHM_CATEGORIES,
@@ -107,12 +100,19 @@ export function StudioShell() {
               to={`/category/${activeCategoryMeta.id}`}
               className="hidden sm:inline-flex md:hidden items-center gap-1 rounded-pill bg-inset border border-hairline px-2 py-0.5 text-[11px] font-medium text-secondary truncate max-w-[150px] min-h-7"
             >
-              <ChevronRight className="size-3 text-muted shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <ChevronRight
+                className="size-3 text-muted shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span className="truncate">{activeCategoryMeta.shortTitle}</span>
             </Link>
           ) : null}
 
-          <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-muted min-w-0 pl-1">
+          <nav
+            aria-label="Breadcrumb"
+            className="hidden md:flex items-center gap-1.5 text-xs text-muted min-w-0 pl-1"
+          >
             <ChevronRight className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <Link to="/" className="hover:text-primary transition-colors">
               Hub
@@ -166,7 +166,11 @@ export function StudioShell() {
           </aside>
         ) : null}
 
-        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 studio-dot-grid focus:outline-none">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 min-w-0 studio-dot-grid focus:outline-none"
+        >
           <Outlet />
         </main>
       </div>

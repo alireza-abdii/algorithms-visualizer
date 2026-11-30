@@ -12,6 +12,9 @@
     "build": "tsc -b && vite build",
     "build:pages": "vite build --base=/algorithms-visualizer/",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview"
@@ -37,6 +40,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

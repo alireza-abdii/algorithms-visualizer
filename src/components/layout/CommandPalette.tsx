@@ -1,12 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ArrowRight, CornerDownLeft, Search, X } from 'lucide-react';
+import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  ALGORITHM_CATEGORIES,
-  ALGORITHM_REGISTRY,
-  searchAlgorithms,
-} from '@/algorithms/registry';
+import { ALGORITHM_CATEGORIES, ALGORITHM_REGISTRY, searchAlgorithms } from '@/algorithms/registry';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { AlgorithmCategoryId } from '@/types/visualization';
@@ -53,10 +49,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       setCategory('all');
     }
   }, [open]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query, category]);
 
   useEffect(() => {
     const node = itemRefs.current.get(activeIndex);
@@ -121,7 +113,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             Search algorithms and data structures
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
-            Type to filter across all {ALGORITHM_REGISTRY.length} algorithms, data structures, and problems.
+            Type to filter across all {ALGORITHM_REGISTRY.length} algorithms, data structures, and
+            problems.
           </DialogPrimitive.Description>
 
           <div className="flex items-center gap-2.5 border-b border-hairline px-3.5 sm:px-4 py-2.5 sm:py-3 bg-surface shrink-0">
@@ -130,7 +123,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
               ref={inputRef}
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveIndex(0);
+              }}
               onKeyDown={handleInputKeyDown}
               placeholder="Jump to algorithm, ID (P02), or paradigm..."
               aria-label="Search algorithms"
@@ -139,7 +135,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             {query ? (
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => {
+                  setQuery('');
+                  setActiveIndex(0);
+                }}
                 aria-label="Clear search query"
                 className="touch-target inline-flex items-center justify-center rounded-sm p-1 text-muted hover:text-primary hover:bg-elevated cursor-pointer"
               >
@@ -154,7 +153,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <div className="scroll-rail sm:flex-wrap items-center gap-1.5 px-3.5 sm:px-4 py-2 border-b border-hairline bg-inset shrink-0">
             <button
               type="button"
-              onClick={() => setCategory('all')}
+              onClick={() => {
+                setCategory('all');
+                setActiveIndex(0);
+              }}
               className={cn(
                 'shrink-0 rounded-pill px-3 py-1 sm:px-2.5 sm:py-0.5 text-xs sm:text-[11px] font-medium border cursor-pointer min-h-8 sm:min-h-0',
                 category === 'all'
@@ -170,7 +172,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setCategory(cat.id)}
+                  onClick={() => {
+                    setCategory(cat.id);
+                    setActiveIndex(0);
+                  }}
                   className={cn(
                     'shrink-0 rounded-pill px-3 py-1 sm:px-2.5 sm:py-0.5 text-xs sm:text-[11px] font-medium border cursor-pointer min-h-8 sm:min-h-0',
                     isSelected
@@ -221,9 +226,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                         {algo.id}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-sm font-medium text-primary truncate">
-                          {algo.name}
-                        </div>
+                        <div className="text-sm font-medium text-primary truncate">{algo.name}</div>
                         <div className="font-mono-tabular text-[11px] text-muted truncate">
                           {algo.paradigm ? `${algo.paradigm} · ` : ''}
                           {algo.repoPath ?? algo.subcategory}

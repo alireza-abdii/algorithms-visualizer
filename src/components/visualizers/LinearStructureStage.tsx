@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowLeftRight, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { getPlaybackStepTransition } from '@/lib/motion';
@@ -66,7 +66,8 @@ export function LinearStructureStage({
                 {stackDisplayItems.map((item, renderIdx) => {
                   const stackIndex = payload.items.length - 1 - renderIdx;
                   const isTop = renderIdx === 0;
-                  const state = item.state ?? highlights[stackIndex] ?? highlights[item.id] ?? 'default';
+                  const state =
+                    item.state ?? highlights[stackIndex] ?? highlights[item.id] ?? 'default';
 
                   return (
                     <motion.div
@@ -109,9 +110,8 @@ export function LinearStructureStage({
           </span>
         </div>
       ) : (
-        <div
+        <section
           tabIndex={0}
-          role="region"
           aria-label={`${payload.structure} nodes`}
           className="rounded-md bg-inset border border-hairline px-3 py-6 sm:px-4 sm:py-8 overflow-x-auto min-h-48 sm:min-h-56 flex items-center"
         >
@@ -200,7 +200,7 @@ export function LinearStructureStage({
               </AnimatePresence>
             </div>
           )}
-        </div>
+        </section>
       )}
     </div>
   );

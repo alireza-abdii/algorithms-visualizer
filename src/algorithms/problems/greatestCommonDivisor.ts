@@ -79,8 +79,7 @@ export function parseGcdInput(raw: string): GcdInput | null {
     return null;
   }
 
-  const mode: GcdMode =
-    modePart && modePart.toLowerCase().includes('euc') ? 'euclidean' : 'trial';
+  const mode: GcdMode = modePart && modePart.toLowerCase().includes('euc') ? 'euclidean' : 'trial';
 
   return { n1: nums[0]!, n2: nums[1]!, mode };
 }
@@ -92,9 +91,7 @@ export function createRandomGcdInput(): GcdInput {
   return { n1, n2, mode: 'trial' };
 }
 
-export function generateGcdSteps(
-  input: GcdInput
-): readonly VisualizationStep<MemoryCellPayload>[] {
+export function generateGcdSteps(input: GcdInput): readonly VisualizationStep<MemoryCellPayload>[] {
   const { n1, n2, mode } = input;
   const steps: VisualizationStep<MemoryCellPayload>[] = [];
   let comparisons = 0;
@@ -148,11 +145,16 @@ export function generateGcdSteps(
           },
         },
         highlights: { 0: 'active', 1: 'pivot', 2: 'default', 3: rem === 0 ? 'found' : 'compare' },
-        pointers: [{ id: 'r', label: `rem=${rem}`, index: 3, tone: rem === 0 ? 'found' : 'compare' }],
+        pointers: [
+          { id: 'r', label: `rem=${rem}`, index: 3, tone: rem === 0 ? 'found' : 'compare' },
+        ],
         activeLines: [14],
         explanation: `${a} = ${q} × ${b} + ${rem} → next step computes gcd(${b}, ${rem}).`,
         metrics: createMetricSnapshot({ comparisons, swaps, steps: stepId }),
-        soundEvent: { type: rem === 0 ? 'found' : 'compare', valueNorm: Math.max(0.15, 1 - rem / Math.max(1, b)) },
+        soundEvent: {
+          type: rem === 0 ? 'found' : 'compare',
+          valueNorm: Math.max(0.15, 1 - rem / Math.max(1, b)),
+        },
       });
 
       a = b;
@@ -225,8 +227,7 @@ export function generateGcdSteps(
       kind: 'memory-cells',
       cells: [`n1=${n1}`, `n2=${n2}`, 'd=2', `${n1}%2=?`, `${n2}%2=?`, 'best=1'],
       secondaryCells: makeDivisorCells(null),
-      secondaryLabel:
-        limit <= 18 ? `Candidate Divisors 1..${limit}` : 'Common Divisors Discovered',
+      secondaryLabel: limit <= 18 ? `Candidate Divisors 1..${limit}` : 'Common Divisors Discovered',
       annotations: {
         Divisor: 2,
         BestGCD: 1,
@@ -294,7 +295,10 @@ export function generateGcdSteps(
         ? `d = ${divisor} divides both ${n1} and ${n2} (remainders 0, 0) → update greatestDivisor = ${divisor}!`
         : `d = ${divisor}: remainders (${rem1}, ${rem2}) ≠ (0, 0) → advance d to ${divisor + 1}.`,
       metrics: createMetricSnapshot({ comparisons, swaps, steps: stepId }),
-      soundEvent: { type: bothDivide ? 'found' : 'compare', valueNorm: divisor / Math.max(1, limit) },
+      soundEvent: {
+        type: bothDivide ? 'found' : 'compare',
+        valueNorm: divisor / Math.max(1, limit),
+      },
     });
 
     divisor++;

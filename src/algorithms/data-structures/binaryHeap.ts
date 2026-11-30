@@ -80,7 +80,7 @@ function buildMinHeapTreePayload(
 ): GraphTreePayload {
   const n = heap.length;
   const maxDepth = Math.max(0, Math.floor(Math.log2(Math.max(1, n))));
-  const canvasWidth = Math.max(420, Math.pow(2, maxDepth) * 72);
+  const canvasWidth = Math.max(420, 2 ** maxDepth * 72);
   const levelHeight = 76;
 
   const nodes: GraphNodeItem[] = [];
@@ -89,9 +89,9 @@ function buildMinHeapTreePayload(
   for (let idx = 0; idx < n; idx++) {
     const val = heap[idx] ?? 0;
     const level = Math.floor(Math.log2(idx + 1));
-    const levelStart = Math.pow(2, level) - 1;
+    const levelStart = 2 ** level - 1;
     const posInLevel = idx - levelStart;
-    const slotsInLevel = Math.pow(2, level);
+    const slotsInLevel = 2 ** level;
     const x = ((posInLevel + 0.5) / slotsInLevel) * canvasWidth;
     const y = 38 + level * levelHeight;
 
@@ -304,10 +304,15 @@ export function generateMinHeapSteps(
         arrayAccesses++;
         steps.push({
           id: stepId++,
-          payload: buildMinHeapTreePayload(heap, {}, {}, {
-            extracted: minVal,
-            size: 0,
-          }),
+          payload: buildMinHeapTreePayload(
+            heap,
+            {},
+            {},
+            {
+              extracted: minVal,
+              size: 0,
+            }
+          ),
           highlights: {},
           activeLines: [23],
           explanation: `extractMin(): pop sole root element ${minVal}; heap is now empty.`,
@@ -408,10 +413,15 @@ export function generateMinHeapSteps(
         } else {
           steps.push({
             id: stepId++,
-            payload: buildMinHeapTreePayload(heap, { [index]: 'sorted' }, {}, {
-              settledAt: index,
-              min: heap[0] ?? 'null',
-            }),
+            payload: buildMinHeapTreePayload(
+              heap,
+              { [index]: 'sorted' },
+              {},
+              {
+                settledAt: index,
+                min: heap[0] ?? 'null',
+              }
+            ),
             highlights: { [index]: 'sorted' },
             activeLines: [36],
             explanation: `heap[${index}] (${curVal}) <= all children — min-heap invariant restored!`,

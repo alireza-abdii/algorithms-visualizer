@@ -1,4 +1,3 @@
-import { createMetricSnapshot } from '@/algorithms/registry';
 import {
   buildWeightedGraphLayout,
   createRandomWeightedGraphInput,
@@ -6,6 +5,7 @@ import {
   REPO_DIAMOND_GRAPH_INPUT,
   type WeightedGraphInput,
 } from '@/algorithms/problems/weightedGraphCommon';
+import { createMetricSnapshot } from '@/algorithms/registry';
 import type {
   AlgorithmDefinition,
   GraphTreePayload,
@@ -141,7 +141,8 @@ export function generateKruskalSteps(
       return {
         ...n,
         badge: `s:${rep}`,
-        state: nodeOverrides[n.id] ?? (acceptedEdges.size > 0 && rep !== n.id ? 'active' : 'default'),
+        state:
+          nodeOverrides[n.id] ?? (acceptedEdges.size > 0 && rep !== n.id ? 'active' : 'default'),
       };
     });
 
@@ -158,9 +159,7 @@ export function generateKruskalSteps(
       distTable[id] = `set(${find(id)})`;
     }
 
-    const remainingLabels = sortedEdges
-      .slice(edgeIdx)
-      .map((e) => `${e.u}-${e.v}(${e.weight})`);
+    const remainingLabels = sortedEdges.slice(edgeIdx).map((e) => `${e.u}-${e.v}(${e.weight})`);
 
     return {
       kind: 'graph-tree',
@@ -235,11 +234,7 @@ export function generateKruskalSteps(
       rejectedEdges.add(edge.id);
       steps.push({
         id: stepId++,
-        payload: makePayload(
-          i + 1,
-          { [edge.u]: 'swap', [edge.v]: 'swap' },
-          { [edge.id]: 'swap' }
-        ),
+        payload: makePayload(i + 1, { [edge.u]: 'swap', [edge.v]: 'swap' }, { [edge.id]: 'swap' }),
         highlights: { [edge.u]: 'swap', [edge.v]: 'swap', [edge.id]: 'swap' },
         activeLines: [5, 6],
         explanation: `Edge ${edge.u}–${edge.v} (w=${edge.weight}): both vertices belong to set(${ru}) — REJECT to prevent cycle!`,

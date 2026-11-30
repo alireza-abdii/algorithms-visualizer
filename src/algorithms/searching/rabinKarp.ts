@@ -1,8 +1,5 @@
 import { createMetricSnapshot } from '@/algorithms/registry';
-import {
-  parseStringSearchCustomInput,
-  type StringSearchInput,
-} from '@/algorithms/searching/kmp';
+import { parseStringSearchCustomInput, type StringSearchInput } from '@/algorithms/searching/kmp';
 import type {
   AlgorithmDefinition,
   SemanticVizState,
@@ -288,7 +285,8 @@ export const rabinKarpDefinition: AlgorithmDefinition<StringSearchInput, StringP
     {
       id: 'spurious-collision',
       label: 'Spurious Hash Collision (mod 101)',
-      description: 'Substring "ds" shares pHash=61 with "bz" mod 101, triggering char check rejection!',
+      description:
+        'Substring "ds" shares pHash=61 with "bz" mod 101, triggering char check rejection!',
       data: { text: 'abdsbz', pattern: 'bz' },
     },
     {

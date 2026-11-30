@@ -262,8 +262,7 @@ export const validParenthesesDefinition: AlgorithmDefinition<string, LinearStruc
   paradigm: 'Data Structure',
   source: 'added',
   stageType: 'linear-structure',
-  summary:
-    'Pushes opening brackets onto a LIFO stack and pops to validate matching closing pairs.',
+  summary: 'Pushes opening brackets onto a LIFO stack and pops to validate matching closing pairs.',
   complexity: {
     timeBest: 'O(n)',
     timeAverage: 'O(n)',
