@@ -17,6 +17,7 @@
     "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "lhci": "lhci autorun",
     "prepare": "husky",
     "preview": "vite preview"
   },
@@ -44,6 +45,7 @@
     "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.16.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

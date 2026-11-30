@@ -3,17 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AlgoStudio — Interactive Algorithm &amp; Data Structure Visualizer</title>
+    <meta
+      name="description"
+      content="AlgoStudio — Interactive visual simulator for 76 algorithms and data structures across sorting, graphs, dynamic programming, trees, strings, and math."
+    />
+    <title>
+      AlgoStudio — Interactive Algorithm &amp; Data Structure Visualizer
+    </title>
     <script>
       (() => {
         try {
-          const key = 'algostudio-theme';
+          const key = "algostudio-theme";
           const stored = localStorage.getItem(key);
-          const theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          const theme =
+            stored === "light" || stored === "dark" ? stored : "dark";
           const root = document.documentElement;
-          root.classList.remove('light', 'dark');
+          root.classList.remove("light", "dark");
           root.classList.add(theme);
-          root.setAttribute('data-theme', theme);
+          root.setAttribute("data-theme", theme);
           root.style.colorScheme = theme;
         } catch {
           // Fallback to default dark class on documentElement
